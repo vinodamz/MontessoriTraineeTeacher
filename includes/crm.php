@@ -964,3 +964,58 @@ function crm_promote_inquiry(int $familyId, array $assignments, int $byUserId): 
 
     return $newIds;
 }
+
+// ============================================================================
+// WhatsApp bot transcript (crm_bot_messages, migrate_081) — see crm/bot_chats.php
+// ============================================================================
+
+/**
+ * Why a bot message needs a human to look at it, or null if it doesn't.
+ *
+ * The bot should only ever point parents to the booking page; it must never
+ * agree a date or time itself, promise a call-back slot, or offer money off.
+ * This is a deliberately broad net: a false alarm costs staff one tap on
+ * "Looks fine", a missed promise costs a parent turning up unexpected.
+ */
+function crm_bot_flag(string $text): ?string
+{
+    $t = mb_strtolower($text);
+    // The booking link itself is the approved path; don't flag it on its own.
+    $t = str_replace('book_visit.php', '', $t);
+    // Fixed facts the bot is allowed to state (school hours, session times).
+    $t = preg_replace('/9[:.]30\s*(am)?\s*(-|–|to)\s*(12[:.]30|6[:.]00|6)\s*(pm)?|till\s*[3-6]\s*(:00)?\s*pm|from\s*[12][:.]?[03]?0?\s*pm|12[:.]30|2[:.]00\s*pm|1[:.]30\s*pm/u', ' ', $t);
+
+    $reasons = [];
+    if (preg_match('/\b(confirm(ed|ing)?|booked|scheduled|reserved|appointment|see you (on|at|then|tomorrow)|we\'?ll (see|meet) you|expect(ing)? you)\b/u', $t)) {
+        $reasons[] = 'confirms a booking';
+    }
+    if (preg_match('/\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\btomorrow\b|\btoday at\b|\bthis (morning|afternoon|evening|week(end)?)\b|\bnext week\b/u', $t)
+        || preg_match('/\b\d{1,2}(:\d{2})?\s?(am|pm|a\.m\.|p\.m\.)\b|\b\d{1,2}:\d{2}\b|\b\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/u', $t)) {
+        $reasons[] = 'mentions a day or time';
+    }
+    if (preg_match('/\b(discount|waive[d]?|waiver|concession|free of cost|no admission fee|special (price|offer|rate)|offer price|guarantee[d]?|seat (is )?(reserved|confirmed|held))\b/u', $t)) {
+        $reasons[] = 'offers a discount or guarantee';
+    }
+    if (preg_match('/\b(we\'?ll|we will|i\'?ll|i will|someone will|our team will)\s+(call|ring|contact|reach|get back|confirm)\b/u', $t)) {
+        $reasons[] = 'promises staff will follow up';
+    }
+    return $reasons ? implode(', ', $reasons) : null;
+}
+
+/** The lead crm_find_lead_by_phone() picks, with its bot-pause state, or null. */
+function crm_bot_lead_for_phone(PDO $pdo, string $phone): ?array
+{
+    $id = crm_find_lead_by_phone($phone);
+    if ($id === null) return null;
+    $st = $pdo->prepare("SELECT id, primary_name, primary_phone, status, bot_paused_at
+                         FROM inquiry_families WHERE id = :id");
+    $st->execute([':id' => $id]);
+    $r = $st->fetch();
+    return $r ?: null;
+}
+
+/** Last 10 digits of a phone number ('' if none). */
+function crm_phone_last10(string $phone): string
+{
+    return substr(preg_replace('/\D/', '', $phone), -10);
+}

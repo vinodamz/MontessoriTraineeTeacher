@@ -67,7 +67,9 @@ $STAGE_FOR = [
     'interested'     => 'new',
     'asked_details'  => 'details_shared',        // asked about fees/programmes/timings
     'wants_call'     => 'call_requested',         // tapped "Talk to us" / asked for a call
-    'wants_visit'    => 'tour_scheduled',
+    // A visit *request* is not a booked tour: only crm/book_visit.php (a real
+    // date and slot) moves a lead to Tour scheduled. See wants_visit below.
+    'wants_visit'    => 'new',
     'ready'          => 'application_submitted',  // ready to admit / enrol
     'not_interested' => 'lost',
 ];
@@ -84,7 +86,7 @@ try {
     $lead = false;
     if ($last10 !== '') {
         $find = $pdo->prepare("
-            SELECT id, primary_name, status FROM inquiry_families
+            SELECT id, primary_name, status, bot_paused_at FROM inquiry_families
             WHERE RIGHT(REGEXP_REPLACE(COALESCE(primary_phone,''), '[^0-9]', ''), 10) = :d
             ORDER BY (status NOT IN ('lost','enrolled')) DESC, created_at DESC
             LIMIT 1");
@@ -128,6 +130,7 @@ try {
     if (($vars['parent_name'] ?? '') === '' && $name !== '') $vars['parent_name'] = $name;
     $vars = crm_wa_defaults($vars);
 
+    $paused    = $lead && ($lead['bot_paused_at'] ?? null) !== null;
     $moved     = false;
     $askReason = false;
     $target    = $current;
@@ -208,8 +211,42 @@ try {
         }
     }
 
+    // 6. A parent asking to visit gets the booking link — never a promise that
+    //    "our team will confirm a date" — and staff get a follow-up for
+    //    tomorrow unless a visit is already booked.
+    if ($intent === 'wants_visit' && !$askReason && !in_array($target, $TERMINAL, true)) {
+        $replyText = crm_wa_substitute(
+            'Wonderful, {parent_name}! 🎉 Please pick a day and time that suits you here: '
+            . app_base_url() . '/crm/book_visit.php — you\'ll get a confirmation as soon as it\'s booked. '
+            . 'Or call us on +91 956244 0111.', $vars);
+        $documents = [];
+        try {
+            $hasVisit = $pdo->prepare("SELECT COUNT(*) FROM crm_appointments
+                WHERE family_id = :f AND status = 'booked' AND scheduled_at >= NOW()");
+            $hasVisit->execute([':f' => $leadId]);
+            $open = $pdo->prepare("SELECT COUNT(*) FROM inquiry_touchpoints
+                WHERE family_id = :f AND follow_up_at IS NOT NULL AND follow_up_at >= NOW()
+                  AND body LIKE 'Asked to visit on WhatsApp%'");
+            $open->execute([':f' => $leadId]);
+            if ((int) $hasVisit->fetchColumn() === 0 && (int) $open->fetchColumn() === 0) {
+                $pdo->prepare("INSERT INTO inquiry_touchpoints (family_id, kind, occurred_at, follow_up_at, body, created_by)
+                               VALUES (:f, 'note', NOW(), NOW() + INTERVAL 1 DAY, :b, NULL)")
+                    ->execute([':f' => $leadId, ':b' =>
+                        'Asked to visit on WhatsApp — no date booked yet. Call to fix a time, or send the booking link.']);
+            }
+        } catch (Throwable $e) { /* appointments table not migrated — skip the reminder */ }
+    }
+
+    // 7. Staff paused the bot for this parent: record everything, send nothing.
+    if ($paused) {
+        $replyText = null;
+        $documents = [];
+        $intro     = false;
+    }
+
     echo json_encode([
         'ok'         => true,
+        'bot_paused' => $paused,
         'lead_id'    => $leadId,
         'intent'     => $intent,
         'moved'      => $moved,

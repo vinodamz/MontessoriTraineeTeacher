@@ -328,6 +328,7 @@ require __DIR__ . '/../includes/header.php';
             <?php endif; ?>
         </a>
         <a class="btn" href="/crm/today.php"    title="Today's calls + stagnant leads">Today</a>
+        <a class="btn" href="/crm/bot_chats.php" title="What the WhatsApp bot is telling parents">Bot chats</a>
         <details class="more-menu">
             <summary class="btn">More ▾</summary>
             <div class="more-menu-list">

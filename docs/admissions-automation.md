@@ -115,3 +115,22 @@ Samples: {{1}}=3
 - **Phase D**: swap the out-of-window sends to the real template names once Meta approves them.
 
 Phases A–C can be built **while templates are in Meta review**; only Phase D needs the approvals.
+
+## Bot chats: what the WhatsApp bot tells parents (crm/bot_chats.php)
+
+Staff can read every LGBot conversation in full on **Admissions → Bot chats**
+(`/crm/bot_chats.php`), and on the app's Admissions screen, which shows the same page.
+
+- **Feed:** LGBot posts each parent message and each bot reply to
+  `crm/bot_message.php` (header `X-Lead-Secret`, same secret as `bot_event.php`).
+  Rows live in `crm_bot_messages` (migrate_081).
+- **Flags:** `crm_bot_flag()` marks bot replies that name a day or time, say
+  "confirmed/booked", offer a discount or promise a call. It also marks parent
+  messages that suggest a day or time. Staff tap **Looks fine** after checking.
+  The Today page shows how many chats still need a check.
+- **Pause:** **Pause bot for this parent** sets `inquiry_families.bot_paused_at`.
+  `bot_message.php` and `bot_event.php` then return `bot_paused: true` and no
+  reply text, and n8n must send nothing automatic to that parent.
+- **Visits:** a parent saying they want to visit no longer moves the lead to
+  *Tour scheduled*. They get the booking link, and staff get a follow-up for
+  the next day. Only a real booking on `book_visit.php` sets *Tour scheduled*.
