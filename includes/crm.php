@@ -1103,7 +1103,8 @@ function crm_bot_handover_reply(): string
  */
 function crm_bot_wa_send(string $to, string $text, bool $alert = false): array
 {
-    $url    = trim((string) app_setting('bot_reply_webhook_url', ''));
+    // Default: the n8n "LG Staff Reply" workflow on Railway.
+    $url    = trim((string) app_setting('bot_reply_webhook_url', 'https://n8n-littlegraduates.up.railway.app/webhook/lg-staff-reply'));
     $secret = (string) app_setting('wacrm_sso_secret', '');
     if ($url === '' || $secret === '') {
         return ['ok' => false, 'wa_message_id' => null, 'error' => 'Replying from MTT is not set up yet (bot_reply_webhook_url).'];
