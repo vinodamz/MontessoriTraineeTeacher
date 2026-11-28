@@ -1052,14 +1052,40 @@ function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, 
     $last10 = crm_phone_last10($phone);
     $link   = app_base_url() . '/crm/bot_chats.php?phone=' . $last10;
 
-    $st = $pdo->prepare("SELECT primary_name, bot_paused_at FROM inquiry_families WHERE id = :id");
-    $st->execute([':id' => $leadId]);
-    $lead = $st->fetch() ?: ['primary_name' => $phone, 'bot_paused_at' => null];
+    $st = $pdo->prepare("SELECT primary_name, bot_paused_at, wa_summary FROM inquiry_families WHERE id = :id");
+    try {
+        $st->execute([':id' => $leadId]);
+    } catch (Throwable $e) { // wa_summary column missing (older schema)
+        $st = $pdo->prepare("SELECT primary_name, bot_paused_at, NULL AS wa_summary FROM inquiry_families WHERE id = :id");
+        $st->execute([':id' => $leadId]);
+    }
+    $lead = $st->fetch() ?: ['primary_name' => $phone, 'bot_paused_at' => null, 'wa_summary' => null];
     $name = (string) $lead['primary_name'];
+    $wa   = preg_replace('/\D/', '', $phone);
+    if (strlen($wa) === 10) $wa = '91' . $wa;
 
-    $text = "🙋 WhatsApp chat needs you: {$name} (+{$phone}). {$reason}."
-          . ($lastMessage !== '' ? ' Last message: "' . mb_strimwidth($lastMessage, 0, 160, '…') . '".' : '')
-          . " The bot has stopped replying to them. Take over: {$link}";
+    // The alert must let staff pick up the chat cold: who, why, what was said,
+    // and one tap to chat with the parent directly.
+    $recent = $pdo->prepare("SELECT direction, kind, body FROM crm_bot_messages
+                             WHERE phone_last10 = :l AND kind <> 'handover'
+                             ORDER BY created_at DESC, id DESC LIMIT 6");
+    $recent->execute([':l' => $last10]);
+    $lines = [];
+    foreach (array_reverse($recent->fetchAll()) as $m) {
+        $who = $m['direction'] === 'in' ? '👤' : ($m['kind'] === 'staff' ? '🧑' : '🤖');
+        $lines[] = $who . ' ' . mb_strimwidth(preg_replace('/\s+/', ' ', (string) $m['body']), 0, 140, '…');
+    }
+    if (!$lines && $lastMessage !== '') $lines[] = '👤 ' . mb_strimwidth($lastMessage, 0, 140, '…');
+    $summary = trim((string) ($lead['wa_summary'] ?? ''));
+
+    $text = "🙋 *A parent needs you on WhatsApp*\n"
+          . "{$name} (+{$wa})\n"
+          . "Why: {$reason}\n"
+          . ($summary !== '' ? "\n*Summary:* " . mb_strimwidth($summary, 0, 400, '…') . "\n" : '')
+          . ($lines ? "\n*What was said:*\n" . implode("\n", $lines) . "\n" : '')
+          . "\n💬 Chat with the parent now: https://wa.me/{$wa}\n"
+          . "📋 Full chat in MTT: {$link}\n"
+          . "\nThe bot has stopped replying to them.";
 
     if ($lead['bot_paused_at'] !== null) {
         return ['handover' => false, 'already' => true, 'link' => $link, 'alert_phones' => [], 'alert_text' => '', 'alerts_sent' => 0];
