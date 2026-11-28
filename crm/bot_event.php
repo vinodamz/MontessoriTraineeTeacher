@@ -30,6 +30,9 @@ require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/crm.php';
 
 header('Content-Type: application/json');
+// No session here, so set the school's timezone ourselves: db() copies it to
+// MySQL, and NOW() must match the times staff pages show.
+date_default_timezone_set(app_config()['app']['timezone'] ?? 'UTC');
 
 $secret   = (string) app_setting('wacrm_sso_secret', '');
 $provided = (string) ($_SERVER['HTTP_X_LEAD_SECRET'] ?? '');
@@ -237,8 +240,26 @@ try {
         } catch (Throwable $e) { /* appointments table not migrated — skip the reminder */ }
     }
 
-    // 7. Staff paused the bot for this parent: record everything, send nothing.
-    if ($paused) {
+    // 7. The bot is confused: a second "unclear" message within 30 minutes
+    //    hands the chat to a person (bot paused, staff alerted with a link).
+    $handover = ['handover' => false, 'already' => false, 'link' => null, 'alert_phones' => [], 'alert_text' => ''];
+    if ($intent === 'unclear' && !$paused && $channel !== 'web' && !$intro) {
+        $prev = $pdo->prepare("SELECT COUNT(*) FROM inquiry_audit
+            WHERE family_id = :f AND action = 'bot_unclear' AND created_at >= NOW() - INTERVAL 30 MINUTE");
+        $prev->execute([':f' => $leadId]);
+        if ((int) $prev->fetchColumn() > 0) {
+            $handover  = crm_bot_handover($pdo, $leadId, $phone, 'The bot did not understand the parent twice', $summary);
+            $paused    = true;
+            $replyText = $handover['handover'] ? crm_bot_handover_reply() : null;
+            $documents = [];
+        } else {
+            crm_audit_log('bot_unclear', $leadId);
+        }
+    }
+
+    // 8. Staff paused the bot for this parent: record everything, send nothing
+    //    (except the one "a person will reply" message on a fresh handover).
+    if ($paused && !$handover['handover']) {
         $replyText = null;
         $documents = [];
         $intro     = false;
@@ -258,7 +279,12 @@ try {
         'reply_text' => $replyText,
         'documents'  => $documents,
         'intro'      => $intro,
-    ], JSON_UNESCAPED_UNICODE);
+        // Fresh handover: n8n sends alert_text to each alert_phones number.
+        'handover'     => $handover['handover'],
+        'handover_link'=> $handover['link'],
+        'alert_phones' => $handover['alert_phones'],
+        'alert_text'   => $handover['alert_text'],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 } catch (Throwable $e) {
     http_response_code(500);
     echo json_encode(['error' => 'event_failed']);

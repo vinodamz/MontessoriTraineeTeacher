@@ -134,3 +134,16 @@ Staff can read every LGBot conversation in full on **Admissions → Bot chats**
 - **Visits:** a parent saying they want to visit no longer moves the lead to
   *Tour scheduled*. They get the booking link, and staff get a follow-up for
   the next day. Only a real booking on `book_visit.php` sets *Tour scheduled*.
+- **Reply from MTT:** the chat screen has a reply box (with quick replies) that
+  works on a phone. It posts to the n8n **LG Staff Reply** webhook
+  (`app_settings.bot_reply_webhook_url`, header `X-Lead-Secret`), which sends
+  from the school's WhatsApp Business number. Sending also pauses the bot for
+  that parent. WhatsApp only allows typed replies within 24 hours of the
+  parent's last message, so the box is disabled outside that window.
+- **Handover:** `crm/bot_handover.php` (n8n calls it for "Talk to a human" or
+  when the AI answers `HANDOVER`), and `bot_event.php` after two "unclear"
+  messages within 30 minutes. Both pause the bot, ring the MTT bell for admins,
+  and return `alert_phones` plus `alert_text` (with a link to the chat). n8n
+  sends that alert on WhatsApp to each number in
+  `app_settings.bot_handover_alert_phones`. The default is 917028915026 and
+  919562440111.
