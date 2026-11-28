@@ -1116,7 +1116,9 @@ function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, 
 function crm_bot_handover_reply(): string
 {
     return (string) app_setting('bot_handover_reply',
-        "Thanks! I've asked a member of our team to reply to you here shortly 😊 You can also call us on +91 956244 0111.");
+        "Thanks! I've passed your chat to our team 😊 A team member will message you shortly, "
+        . "maybe from another school number such as +91 95624 40111, so please look out for it. "
+        . "You can also call us on +91 956244 0111 (9:30 AM to 6:00 PM).");
 }
 
 /**
