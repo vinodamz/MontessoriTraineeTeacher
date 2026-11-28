@@ -159,7 +159,7 @@ if ($ready && $phone !== '') {
         </div>
         <div class="actionbar">
             <a class="btn" href="/crm/bot_chats.php">← All chats</a>
-            <a class="btn" href="https://wa.me/<?= e($waNumber) ?>" target="_blank" rel="noopener">Open in WhatsApp</a>
+            <a class="btn" href="<?= e(crm_bot_direct_chat_link($waNumber, $name)) ?>" target="_blank" rel="noopener" title="Chat from your own WhatsApp — an opening message is filled in">Chat from my WhatsApp</a>
             <?php if ($lead): ?>
                 <form method="post" style="display:inline;">
                     <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
@@ -248,7 +248,7 @@ if ($ready && $phone !== '') {
             <p class="small" style="margin:0 0 .5rem; color:#a93226;">
                 <?= $lastIn === null ? 'This parent has not messaged the bot yet.' : 'The parent last wrote more than 24 hours ago.' ?>
                 WhatsApp only allows a typed reply within 24 hours of their last message — call them or use
-                <a href="https://wa.me/<?= e($waNumber) ?>" target="_blank" rel="noopener">Open in WhatsApp</a>.
+                <a href="<?= e(crm_bot_direct_chat_link($waNumber, $name)) ?>" target="_blank" rel="noopener">Chat from my WhatsApp</a>.
             </p>
         <?php endif; ?>
         <form method="post" onsubmit="this.querySelector('button[type=submit]').disabled=true;">

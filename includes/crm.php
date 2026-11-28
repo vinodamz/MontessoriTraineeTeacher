@@ -1083,7 +1083,7 @@ function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, 
           . "Why: {$reason}\n"
           . ($summary !== '' ? "\n*Summary:* " . mb_strimwidth($summary, 0, 400, '…') . "\n" : '')
           . ($lines ? "\n*What was said:*\n" . implode("\n", $lines) . "\n" : '')
-          . "\n💬 Chat with the parent now: https://wa.me/{$wa}\n"
+          . "\n💬 Chat with the parent now (opening message filled in): " . crm_bot_direct_chat_link($wa, $name) . "\n"
           . "📋 Full chat in MTT: {$link}\n"
           . "\nThe bot has stopped replying to them.";
 
@@ -1185,4 +1185,21 @@ function crm_bot_send_staff_reply(PDO $pdo, string $phone, string $text, array $
             ->execute([':f' => (int) $lead['id'], ':b' => mb_substr('WhatsApp reply: ' . $text, 0, 2000), ':u' => $user['id'] ?? null]);
     }
     return ['ok' => true, 'error' => null];
+}
+
+/**
+ * wa.me link to chat with a parent from a staff member's own WhatsApp, with an
+ * opening message prefilled so the parent knows who the new number is.
+ */
+function crm_bot_direct_chat_link(string $phone, string $parentName = ''): string
+{
+    $wa = preg_replace('/\D/', '', $phone);
+    if (strlen($wa) === 10) $wa = '91' . $wa;
+    $school = (string) app_setting('crm_school_name', 'The Little Graduates');
+    $first  = trim(explode(' ', trim($parentName))[0] ?? '');
+    if ($first === '' || preg_match('/^\+?\d+$/', $first)) $first = '';
+    $msg = 'Hi' . ($first !== '' ? ' ' . $first : '') . ', this is ' . $school . '. '
+         . 'I\'m following up on your WhatsApp chat with our assistant, and I\'m happy to help you personally. '
+         . 'You can reply to me here.';
+    return 'https://wa.me/' . $wa . '?text=' . rawurlencode($msg);
 }
