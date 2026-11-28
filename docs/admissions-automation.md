@@ -148,3 +148,10 @@ Staff can read every LGBot conversation in full on **Admissions → Bot chats**
   919562440111) through the same webhook. If a staff phone is outside the
   24-hour window, the webhook falls back to the approved `staff_reminder`
   template.
+- **Alert template:** handover alerts are sent as the WhatsApp template
+  `parent_handover_alert` (English, Utility). Its body has three parameters
+  (parent name, phone, reason) and one quick-reply button, **Send summary**,
+  whose payload is `sum:<parent last 10 digits>`. When staff tap it, LGBot
+  calls `crm/bot_summary.php`, which only answers alert numbers, and replies
+  with the full summary and a prefilled wa.me link. Until the template is
+  approved by Meta, n8n falls back to free text and then to `staff_reminder`.
