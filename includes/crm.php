@@ -1038,10 +1038,58 @@ function crm_bot_alert_phones(): array
 }
 
 /**
+ * Everything staff need to pick up a bot chat cold, as one WhatsApp message:
+ * who, why, the running summary, the last six messages, a one-tap link to
+ * chat with the parent from their own WhatsApp, and the full chat in MTT.
+ * Sent in handover alerts and when staff tap "Send summary" on the alert
+ * template (crm/bot_summary.php).
+ */
+function crm_bot_summary_text(PDO $pdo, string $phone, string $reason = '', string $lastMessage = ''): string
+{
+    $last10 = crm_phone_last10($phone);
+    $link   = app_base_url() . '/crm/bot_chats.php?phone=' . $last10;
+    $lead   = crm_bot_lead_for_phone($pdo, $phone);
+    $name   = $lead ? (string) $lead['primary_name'] : '';
+    $summary = '';
+    if ($lead) {
+        try {
+            $st = $pdo->prepare("SELECT wa_summary FROM inquiry_families WHERE id = :id");
+            $st->execute([':id' => (int) $lead['id']]);
+            $summary = trim((string) $st->fetchColumn());
+        } catch (Throwable $e) { /* wa_summary column missing (older schema) */ }
+    }
+    $recent = $pdo->prepare("SELECT direction, kind, body, contact_name FROM crm_bot_messages
+                             WHERE phone_last10 = :l AND kind <> 'handover'
+                             ORDER BY created_at DESC, id DESC LIMIT 6");
+    $recent->execute([':l' => $last10]);
+    $lines = [];
+    foreach (array_reverse($recent->fetchAll()) as $m) {
+        if ($name === '' && $m['contact_name']) $name = (string) $m['contact_name'];
+        $who = $m['direction'] === 'in' ? '👤' : ($m['kind'] === 'staff' ? '🧑' : '🤖');
+        $lines[] = $who . ' ' . mb_strimwidth(preg_replace('/\s+/', ' ', (string) $m['body']), 0, 140, '…');
+    }
+    if (!$lines && $lastMessage !== '') $lines[] = '👤 ' . mb_strimwidth($lastMessage, 0, 140, '…');
+    $wa = preg_replace('/\D/', '', $phone);
+    if (strlen($wa) === 10) $wa = '91' . $wa;
+    if ($name === '') $name = 'A parent';
+
+    return "🙋 *A parent needs you on WhatsApp*\n"
+         . "{$name} (+{$wa})\n"
+         . ($reason !== '' ? "Why: {$reason}\n" : '')
+         . ($summary !== '' ? "\n*Summary:* " . mb_strimwidth($summary, 0, 400, '…') . "\n" : '')
+         . ($lines ? "\n*What was said:*\n" . implode("\n", $lines) . "\n" : '')
+         . "\n💬 Chat with the parent now (opening message filled in): " . crm_bot_direct_chat_link($wa, $name) . "\n"
+         . "📋 Full chat in MTT: {$link}\n"
+         . ($lead && $lead['bot_paused_at'] !== null ? "\nThe bot has stopped replying to them." : '');
+}
+
+/**
  * Hand a bot conversation to a person: pause the bot for this parent, ring the
- * MTT bell for admins, and WhatsApp every app_settings.bot_handover_alert_phones
- * number a link to the chat (sent through n8n by crm_bot_wa_send()).
- * A chat that is already paused is not handed over (and alerted) again.
+ * MTT bell for admins, and alert every app_settings.bot_handover_alert_phones
+ * number on WhatsApp (through n8n, crm_bot_wa_send()). The alert is the
+ * approved template with a "Send summary" button; tapping it makes LGBot
+ * reply with crm_bot_summary_text(). A chat that is already paused is not
+ * handed over (or alerted) again.
  *
  * Returns ['handover' => bool, 'already' => bool, 'link' => url,
  *          'alert_phones' => [..], 'alert_text' => string, 'alerts_sent' => int].
@@ -1052,40 +1100,12 @@ function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, 
     $last10 = crm_phone_last10($phone);
     $link   = app_base_url() . '/crm/bot_chats.php?phone=' . $last10;
 
-    $st = $pdo->prepare("SELECT primary_name, bot_paused_at, wa_summary FROM inquiry_families WHERE id = :id");
-    try {
-        $st->execute([':id' => $leadId]);
-    } catch (Throwable $e) { // wa_summary column missing (older schema)
-        $st = $pdo->prepare("SELECT primary_name, bot_paused_at, NULL AS wa_summary FROM inquiry_families WHERE id = :id");
-        $st->execute([':id' => $leadId]);
-    }
-    $lead = $st->fetch() ?: ['primary_name' => $phone, 'bot_paused_at' => null, 'wa_summary' => null];
+    $st = $pdo->prepare("SELECT primary_name, bot_paused_at FROM inquiry_families WHERE id = :id");
+    $st->execute([':id' => $leadId]);
+    $lead = $st->fetch() ?: ['primary_name' => $phone, 'bot_paused_at' => null];
     $name = (string) $lead['primary_name'];
     $wa   = preg_replace('/\D/', '', $phone);
     if (strlen($wa) === 10) $wa = '91' . $wa;
-
-    // The alert must let staff pick up the chat cold: who, why, what was said,
-    // and one tap to chat with the parent directly.
-    $recent = $pdo->prepare("SELECT direction, kind, body FROM crm_bot_messages
-                             WHERE phone_last10 = :l AND kind <> 'handover'
-                             ORDER BY created_at DESC, id DESC LIMIT 6");
-    $recent->execute([':l' => $last10]);
-    $lines = [];
-    foreach (array_reverse($recent->fetchAll()) as $m) {
-        $who = $m['direction'] === 'in' ? '👤' : ($m['kind'] === 'staff' ? '🧑' : '🤖');
-        $lines[] = $who . ' ' . mb_strimwidth(preg_replace('/\s+/', ' ', (string) $m['body']), 0, 140, '…');
-    }
-    if (!$lines && $lastMessage !== '') $lines[] = '👤 ' . mb_strimwidth($lastMessage, 0, 140, '…');
-    $summary = trim((string) ($lead['wa_summary'] ?? ''));
-
-    $text = "🙋 *A parent needs you on WhatsApp*\n"
-          . "{$name} (+{$wa})\n"
-          . "Why: {$reason}\n"
-          . ($summary !== '' ? "\n*Summary:* " . mb_strimwidth($summary, 0, 400, '…') . "\n" : '')
-          . ($lines ? "\n*What was said:*\n" . implode("\n", $lines) . "\n" : '')
-          . "\n💬 Chat with the parent now (opening message filled in): " . crm_bot_direct_chat_link($wa, $name) . "\n"
-          . "📋 Full chat in MTT: {$link}\n"
-          . "\nThe bot has stopped replying to them.";
 
     if ($lead['bot_paused_at'] !== null) {
         return ['handover' => false, 'already' => true, 'link' => $link, 'alert_phones' => [], 'alert_text' => '', 'alerts_sent' => 0];
@@ -1093,6 +1113,7 @@ function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, 
 
     $pdo->prepare("UPDATE inquiry_families SET bot_paused_at = NOW(), bot_paused_by = NULL WHERE id = :id")
         ->execute([':id' => $leadId]);
+    $text = crm_bot_summary_text($pdo, $phone, $reason, $lastMessage);
     $pdo->prepare("INSERT INTO crm_bot_messages (family_id, phone, phone_last10, direction, kind, source_node, body, flag_reason)
                    VALUES (:f, :p, :l, 'out', 'handover', 'MTT', :b, :r)")
         ->execute([':f' => $leadId, ':p' => mb_substr($phone, 0, 20), ':l' => $last10,
@@ -1104,8 +1125,9 @@ function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, 
 
     // Alert staff on WhatsApp (through n8n, from the school's number).
     $sent = 0;
+    $tpl  = ['name' => $name, 'phone' => '+' . $wa, 'reason' => $reason, 'payload' => 'sum:' . $last10];
     foreach (crm_bot_alert_phones() as $to) {
-        if (crm_bot_wa_send($to, $text, true)['ok']) $sent++;
+        if (crm_bot_wa_send($to, $text, true, $tpl)['ok']) $sent++;
     }
 
     return ['handover' => true, 'already' => false, 'link' => $link,
@@ -1123,13 +1145,15 @@ function crm_bot_handover_reply(): string
 
 /**
  * Send one WhatsApp text from the school's Business number through the n8n
- * "LG Staff Reply" webhook (app_settings.bot_reply_webhook_url). With $alert,
- * n8n falls back to the approved staff_reminder template when the free text
- * is refused (staff phone outside WhatsApp's 24-hour window).
+ * "LG Staff Reply" webhook (app_settings.bot_reply_webhook_url). For an alert
+ * with $template (name, phone, reason, payload), n8n sends the approved
+ * parent_handover_alert template with a "Send summary" button, which reaches a
+ * staff phone even outside WhatsApp's 24-hour window; if the template isn't
+ * approved yet it falls back to $text, then to the staff_reminder template.
  *
  * Returns ['ok' => bool, 'wa_message_id' => ?string, 'error' => ?string].
  */
-function crm_bot_wa_send(string $to, string $text, bool $alert = false): array
+function crm_bot_wa_send(string $to, string $text, bool $alert = false, array $template = []): array
 {
     // Default: the n8n "LG Staff Reply" workflow on Railway.
     $url    = trim((string) app_setting('bot_reply_webhook_url', 'https://n8n-littlegraduates.up.railway.app/webhook/lg-staff-reply'));
@@ -1143,7 +1167,7 @@ function crm_bot_wa_send(string $to, string $text, bool $alert = false): array
     $ch = curl_init($url);
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode(['phone' => $to, 'text' => $text, 'alert' => $alert], JSON_UNESCAPED_UNICODE),
+        CURLOPT_POSTFIELDS     => json_encode(['phone' => $to, 'text' => $text, 'alert' => $alert, 'template' => $template ?: null], JSON_UNESCAPED_UNICODE),
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'X-Lead-Secret: ' . $secret],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 20,
