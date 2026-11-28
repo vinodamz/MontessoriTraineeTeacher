@@ -279,7 +279,7 @@ try {
         'reply_text' => $replyText,
         'documents'  => $documents,
         'intro'      => $intro,
-        // Fresh handover: n8n sends alert_text to each alert_phones number.
+        // Fresh handover: MTT already WhatsApped alert_text to staff.
         'handover'     => $handover['handover'],
         'handover_link'=> $handover['link'],
         'alert_phones' => $handover['alert_phones'],

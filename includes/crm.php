@@ -1023,7 +1023,7 @@ function crm_phone_last10(string $phone): string
 /**
  * Numbers that get a WhatsApp alert when the bot hands a chat to a person.
  * app_settings.bot_handover_alert_phones: comma/space separated, e.g.
- * "917028915026, 919562440111". n8n sends the alerts (MTT has no WhatsApp line).
+ * "917028915026, 919562440111". Sent through n8n by crm_bot_wa_send().
  */
 function crm_bot_alert_phones(): array
 {
@@ -1039,11 +1039,12 @@ function crm_bot_alert_phones(): array
 
 /**
  * Hand a bot conversation to a person: pause the bot for this parent, ring the
- * MTT bell for admins, and return what n8n needs to alert staff on WhatsApp.
+ * MTT bell for admins, and WhatsApp every app_settings.bot_handover_alert_phones
+ * number a link to the chat (sent through n8n by crm_bot_wa_send()).
  * A chat that is already paused is not handed over (and alerted) again.
  *
  * Returns ['handover' => bool, 'already' => bool, 'link' => url,
- *          'alert_phones' => [..], 'alert_text' => string].
+ *          'alert_phones' => [..], 'alert_text' => string, 'alerts_sent' => int].
  */
 function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, string $lastMessage = ''): array
 {
@@ -1061,7 +1062,7 @@ function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, 
           . " The bot has stopped replying to them. Take over: {$link}";
 
     if ($lead['bot_paused_at'] !== null) {
-        return ['handover' => false, 'already' => true, 'link' => $link, 'alert_phones' => [], 'alert_text' => ''];
+        return ['handover' => false, 'already' => true, 'link' => $link, 'alert_phones' => [], 'alert_text' => '', 'alerts_sent' => 0];
     }
 
     $pdo->prepare("UPDATE inquiry_families SET bot_paused_at = NOW(), bot_paused_by = NULL WHERE id = :id")
@@ -1075,8 +1076,14 @@ function crm_bot_handover(PDO $pdo, int $leadId, string $phone, string $reason, 
         $reason . ($lastMessage !== '' ? ' — "' . mb_strimwidth($lastMessage, 0, 160, '…') . '"' : ''),
         '/crm/bot_chats.php?phone=' . $last10, false);
 
+    // Alert staff on WhatsApp (through n8n, from the school's number).
+    $sent = 0;
+    foreach (crm_bot_alert_phones() as $to) {
+        if (crm_bot_wa_send($to, $text, true)['ok']) $sent++;
+    }
+
     return ['handover' => true, 'already' => false, 'link' => $link,
-            'alert_phones' => crm_bot_alert_phones(), 'alert_text' => $text];
+            'alert_phones' => crm_bot_alert_phones(), 'alert_text' => $text, 'alerts_sent' => $sent];
 }
 
 /** What the bot tells the parent when it hands over. */
@@ -1087,29 +1094,27 @@ function crm_bot_handover_reply(): string
 }
 
 /**
- * Send a staff member's WhatsApp reply to a parent through the n8n
- * "LG Staff Reply" webhook (app_settings.bot_reply_webhook_url), which sends it
- * from the school's WhatsApp Business number. Stores it in the transcript.
+ * Send one WhatsApp text from the school's Business number through the n8n
+ * "LG Staff Reply" webhook (app_settings.bot_reply_webhook_url). With $alert,
+ * n8n falls back to the approved staff_reminder template when the free text
+ * is refused (staff phone outside WhatsApp's 24-hour window).
  *
- * WhatsApp only allows free-text replies within 24 hours of the parent's last
- * message; outside that, Meta rejects it and we return the error.
- *
- * Returns ['ok' => bool, 'error' => ?string].
+ * Returns ['ok' => bool, 'wa_message_id' => ?string, 'error' => ?string].
  */
-function crm_bot_send_staff_reply(PDO $pdo, string $phone, string $text, array $user): array
+function crm_bot_wa_send(string $to, string $text, bool $alert = false): array
 {
     $url    = trim((string) app_setting('bot_reply_webhook_url', ''));
     $secret = (string) app_setting('wacrm_sso_secret', '');
     if ($url === '' || $secret === '') {
-        return ['ok' => false, 'error' => 'Replying from MTT is not set up yet (bot_reply_webhook_url).'];
+        return ['ok' => false, 'wa_message_id' => null, 'error' => 'Replying from MTT is not set up yet (bot_reply_webhook_url).'];
     }
-    $to = preg_replace('/\D/', '', $phone);
+    $to = preg_replace('/\D/', '', $to);
     if (strlen($to) === 10) $to = '91' . $to;
 
     $ch = curl_init($url);
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode(['phone' => $to, 'text' => $text], JSON_UNESCAPED_UNICODE),
+        CURLOPT_POSTFIELDS     => json_encode(['phone' => $to, 'text' => $text, 'alert' => $alert], JSON_UNESCAPED_UNICODE),
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'X-Lead-Secret: ' . $secret],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 20,
@@ -1122,15 +1127,31 @@ function crm_bot_send_staff_reply(PDO $pdo, string $phone, string $text, array $
     $res = is_string($body) ? json_decode($body, true) : null;
     if ($code < 200 || $code >= 300 || !is_array($res) || empty($res['ok'])) {
         $why = is_array($res) && !empty($res['error']) ? (string) $res['error'] : ($err ?: "HTTP $code");
-        return ['ok' => false, 'error' => 'WhatsApp did not accept the message: ' . mb_strimwidth($why, 0, 200, '…')];
+        return ['ok' => false, 'wa_message_id' => null, 'error' => 'WhatsApp did not accept the message: ' . mb_strimwidth($why, 0, 200, '…')];
     }
+    return ['ok' => true, 'wa_message_id' => !empty($res['wa_message_id']) ? mb_substr((string) $res['wa_message_id'], 0, 120) : null, 'error' => null];
+}
+
+/**
+ * A staff member's WhatsApp reply to a parent, sent with crm_bot_wa_send() and
+ * stored in the transcript and as a lead touchpoint. WhatsApp only allows free
+ * text within 24 hours of the parent's last message; outside it, Meta refuses.
+ *
+ * Returns ['ok' => bool, 'error' => ?string].
+ */
+function crm_bot_send_staff_reply(PDO $pdo, string $phone, string $text, array $user): array
+{
+    $to  = preg_replace('/\D/', '', $phone);
+    if (strlen($to) === 10) $to = '91' . $to;
+    $res = crm_bot_wa_send($to, $text);
+    if (!$res['ok']) return ['ok' => false, 'error' => $res['error']];
 
     $lead = crm_bot_lead_for_phone($pdo, $to);
     $pdo->prepare("INSERT INTO crm_bot_messages (family_id, phone, phone_last10, direction, kind, source_node, body, wa_message_id)
                    VALUES (:f, :p, :l, 'out', 'staff', :n, :b, :w)")
         ->execute([':f' => $lead ? (int) $lead['id'] : null, ':p' => $to, ':l' => crm_phone_last10($to),
                    ':n' => mb_substr((string) ($user['name'] ?? 'Staff'), 0, 80), ':b' => $text,
-                   ':w' => !empty($res['wa_message_id']) ? mb_substr((string) $res['wa_message_id'], 0, 120) : null]);
+                   ':w' => $res['wa_message_id']]);
     if ($lead) {
         $pdo->prepare("INSERT INTO inquiry_touchpoints (family_id, kind, occurred_at, body, created_by)
                        VALUES (:f, 'sms', NOW(), :b, :u)")

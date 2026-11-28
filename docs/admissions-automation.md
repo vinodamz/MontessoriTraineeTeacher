@@ -143,7 +143,8 @@ Staff can read every LGBot conversation in full on **Admissions → Bot chats**
 - **Handover:** `crm/bot_handover.php` (n8n calls it for "Talk to a human" or
   when the AI answers `HANDOVER`), and `bot_event.php` after two "unclear"
   messages within 30 minutes. Both pause the bot, ring the MTT bell for admins,
-  and return `alert_phones` plus `alert_text` (with a link to the chat). n8n
-  sends that alert on WhatsApp to each number in
-  `app_settings.bot_handover_alert_phones`. The default is 917028915026 and
-  919562440111.
+  and WhatsApp a link to the chat to each number in
+  `app_settings.bot_handover_alert_phones` (default 917028915026 and
+  919562440111) through the same webhook. If a staff phone is outside the
+  24-hour window, the webhook falls back to the approved `staff_reminder`
+  template.

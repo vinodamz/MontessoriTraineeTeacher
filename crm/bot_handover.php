@@ -4,14 +4,15 @@
  *
  * n8n calls this when the parent taps "Talk to a human", or when the AI agent
  * answers HANDOVER because it cannot answer confidently. MTT pauses the bot for
- * this parent, rings the bell for admins, and returns the WhatsApp alert that
- * n8n sends to every number in app_settings.bot_handover_alert_phones, with a
- * link that opens the chat on crm/bot_chats.php so staff can reply.
+ * this parent, rings the bell for admins, and WhatsApps every number in
+ * app_settings.bot_handover_alert_phones a link that opens the chat on
+ * crm/bot_chats.php so staff can reply (sent through the n8n LG Staff Reply
+ * webhook). n8n only has to send reply_text to the parent.
  *
  * Auth:  header  X-Lead-Secret: <app_settings.wacrm_sso_secret>
  * Body:  JSON { phone (required), name?, reason?, message? }
- * Reply: JSON { ok, lead_id, handover, already, link, alert_phones[], alert_text, reply_text }
- *        handover=false + already=true → chat was already with staff; send no alert.
+ * Reply: JSON { ok, lead_id, handover, already, link, alert_phones[], alert_text, alerts_sent, reply_text }
+ *        handover=false + already=true → chat was already with staff; nothing sent, reply_text null.
  */
 declare(strict_types=1);
 
