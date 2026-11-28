@@ -57,3 +57,17 @@ function app_workspace_public_path(string $path): bool
 {
     return in_array(parse_url($path, PHP_URL_PATH), ['/fees_calculator.php', '/receipt.php'], true);
 }
+
+/**
+ * Who may POST the bearer-to-session bridge. The web app frames it from an
+ * allowed origin. The phone app's WebView POSTs it itself (Android's
+ * loadRequest/postUrl): Chromium sends that browser-initiated navigation as
+ * Origin: null with Sec-Fetch-Site: none. A page on another site can also
+ * produce Origin: null (a sandboxed frame), but its browser then says
+ * Sec-Fetch-Site: cross-site, so that stays refused.
+ */
+function app_workspace_origin_allowed(string $origin, string $fetchSite): bool
+{
+    if ($origin === '' || api_allowed_browser_origin($origin)) return true;
+    return $origin === 'null' && in_array(strtolower($fetchSite), ['', 'none'], true);
+}
