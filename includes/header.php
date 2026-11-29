@@ -33,6 +33,13 @@ $unreadCount = $user ? unread_count((int)$user['id']) : 0;
         <span class="brand-mark"><?= e(app_name()) ?></span>
     </a>
     <?php if ($user): ?>
+        <?php /* Phones: the nav folds behind a Menu button (CSS-only toggle,
+                  works without JavaScript). Wider screens ignore it. */ ?>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
+        <label for="nav-toggle" class="nav-toggle-btn">
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+            <span>Menu</span>
+        </label>
         <nav>
             <?php if ($user['role'] === 'teacher'
                       && (user_has_module($user, 'students') || user_has_module($user, 'montessori'))):
