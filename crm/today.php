@@ -154,6 +154,13 @@ try {
         ORDER BY a.scheduled_at ASC")->fetchAll();
 } catch (Throwable $e) { /* table not migrated yet */ }
 
+// Bot messages staff still need to check (crm/bot_chats.php, migrate_081).
+$botToCheck = 0;
+try {
+    $botToCheck = (int)$pdo->query("SELECT COUNT(DISTINCT phone_last10) FROM crm_bot_messages
+        WHERE flag_reason IS NOT NULL AND reviewed_at IS NULL")->fetchColumn();
+} catch (Throwable $e) { /* table not migrated yet */ }
+
 $pageTitle = "Today — Admissions";
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -172,6 +179,14 @@ require __DIR__ . '/../includes/header.php';
         <a class="btn" href="/crm/index.php">Pipeline →</a>
     </div>
 </div>
+
+<?php if ($botToCheck > 0): ?>
+<section class="card" style="border-left:4px solid #e0a200;">
+    <strong>⚠ <?= $botToCheck ?> WhatsApp bot chat<?= $botToCheck === 1 ? '' : 's' ?> to check</strong>
+    — the bot or a parent mentioned a day, time, booking or promise.
+    <a class="btn btn-small" href="/crm/bot_chats.php?view=review">Check them →</a>
+</section>
+<?php endif; ?>
 
 <section class="card">
     <h3>🗓️ School visits today <span class="muted small">(<?= count($apptToday) ?>)</span></h3>

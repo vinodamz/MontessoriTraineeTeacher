@@ -115,3 +115,43 @@ Samples: {{1}}=3
 - **Phase D**: swap the out-of-window sends to the real template names once Meta approves them.
 
 Phases A–C can be built **while templates are in Meta review**; only Phase D needs the approvals.
+
+## Bot chats: what the WhatsApp bot tells parents (crm/bot_chats.php)
+
+Staff can read every LGBot conversation in full on **Admissions → Bot chats**
+(`/crm/bot_chats.php`), and on the app's Admissions screen, which shows the same page.
+
+- **Feed:** LGBot posts each parent message and each bot reply to
+  `crm/bot_message.php` (header `X-Lead-Secret`, same secret as `bot_event.php`).
+  Rows live in `crm_bot_messages` (migrate_081).
+- **Flags:** `crm_bot_flag()` marks bot replies that name a day or time, say
+  "confirmed/booked", offer a discount or promise a call. It also marks parent
+  messages that suggest a day or time. Staff tap **Looks fine** after checking.
+  The Today page shows how many chats still need a check.
+- **Pause:** **Pause bot for this parent** sets `inquiry_families.bot_paused_at`.
+  `bot_message.php` and `bot_event.php` then return `bot_paused: true` and no
+  reply text, and n8n must send nothing automatic to that parent.
+- **Visits:** a parent saying they want to visit no longer moves the lead to
+  *Tour scheduled*. They get the booking link, and staff get a follow-up for
+  the next day. Only a real booking on `book_visit.php` sets *Tour scheduled*.
+- **Reply from MTT:** the chat screen has a reply box (with quick replies) that
+  works on a phone. It posts to the n8n **LG Staff Reply** webhook
+  (`app_settings.bot_reply_webhook_url`, header `X-Lead-Secret`), which sends
+  from the school's WhatsApp Business number. Sending also pauses the bot for
+  that parent. WhatsApp only allows typed replies within 24 hours of the
+  parent's last message, so the box is disabled outside that window.
+- **Handover:** `crm/bot_handover.php` (n8n calls it for "Talk to a human" or
+  when the AI answers `HANDOVER`), and `bot_event.php` after two "unclear"
+  messages within 30 minutes. Both pause the bot, ring the MTT bell for admins,
+  and WhatsApp a link to the chat to each number in
+  `app_settings.bot_handover_alert_phones` (default 917028915026 and
+  919562440111) through the same webhook. If a staff phone is outside the
+  24-hour window, the webhook falls back to the approved `staff_reminder`
+  template.
+- **Alert template:** handover alerts are sent as the WhatsApp template
+  `parent_handover_alert` (English, Utility). Its body has three parameters
+  (parent name, phone, reason) and one quick-reply button, **Send summary**,
+  whose payload is `sum:<parent last 10 digits>`. When staff tap it, LGBot
+  calls `crm/bot_summary.php`, which only answers alert numbers, and replies
+  with the full summary and a prefilled wa.me link. Until the template is
+  approved by Meta, n8n falls back to free text and then to `staff_reminder`.
