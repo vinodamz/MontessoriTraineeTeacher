@@ -1863,3 +1863,55 @@ tr.timesheet-leave-pending { background: #f7f5f2; }
 .assessment-period-field select { width:100%; min-height:46px; margin:0; }
 .assessment-period-form .btn { min-height:46px; }
 @media(max-width:480px) { .assessment-period { padding:1rem; } .assessment-period-field { flex-basis:100%; max-width:none; } .assessment-period-form .btn-primary { flex:1; } }
+
+
+/* ----- Phone menu: the top nav folds behind a "Menu" button ----- */
+.nav-toggle, .nav-toggle-btn { display: none; }
+@media (max-width: 760px) {
+    .topbar { flex-wrap: wrap; row-gap: 0; }
+    .nav-toggle { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .brand-mark { font-size: 1rem; }
+    .nav-toggle-btn {
+        display: inline-flex; align-items: center; gap: .45rem;
+        padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--bg-card); color: var(--ink); font-weight: 700;
+        cursor: pointer; user-select: none; min-height: 44px;
+    }
+    .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after {
+        display: block; width: 16px; height: 2px; border-radius: 2px;
+        background: var(--accent); position: relative; content: "";
+    }
+    .nav-toggle-bars::before { position: absolute; top: -5px; }
+    .nav-toggle-bars::after  { position: absolute; top: 5px; }
+    .nav-toggle:focus-visible + .nav-toggle-btn { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .topbar nav { display: none; }
+    .nav-toggle:checked ~ nav {
+        display: grid; grid-template-columns: 1fr 1fr; gap: .25rem;
+        width: 100%; padding: .6rem 0 .4rem; margin-top: .5rem;
+        border-top: 1px solid var(--line);
+    }
+    .nav-toggle:checked ~ nav > a,
+    .nav-toggle:checked ~ nav > .more-menu > summary {
+        display: flex; align-items: center; min-height: 44px;
+        padding: .5rem .7rem; background: var(--bg-card);
+        border: 1px solid var(--line-soft); border-radius: var(--radius-sm);
+    }
+    /* Teacher nav's "More" list opens inline instead of floating. */
+    .nav-toggle:checked ~ nav > .more-menu { grid-column: 1 / -1; }
+    .nav-toggle:checked ~ nav .more-menu .more-menu-list {
+        position: static; box-shadow: none; display: grid;
+        grid-template-columns: 1fr 1fr; gap: .25rem; margin-top: .25rem;
+    }
+    /* Bell, avatar and log out share the last row. */
+    .nav-toggle:checked ~ nav > .bell { justify-content: center; }
+    .nav-toggle:checked ~ nav > .who { justify-content: flex-start; gap: .6rem; padding: .3rem .5rem; }
+    .nav-toggle:checked ~ nav .who-name,
+    .nav-toggle:checked ~ nav .who-role { display: inline; }
+    .nav-toggle:checked ~ nav > .who-out { grid-column: 1 / -1; justify-content: center; }
+}
+
+/* Wide screens: the logo keeps its room when the admin nav wraps to two rows. */
+.topbar .brand { flex-shrink: 0; }
+.brand-mark { white-space: nowrap; }
+.topbar nav { flex-wrap: wrap; justify-content: flex-end; }
