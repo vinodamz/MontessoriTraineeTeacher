@@ -39,7 +39,7 @@ require __DIR__ . '/header.php';
         <p class="muted"><?= e($meta['subtitle']) ?></p>
     </div>
     <?php if ($url !== ''): ?>
-        <div class="actionbar">
+        <div class="actionbar external-open-top">
             <a class="btn btn-primary" href="<?= e($openUrl) ?>" target="_blank" rel="noopener noreferrer">Open logged-in in new tab ↗</a>
         </div>
     <?php endif; ?>
@@ -56,6 +56,12 @@ require __DIR__ . '/header.php';
         </p>
     </div>
 <?php else: ?>
+    <?php /* Phones: an embedded app inside this page is cramped and its
+             sign-in is often blocked in a frame, so offer it full screen. */ ?>
+    <div class="external-phone-open">
+        <p>On a phone, <?= e($meta['name']) ?> works best on its own screen, with room to read chats and type replies.</p>
+        <a class="btn btn-primary" href="<?= e($openUrl) ?>" target="_blank" rel="noopener noreferrer">Open <?= e($meta['name']) ?> ↗</a>
+    </div>
     <div class="external-frame-wrap">
         <iframe class="external-frame"
                 src="<?= e($frameUrl) ?>"

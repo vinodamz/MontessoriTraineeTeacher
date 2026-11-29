@@ -1345,6 +1345,17 @@ a.admin-tile:hover {
 .app-icon-wacrm { background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); }
 .app-icon-n8n   { background: linear-gradient(135deg, #ea4b71 0%, #b3164b 100%); }
 .external-frame-wrap { display: flex; flex-direction: column; }
+.external-phone-open { display: none; }
+@media (max-width: 760px) {
+    .external-frame-wrap { display: none; }
+    .external-open-top { display: none; }
+    .external-phone-open {
+        display: block; padding: 1rem; border: 1px solid var(--line);
+        border-radius: var(--radius-sm); background: #fff;
+    }
+    .external-phone-open p { margin-top: 0; }
+    .external-phone-open .btn { display: block; width: 100%; text-align: center; padding-top: .8rem; padding-bottom: .8rem; }
+}
 .external-frame {
     width: 100%; height: calc(100vh - 220px); min-height: 480px;
     border: 1px solid var(--line); border-radius: var(--radius-sm);
