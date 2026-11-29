@@ -6,10 +6,11 @@ require_once __DIR__ . '/../includes/app_workspace.php';
 
 // Return the workspace error contract, including for a rejected frame origin.
 $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
-if ($origin !== '' && !api_allowed_browser_origin($origin)) {
+if (!app_workspace_origin_allowed($origin, (string)($_SERVER['HTTP_SEC_FETCH_SITE'] ?? ''))) {
     app_workspace_error('Open this tool from the Little Graduates app.', 403);
 }
-api_handle_cors();
+// The phone app's own sign-in POST carries Origin: null; CORS is for the web app.
+if ($origin !== 'null') api_handle_cors();
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {

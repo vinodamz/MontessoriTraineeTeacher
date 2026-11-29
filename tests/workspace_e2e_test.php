@@ -147,7 +147,8 @@ try {
         ['POST', ['token' => ['bad'], 'path' => $valid['path']], [], 401, 'array token'],
         ['POST', ['token' => str_repeat('b', 64), 'path' => $valid['path']], [], 401, 'invalid token'],
         ['POST', $valid, ['Origin: https://evil.test'], 403, 'foreign origin'],
-        ['POST', $valid, ['Origin: null'], 403, 'opaque origin'],
+        ['POST', $valid, ['Origin: null', 'Sec-Fetch-Site: cross-site'], 403, 'opaque cross-site frame'],
+        ['POST', $valid, ['Origin: null', 'Sec-Fetch-Site: same-site'], 403, 'opaque same-site frame'],
     ] as [$method, $fields, $headers, $expected, $name]) {
         [$status, $body, $responseHeaders] = request($base, '/app/open.php', $method, $fields, $headers);
         check($status === $expected, "$name returned $status");
@@ -162,6 +163,12 @@ try {
     [$status, $body, $headers] = request($base, '/app/open.php', 'POST', $valid,
         ['Cookie: ' . $oldCookie, 'Origin: https://app.thelittlegraduates.in']);
     check($status === 303, 'Valid bridge did not redirect');
+    // The phone app's WebView POST: browser-initiated, so Origin: null.
+    foreach ([['Origin: null', 'Sec-Fetch-Site: none'], ['Origin: null'], []] as $phoneHeaders) {
+        [$phoneStatus, , $phoneResponse] = request($base, '/app/open.php', 'POST', $valid, $phoneHeaders);
+        check($phoneStatus === 303 && in_array('Location: /fees/index.php', $phoneResponse, true),
+            'Phone WebView sign-in (' . (implode(', ', $phoneHeaders) ?: 'no Origin') . ") returned $phoneStatus");
+    }
     check(in_array('Location: /fees/index.php', $headers, true), 'Wrong redirect destination');
     check(!str_contains(implode('\n', $headers) . $body, $valid['token']), 'Token leaked into response');
     $newCookie = cookie($headers);
