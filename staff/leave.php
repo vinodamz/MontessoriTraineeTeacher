@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($op === 'apply') {
         $forUser = $isAdmin ? (int)($_POST['user_id'] ?? $user['id']) : (int)$user['id'];
         $type    = $_POST['leave_type'] ?? 'casual';
-        if (!array_key_exists($type, staff_leave_types())) $type = 'casual';
+        if (!array_key_exists($type, staff_leave_apply_types())) $type = 'casual';
         $start = $_POST['start_date'] ?? '';
         $end   = $_POST['end_date']   ?? $start;
         $reason = trim($_POST['reason'] ?? '') ?: null;
@@ -155,6 +155,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('/staff/leave.php' . (isset($_POST['user_id']) && (int)$_POST['user_id'] > 0 ? '?user_id=' . (int)$_POST['user_id'] : ''));
     }
 
+    // An absence the app turned into leave. The admin can give it the right
+    // type (sick, casual, unpaid, ...) or say the person was not absent.
+    if (($op === 'retype' || $op === 'not_absent') && $isAdmin) {
+        $rid = (int)($_POST['id'] ?? 0);
+        $q = db()->prepare("SELECT * FROM staff_leave_requests WHERE id = :id AND leave_type = 'absent' AND status = 'approved'");
+        $q->execute([':id' => $rid]);
+        $req = $q->fetch();
+        if ($req) {
+            if ($op === 'retype') {
+                $type = (string)($_POST['leave_type'] ?? '');
+                if (array_key_exists($type, staff_leave_apply_types())) {
+                    db()->prepare("UPDATE staff_leave_requests SET leave_type = :t, decided_by = :by WHERE id = :id")
+                        ->execute([':t' => $type, ':by' => (int)$user['id'], ':id' => $rid]);
+                    flash_set('ok', 'Changed to ' . staff_leave_apply_types()[$type] . ' leave.');
+                }
+            } else {
+                db()->prepare("UPDATE staff_leave_requests SET status = 'cancelled', decided_by = :by,
+                                      decision_note = 'Not absent (corrected by admin)' WHERE id = :id")
+                    ->execute([':by' => (int)$user['id'], ':id' => $rid]);
+                db()->prepare("UPDATE staff_attendance SET status = 'present', notes = 'Corrected by admin: not absent'
+                                WHERE user_id = :u AND att_date = :d AND status = 'leave'")
+                    ->execute([':u' => (int)$req['user_id'], ':d' => (string)$req['start_date']]);
+                flash_set('ok', 'Marked present on ' . date('j M', strtotime((string)$req['start_date'])) . '. No leave is taken for that day.');
+            }
+            staff_leave_resync_month((int)$req['user_id'],
+                (int)date('Y', strtotime((string)$req['start_date'])),
+                (int)date('n', strtotime((string)$req['start_date'])));
+        }
+        redirect('/staff/leave.php' . ((int)($_POST['user_id'] ?? 0) > 0 ? '?user_id=' . (int)$_POST['user_id'] : ''));
+    }
+
     if ($op === 'cancel') {
         $rid = (int)($_POST['id'] ?? 0);
         $stmt = db()->prepare("SELECT * FROM staff_leave_requests WHERE id = :id");
@@ -266,6 +297,7 @@ require __DIR__ . '/../includes/header.php';
         <h1>Leave</h1>
         <p class="muted">
             <a href="/staff/index.php">← Staff</a>
+            <?php if ($isAdmin): ?> · <a href="/staff/leave_balances.php">All balances and joining dates</a><?php endif; ?>
             <?php if ($focusStaff): ?> · for <strong><?= e($focusStaff['name']) ?></strong>
                 <a class="muted" href="/staff/leave.php">(clear)</a><?php endif; ?>
         </p>
@@ -292,7 +324,7 @@ require __DIR__ . '/../includes/header.php';
         <div class="field">
             <label>Type</label>
             <select name="leave_type">
-                <?php foreach (staff_leave_types() as $code => $label): ?>
+                <?php foreach (staff_leave_apply_types() as $code => $label): ?>
                     <option value="<?= e($code) ?>"><?= e($label) ?></option>
                 <?php endforeach; ?>
             </select>
@@ -473,6 +505,27 @@ require __DIR__ . '/../includes/header.php';
                                     <input type="hidden" name="user_id" value="<?= (int)$focusUser ?>">
                                     <input type="hidden" name="decision" value="rejected">
                                     <button class="btn btn-ghost" type="submit">Reject</button>
+                                </form>
+                            <?php elseif ($isAdmin && $r['status'] === 'approved' && $r['leave_type'] === 'absent'): ?>
+                                <form method="post" style="display:inline-flex; gap:.3rem; align-items:center;">
+                                    <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+                                    <input type="hidden" name="op" value="retype">
+                                    <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                                    <input type="hidden" name="user_id" value="<?= (int)$focusUser ?>">
+                                    <select name="leave_type" aria-label="Change leave type">
+                                        <?php foreach (staff_leave_apply_types() as $code => $label): ?>
+                                            <option value="<?= e($code) ?>"><?= e($label) ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <button class="btn btn-ghost" type="submit">Change</button>
+                                </form>
+                                <form method="post" style="display:inline;"
+                                      onsubmit="return confirm('Mark this day present and remove the leave?')">
+                                    <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+                                    <input type="hidden" name="op" value="not_absent">
+                                    <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                                    <input type="hidden" name="user_id" value="<?= (int)$focusUser ?>">
+                                    <button class="btn btn-ghost" type="submit">Not absent</button>
                                 </form>
                             <?php elseif ($r['status'] === 'pending' && (int)$r['user_id'] === (int)$user['id']): ?>
                                 <form method="post" style="display:inline;"

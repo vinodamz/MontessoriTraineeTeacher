@@ -127,9 +127,18 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 $pdo = db();
+// db() connects to whatever includes/config.php names, not the probe above.
+// The tables below are dropped, so never touch a database that is not the
+// throwaway test one (this once wiped a local dev database).
+$appDb = (string)$pdo->query('SELECT DATABASE()')->fetchColumn();
+if ($appDb !== 'mtt_leave_test') {
+    echo "skip database tests (includes/config.php points at '$appDb', not mtt_leave_test)\n";
+    exit($failed > 0 ? 1 : 0);
+}
 $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
 foreach ([
     'staff_payslips', 'staff_pay', 'staff_attendance', 'staff_leave_credits',
+    'staff_profiles', 'staff_leave_recalc_backup', 'staff_holidays',
     'staff_leave_requests', 'staff_leave_ledger', 'app_settings', 'users',
 ] as $table) {
     $pdo->exec("DROP TABLE IF EXISTS `$table`");
@@ -176,7 +185,7 @@ $pdo->exec("
     CREATE TABLE staff_leave_requests (
         id INT UNSIGNED NOT NULL AUTO_INCREMENT,
         user_id INT UNSIGNED NOT NULL,
-        leave_type ENUM('casual','sick','earned','unpaid','other') NOT NULL DEFAULT 'casual',
+        leave_type ENUM('casual','sick','earned','unpaid','other','absent') NOT NULL DEFAULT 'casual',
         start_date DATE NOT NULL,
         end_date DATE NOT NULL,
         half_day ENUM('','first','second') NOT NULL DEFAULT '',
@@ -209,8 +218,9 @@ $pdo->exec("
         check_in TIME NULL,
         check_out TIME NULL,
         notes VARCHAR(255) NULL,
-        marked_by INT UNSIGNED NULL,
-        PRIMARY KEY (id)
+        marked_by INT UNSIGNED NOT NULL,
+        PRIMARY KEY (id),
+        UNIQUE KEY uq_sa_user_date (user_id, att_date)
     ) ENGINE=InnoDB
 ");
 $pdo->exec("
@@ -230,6 +240,34 @@ $pdo->exec("
         other_deduction DECIMAL(10,2) NOT NULL DEFAULT 0,
         payable_days_basis TINYINT UNSIGNED NOT NULL DEFAULT 30,
         PRIMARY KEY (id)
+    ) ENGINE=InnoDB
+");
+
+$pdo->exec("
+    CREATE TABLE staff_profiles (
+        user_id INT UNSIGNED NOT NULL,
+        joined_on DATE NULL,
+        PRIMARY KEY (user_id)
+    ) ENGINE=InnoDB
+");
+$pdo->exec("
+    CREATE TABLE staff_leave_recalc_backup (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        run_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        run_by INT UNSIGNED NULL,
+        payload MEDIUMTEXT NOT NULL,
+        undone_at DATETIME NULL,
+        PRIMARY KEY (id)
+    ) ENGINE=InnoDB
+");
+
+$pdo->exec("
+    CREATE TABLE staff_holidays (
+        holiday_date DATE NOT NULL,
+        name VARCHAR(120) NOT NULL,
+        created_by INT UNSIGNED NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (holiday_date)
     ) ENGINE=InnoDB
 ");
 
@@ -268,7 +306,7 @@ expect_same($bina['balance'], 9.0, 'inactive balance does not grow');
 
 $chaya = staff_leave_balance_at($midMonthId, '2026-11-13');
 expect_same($chaya['from_open'], false, 'someone who joins after the change is not given a made-up history');
-expect_same($chaya['balance'], 0.0, 'a mid-month joiner waits until the next 1st');
+expect_same($chaya['balance'], 1.0, 'the joining month counts, even for a mid-month joiner');
 
 $diya = staff_leave_balance_at($firstId, '2026-11-13');
 expect_same($diya['balance'], 1.0, 'joining on the 1st earns that month credit');
@@ -350,6 +388,128 @@ $storedLop = (float)db()->query(
     "SELECT lop_days FROM staff_leave_requests WHERE user_id = $withCarry"
 )->fetchColumn();
 expect_same($storedLop, 1.0, 'the leave request records the one loss-of-pay day');
+
+// ---- Counting from the joining month, and rebuilding everyone ----------
+
+expect_same(staff_leave_months_inclusive('2026-01-20', '2026-01-31'), 1, 'joined in January: 1 month in January');
+expect_same(staff_leave_months_inclusive('2026-01-20', '2026-02-01'), 2, 'joined in January: 2 months in February');
+expect_same(staff_leave_months_inclusive('2025-12-31', '2026-11-30'), 12, 'December to November is 12 months');
+expect_same(staff_leave_months_inclusive('2026-12-01', '2026-11-30'), 0, 'not joined yet: 0 months');
+
+$asOf = date('Y-m-d');  // the catch-up always writes through today
+$monthsAsha = staff_leave_months_inclusive('2026-01-10', $asOf);
+staff_leave_joined_on_save($activeId, '2026-01-10');
+expect_same(staff_leave_joined_on($activeId), '2026-01-10', 'an admin-set joining date wins over the login date');
+
+$row = null;
+foreach (staff_leave_overview($asOf) as $r) if ($r['id'] === $activeId) $row = $r;
+expect_same($row['months'], $monthsAsha, 'overview counts months from the joining month, inclusive');
+expect_same($row['new_balance'], (float)$monthsAsha, 'no leave taken: balance equals months since joining');
+
+$meeraBefore = staff_leave_balance_at($withCarry, $asOf);
+$meeraRow = null;
+foreach (staff_leave_overview($asOf) as $r) if ($r['id'] === $withCarry) $meeraRow = $r;
+
+$ledgerBefore = (int)db()->query("SELECT COUNT(*) FROM staff_leave_ledger WHERE kind = 'opening'")->fetchColumn();
+$creditsBefore = (int)db()->query('SELECT COUNT(*) FROM staff_leave_credits')->fetchColumn();
+$run = staff_leave_recalc_apply(null);
+staff_leave_sync_reset();
+
+$ashaAfter = staff_leave_balance_at($activeId, $asOf);
+expect_same($ashaAfter['from_open'], false, 'after the rebuild there is no opening balance');
+expect_same($ashaAfter['balance'], (float)$monthsAsha, 'after the rebuild the balance is months since joining');
+
+$meeraAfter = staff_leave_balance_at($withCarry, $asOf);
+expect_same($meeraAfter['balance'], $meeraRow['new_balance'], 'the preview matches the balance after applying');
+$meeraLop = (float)db()->query("SELECT lop_days FROM staff_leave_requests WHERE user_id = $withCarry")->fetchColumn();
+expect_same($meeraLop, 0.0, 'this month leave is re-split: the larger balance now covers it');
+
+$binaAfter = staff_leave_balance_at($inactiveId, $asOf);
+expect_same($binaAfter['balance'], 9.0, 'inactive staff are left alone by the rebuild');
+
+$chayaAfter = staff_leave_balance_at($midMonthId, $asOf);
+expect_same($chayaAfter['balance'], 1.0, 'a November joiner still has 1 in November');
+
+staff_leave_recalc_undo($run['backup_id']);
+staff_leave_sync_reset();
+$GLOBALS['_staff_leave_synced'] = true;  // look at the restored rows without a fresh catch-up
+expect_same(
+    (int)db()->query("SELECT COUNT(*) FROM staff_leave_ledger WHERE kind = 'opening'")->fetchColumn(),
+    $ledgerBefore,
+    'undo puts every opening balance back'
+);
+expect_same(
+    (int)db()->query('SELECT COUNT(*) FROM staff_leave_credits')->fetchColumn(),
+    $creditsBefore,
+    'undo removes the credits the rebuild added'
+);
+expect_same(staff_leave_balance_at($withCarry, $asOf)['balance'], $meeraBefore['balance'], 'undo restores the old balance');
+expect_same(staff_leave_recalc_undo($run['backup_id']), false, 'the same run cannot be undone twice');
+
+// ---- Absent on a working day with no leave applied ---------------------
+
+$ravi = add_user('Ravi Absent', 'non_teaching', 1, '2026-11-01');
+staff_leave_setting_put('staff_weekly_off', '0');               // Sundays off
+staff_leave_setting_put('staff_absence_count_unmarked', '0');
+staff_leave_setting_put('staff_absence_leave_start', '2026-11-01');
+db()->exec("INSERT INTO staff_holidays (holiday_date, name) VALUES ('2026-11-09', 'Test holiday')");
+$absent = db()->prepare("INSERT INTO staff_attendance (user_id, att_date, status, marked_by) VALUES (:u, :d, 'absent', :m)");
+foreach (['2026-11-03', '2026-11-08', '2026-11-09', '2026-11-11'] as $d) {
+    $absent->execute([':u' => $ravi, ':d' => $d, ':m' => $ravi]);
+}
+// Approved leave marks its day as leave in attendance.
+db()->exec("INSERT INTO staff_attendance (user_id, att_date, status, marked_by) VALUES ($ravi, '2026-11-10', 'leave', $ravi)");
+$req = db()->prepare(
+    "INSERT INTO staff_leave_requests (user_id, leave_type, start_date, end_date, days_count, status)
+     VALUES (:u, :t, :d, :d2, 1, :s)"
+);
+$req->execute([':u' => $ravi, ':t' => 'sick',   ':d' => '2026-11-10', ':d2' => '2026-11-10', ':s' => 'approved']);
+$req->execute([':u' => $ravi, ':t' => 'casual', ':d' => '2026-11-11', ':d2' => '2026-11-11', ':s' => 'rejected']);
+
+expect_same(staff_is_working_day('2026-11-08', ['2026-11-09' => 'x'], [0]), false, 'Sunday is a day off');
+expect_same(staff_is_working_day('2026-11-09', ['2026-11-09' => 'x'], [0]), false, 'a holiday is a day off');
+expect_same(staff_is_working_day('2026-11-10', ['2026-11-09' => 'x'], [0]), true, 'Tuesday is a working day');
+
+staff_leave_sync_reset();
+staff_leave_sync_credits();          // Ravi's November credit (and the absence catch-up)
+staff_absence_sync('2026-11-29');
+$auto = db()->query(
+    "SELECT start_date FROM staff_leave_requests WHERE user_id = $ravi AND leave_type = 'absent' AND status = 'approved'"
+)->fetchAll(PDO::FETCH_COLUMN);
+expect_same($auto, ['2026-11-03'], 'only the uncovered absence on a working day becomes leave');
+expect_same(staff_absence_sync('2026-11-29'), 0, 'running it again writes nothing new');
+expect_same(
+    (string)db()->query("SELECT status FROM staff_attendance WHERE user_id = $ravi AND att_date = '2026-11-03'")->fetchColumn(),
+    'leave',
+    'the attendance day now reads as leave'
+);
+
+$raviSplit = staff_leave_month_split($ravi, 2026, 11);
+expect_same([$raviSplit['paid_days'], $raviSplit['lop_days']], [1.0, 1.0],
+    'the absence uses the one day of balance first, so the later sick day is loss of pay');
+$raviSlip = staff_payslip_draft($ravi, 2026, 11);
+expect_same($raviSlip['absent_leave_days'], 1.0, 'payslip shows 1 absent day taken as leave');
+expect_same($raviSlip['lop_absent_days'], 1.0, 'absence on a rejected-leave day is loss of pay; Sunday and holiday absences are not');
+expect_same($raviSlip['lop_days'], 2.0, 'total loss of pay: 1 sick beyond balance + 1 rejected');
+
+// Unmarked working days, when the school wants that.
+staff_leave_setting_put('staff_absence_count_unmarked', '1');
+staff_absence_sync('2026-11-05');
+$autoNow = db()->query(
+    "SELECT start_date FROM staff_leave_requests WHERE user_id = $ravi AND leave_type = 'absent' AND status = 'approved' ORDER BY start_date"
+)->fetchAll(PDO::FETCH_COLUMN);
+expect_same($autoNow, ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05'],
+    'with the setting on, working days with no attendance count too (Sunday the 1st does not)');
+
+// A holiday added afterwards takes the leave back.
+db()->exec("INSERT INTO staff_holidays (holiday_date, name) VALUES ('2026-11-04', 'Late holiday')");
+expect_same(staff_absence_clear_on(['2026-11-04'], 'Holiday added') >= 1, true, 'adding a holiday clears absence leave that day');
+expect_same(
+    (string)db()->query("SELECT status FROM staff_attendance WHERE user_id = $ravi AND att_date = '2026-11-04'")->fetchColumn(),
+    'holiday',
+    'and the attendance day becomes a holiday'
+);
+staff_leave_setting_put('staff_absence_count_unmarked', '0');
 
 echo "\n$passed passed, $failed failed (total)\n";
 exit($failed > 0 ? 1 : 0);

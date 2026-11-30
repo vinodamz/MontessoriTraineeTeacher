@@ -292,7 +292,19 @@ function staff_leave_types(): array
         'earned'  => 'Earned',
         'unpaid'  => 'Unpaid',
         'other'   => 'Other',
+        'absent'  => 'Absent, no leave applied',
     ];
+}
+
+/**
+ * Types a person can apply for. 'absent' is only ever written by the app
+ * (staff_absence_sync) for an absence nobody applied leave for.
+ */
+function staff_leave_apply_types(): array
+{
+    $t = staff_leave_types();
+    unset($t['absent']);
+    return $t;
 }
 
 function staff_leave_statuses(): array
@@ -336,8 +348,15 @@ function staff_leave_statuses(): array
 // given an opening equal to the balance the previous "completed month"
 // calculation showed on the day before the rule started. That keeps the
 // figure the school was already looking at, and the new credit begins on
-// top of it. Someone who joins later starts at zero and receives a day on
-// the first 1st that falls on or after the day they joined.
+// top of it.
+//
+// Leave is earned from the month a person joined, and that month counts:
+// someone who joined in January has 1 day in January, 2 in February, and
+// so on. The joining date is staff_profiles.joined_on, set by an admin on
+// staff/leave_balances.php; when it is empty, the day the login was created
+// is used. An admin can rebuild everyone's balance from their joining date
+// on that page (staff_leave_recalc_apply), which removes their opening
+// balances so the monthly credits alone carry the count.
 
 const STAFF_LEAVE_ACCRUAL_DEFAULT = 1.0;
 const STAFF_LEAVE_SEED_NOTE = 'Starting balance carried in when monthly leave credit began';
@@ -433,8 +452,9 @@ function staff_leave_allocate(float $available, array $lines): array
 function staff_leave_balance_explanation(array $balance): string
 {
     $rate = rtrim(rtrim(number_format((float)($balance['rate'] ?? 1), 1), '0'), '.');
-    return 'Active staff receive ' . $rate . ' paid leave day on the 1st of each month. '
-        . 'Days not used carry forward and are added to the next month\'s credit. '
+    return 'Active staff receive ' . $rate . ' paid leave day for every month from the month they joined, '
+        . 'including that month. Each month\'s day is added on the 1st. '
+        . 'Days not used carry forward. '
         . 'Leave beyond the balance, and all unpaid leave, is loss of pay on the payslip.';
 }
 
@@ -448,14 +468,15 @@ function staff_leave_starting_balance_note(array $balance): string
     if (!empty($balance['from_open'])) {
         return 'An admin set this starting balance. A new day is added on each 1st after that date.';
     }
-    return 'No starting balance has been set, so this person starts at zero and receives a day '
-        . 'on the first 1st that falls on or after the day they joined.';
+    return 'Counted from the month this person joined'
+        . (!empty($balance['since']) ? ' (' . date('M Y', strtotime((string)$balance['since'])) . ')' : '')
+        . ', one day per month including the joining month.';
 }
 
 /** Leave types that draw on the balance. 'unpaid' deliberately does not. */
 function staff_leave_paid_types(): array
 {
-    return ['casual', 'sick', 'earned', 'other'];
+    return ['casual', 'sick', 'earned', 'other', 'absent'];
 }
 
 /** Record an opening balance or an adjustment. */
@@ -574,7 +595,47 @@ function staff_leave_sync_reset(): void
     $GLOBALS['_staff_leave_synced'] = false;
 }
 
+/**
+ * The day this person joined: the date an admin set (staff_profiles.joined_on),
+ * or the day their login was created when none has been set.
+ */
 function staff_leave_joined_on(int $userId): string
+{
+    $set = staff_leave_joined_on_set($userId);
+    if ($set !== '') return $set;
+    return staff_leave_login_created_on($userId);
+}
+
+/** The joining date an admin entered, or '' if none. */
+function staff_leave_joined_on_set(int $userId): string
+{
+    try {
+        $s = db()->prepare('SELECT joined_on FROM staff_profiles WHERE user_id = :i');
+        $s->execute([':i' => $userId]);
+        $d = (string)($s->fetchColumn() ?: '');
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) ? $d : '';
+    } catch (Throwable $e) {
+        return '';   // column not migrated yet
+    }
+}
+
+/** Save (or clear, with '') the joining date for one person. */
+function staff_leave_joined_on_save(int $userId, string $date): void
+{
+    $date = preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) ? $date : null;
+    db()->prepare(
+        'INSERT INTO staff_profiles (user_id, joined_on) VALUES (:u, :d)
+         ON DUPLICATE KEY UPDATE joined_on = VALUES(joined_on)'
+    )->execute([':u' => $userId, ':d' => $date]);
+}
+
+/** Y-m-d before the first credit for someone with no opening balance. */
+function staff_leave_before_joining_month(string $joined): string
+{
+    return date('Y-m-d', strtotime(date('Y-m-01', strtotime($joined)) . ' -1 day'));
+}
+
+function staff_leave_login_created_on(int $userId): string
 {
     try {
         $s = db()->prepare('SELECT DATE(created_at) FROM users WHERE id = :i');
@@ -693,21 +754,29 @@ function staff_leave_sync_credits(): int
             if ($open) {
                 $after = (string)$open['entry_date'];
             } else {
+                // The joining month itself is credited.
                 $joined = staff_leave_joined_on($uid);
                 $anchor = ($joined !== '' && $joined > '2000-01-01') ? $joined : $floor;
-                $after  = date('Y-m-d', strtotime($anchor . ' -1 day'));
+                $after  = staff_leave_before_joining_month($anchor);
             }
+            // Every month after $after is due. The rule's start month is no
+            // longer a floor: a joining date set in the past brings its
+            // months with it.
+            $from = date('Y-m-d', strtotime($after . ' +1 day'));
             $have->execute([':u' => $uid, ':a' => $after]);
             $got = [];
             foreach ($have->fetchAll() as $row) {
                 $got[(string)$row['credit_month']] = true;
             }
-            foreach (staff_leave_credit_months($floor, $after, $today) as $month) {
+            foreach (staff_leave_credit_months($from, $after, $today) as $month) {
                 if (isset($got[$month])) continue;
                 $ins->execute([':u' => $uid, ':m' => $month, ':d' => $rate]);
                 if ($ins->rowCount() > 0) $n++;
             }
         }
+        // Absences on working days with no leave applied become leave.
+        try { staff_absence_sync(); } catch (Throwable $e) { /* calendar not migrated */ }
+
         // Keep this month's paid / loss-of-pay split on each request in step
         // with the balance, including for people who did not get a credit.
         $year = (int)date('Y');
@@ -783,7 +852,8 @@ function staff_leave_balance_at(int $userId, ?string $asOf = null): array
         $since   = ($joined !== '' && $joined > '2000-01-01') ? $joined : staff_leave_credit_start();
         if ($since > $asOf) $since = $asOf;
         $opening = 0.0;
-        $after   = date('Y-m-d', strtotime($since . ' -1 day'));
+        // The joining month is credited, so count from just before its 1st.
+        $after   = staff_leave_before_joining_month($since);
         $note    = '';
     }
 
@@ -871,6 +941,522 @@ function staff_leave_month_split(int $userId, int $year, int $month): array
         'closing_balance' => $alloc['closing_balance'],
         'lines'           => $alloc['lines'],
     ];
+}
+
+// ---- Leave balances overview and recalculation --------------------------
+//
+// The admin page staff/leave_balances.php lists every active staff member
+// with their joining date and balance, and can rebuild every balance from
+// the joining dates in one go:
+//
+//     balance = one day (the monthly rate) for each month from the joining
+//               month through this month, both included
+//             + adjustments since then
+//             − paid leave taken since then
+//
+// Loss of pay already recorded on past leave is left as it was: those days
+// were already deducted on a payslip, so they do not draw on the balance.
+//
+// The rebuild removes each person's opening balances (the starting figure
+// carried in when monthly credit began, and any "Set balance" an admin made)
+// and fills in the monthly credits from their joining month. What it removed
+// and added is kept in staff_leave_recalc_backup so it can be undone.
+
+/** Months from the joining month through $asOf's month, both included. */
+function staff_leave_months_inclusive(string $joined, string $asOf): int
+{
+    if ($joined === '' || $joined > $asOf) return 0;
+    $a = (int)date('Y', strtotime($joined)) * 12 + (int)date('n', strtotime($joined));
+    $b = (int)date('Y', strtotime($asOf)) * 12 + (int)date('n', strtotime($asOf));
+    return max(0, $b - $a + 1);
+}
+
+/**
+ * What the balance would be on $asOf if it were counted from the joining
+ * month, with no opening balance.
+ *
+ * Past months keep the loss of pay already recorded on each request. This
+ * month's leave is split again against the new figure, the same way
+ * staff_leave_month_split() will split it once the rebuild is applied, so
+ * the preview matches what the page shows afterwards.
+ *
+ * @return array{balance:float,earned:float,adjust:float,taken:float}
+ */
+function staff_leave_simulate_from_joining(int $uid, string $joined, string $asOf, float $rate): array
+{
+    $after      = staff_leave_before_joining_month($joined);
+    $monthStart = date('Y-m-01', strtotime($asOf));
+    $monthEnd   = date('Y-m-t', strtotime($asOf));
+    $prevEnd    = date('Y-m-d', strtotime($monthStart . ' -1 day'));
+
+    // Through the end of last month.
+    $earnedPrev = 0.0; $adjustPrev = 0.0; $takenPrev = 0.0;
+    if ($prevEnd > $after) {
+        $monthsPrev = staff_leave_months_inclusive($joined, $prevEnd);
+        $have       = staff_leave_credit_sum($uid, $after, $prevEnd);
+        $earnedPrev = (float)$have['days'] + max(0, $monthsPrev - (int)$have['n']) * $rate;
+        $adjustPrev = staff_leave_adjustments($uid, $after, $prevEnd);
+        $takenPrev  = staff_leave_taken($uid, $after, $prevEnd);
+    }
+    $carry = round($earnedPrev + $adjustPrev - $takenPrev, 2);
+
+    // This month.
+    $credit = 0.0;
+    if (date('Y-m-01', strtotime($joined)) <= $monthStart) {
+        $credit = staff_leave_credit_on($uid, $monthStart) ?: $rate;
+    }
+    $s = db()->prepare(
+        "SELECT id, leave_type, start_date, end_date, days_count FROM staff_leave_requests
+          WHERE user_id = :u AND status = 'approved' AND start_date >= :s AND start_date <= :e
+          ORDER BY start_date, id"
+    );
+    $s->execute([':u' => $uid, ':s' => $monthStart, ':e' => $monthEnd]);
+    $lines = [];
+    foreach ($s->fetchAll() as $r) {
+        $lines[] = [
+            'id' => (int)$r['id'], 'type' => (string)$r['leave_type'],
+            'from' => (string)$r['start_date'], 'to' => (string)$r['end_date'],
+            'days' => (float)$r['days_count'],
+            'draws' => in_array($r['leave_type'], staff_leave_paid_types(), true),
+        ];
+    }
+    $alloc = staff_leave_allocate($carry + $credit, $lines);
+    $paidNow = 0.0;
+    foreach ($alloc['lines'] as $l) {
+        if ($l['from'] <= $asOf) $paidNow += $l['paid'];
+    }
+    $adjustNow = staff_leave_adjustments($uid, max($after, $prevEnd), $asOf);
+
+    $earned = round($earnedPrev + $credit, 2);
+    $adjust = round($adjustPrev + $adjustNow, 2);
+    $taken  = round($takenPrev + $paidNow, 2);
+    return [
+        'balance' => round($earned + $adjust - $taken, 2),
+        'earned'  => $earned,
+        'adjust'  => $adjust,
+        'taken'   => $taken,
+    ];
+}
+
+/**
+ * One row per active staff member: today's balance and what it becomes when
+ * rebuilt from the joining date.
+ *
+ * @return list<array<string,mixed>>
+ */
+function staff_leave_overview(?string $asOf = null): array
+{
+    $asOf = $asOf ?: date('Y-m-d');
+    $rate = staff_leave_accrual_rate();
+    $openCount = db()->prepare(
+        "SELECT COUNT(*) FROM staff_leave_ledger WHERE user_id = :u AND kind = 'opening'"
+    );
+    $out = [];
+    foreach (staff_roster(true) as $p) {
+        $uid    = (int)$p['id'];
+        $now    = staff_leave_balance_at($uid, $asOf);
+        $set    = staff_leave_joined_on_set($uid);
+        $joined = staff_leave_joined_on($uid);
+        if ($joined === '') $joined = staff_leave_credit_start();
+        $after  = staff_leave_before_joining_month($joined);
+        $months = staff_leave_months_inclusive($joined, $asOf);
+        $sim    = staff_leave_simulate_from_joining($uid, $joined, $asOf, $rate);
+        $new    = $sim['balance'];
+        $adjust = $sim['adjust'];
+        $taken  = $sim['taken'];
+        $earned = $sim['earned'];
+
+        $openCount->execute([':u' => $uid]);
+        $out[] = [
+            'id'          => $uid,
+            'name'        => (string)$p['name'],
+            'role'        => (string)$p['role'],
+            'joined'      => $joined,
+            'joined_set'  => $set !== '',
+            'balance'     => (float)$now['balance'],
+            'from_open'   => (bool)$now['from_open'],
+            'opening_seed'=> (bool)$now['opening_seed'],
+            'openings'    => (int)$openCount->fetchColumn(),
+            'months'      => $months,
+            'earned'      => $earned,
+            'adjust'      => round($adjust, 2),
+            'taken'       => round($taken, 2),
+            'new_balance' => $new,
+            'change'      => round($new - (float)$now['balance'], 2),
+        ];
+    }
+    return $out;
+}
+
+/**
+ * Rebuild every active staff member's balance from their joining month.
+ *
+ * @return array{backup_id:int,people:int,removed_openings:int,added_credits:int,removed_credits:int}
+ */
+function staff_leave_recalc_apply(?int $by): array
+{
+    $pdo   = db();
+    $today = date('Y-m-d');
+    $snapCredits = static function () use ($pdo): array {
+        $set = [];
+        foreach ($pdo->query('SELECT user_id, credit_month, days FROM staff_leave_credits')->fetchAll() as $r) {
+            $set[(int)$r['user_id'] . '|' . (string)$r['credit_month']] = (float)$r['days'];
+        }
+        return $set;
+    };
+
+    $pdo->beginTransaction();
+    try {
+        // Make sure the one-time snapshot has already happened, so it cannot
+        // run after this and put the old figures back.
+        staff_leave_seed_openings();
+
+        $payload = ['openings' => [], 'credits_added' => [], 'credits_removed' => [], 'as_of' => $today];
+        $selOpen = $pdo->prepare("SELECT * FROM staff_leave_ledger WHERE user_id = :u AND kind = 'opening'");
+        $delOpen = $pdo->prepare("DELETE FROM staff_leave_ledger WHERE user_id = :u AND kind = 'opening'");
+        $selEarly = $pdo->prepare(
+            'SELECT credit_month, days FROM staff_leave_credits WHERE user_id = :u AND credit_month <= :a'
+        );
+        $delEarly = $pdo->prepare(
+            'DELETE FROM staff_leave_credits WHERE user_id = :u AND credit_month <= :a'
+        );
+        $people = 0;
+        foreach (staff_roster(true) as $p) {
+            $uid = (int)$p['id'];
+            $people++;
+            $selOpen->execute([':u' => $uid]);
+            foreach ($selOpen->fetchAll() as $row) $payload['openings'][] = $row;
+            $delOpen->execute([':u' => $uid]);
+
+            // A credit dated before the joining month does not belong.
+            $joined = staff_leave_joined_on($uid);
+            if ($joined === '') $joined = staff_leave_credit_start();
+            $before = staff_leave_before_joining_month($joined);
+            $selEarly->execute([':u' => $uid, ':a' => $before]);
+            foreach ($selEarly->fetchAll() as $c) {
+                $payload['credits_removed'][] = [
+                    'user_id' => $uid, 'credit_month' => (string)$c['credit_month'], 'days' => (float)$c['days'],
+                ];
+            }
+            $delEarly->execute([':u' => $uid, ':a' => $before]);
+        }
+
+        $beforeCredits = $snapCredits();
+        staff_leave_sync_reset();
+        staff_leave_sync_credits();
+        foreach ($snapCredits() as $k => $days) {
+            if (isset($beforeCredits[$k])) continue;
+            [$u, $m] = explode('|', $k, 2);
+            $payload['credits_added'][] = ['user_id' => (int)$u, 'credit_month' => $m];
+        }
+
+        $pdo->prepare('INSERT INTO staff_leave_recalc_backup (run_by, payload) VALUES (:b, :p)')
+            ->execute([':b' => $by, ':p' => json_encode($payload)]);
+        $id = (int)$pdo->lastInsertId();
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $e;
+    }
+
+    // Bring this month's paid / loss-of-pay split in line with the new balance.
+    foreach (staff_roster(true) as $p) {
+        staff_leave_resync_month((int)$p['id'], (int)date('Y'), (int)date('n'));
+    }
+    return [
+        'backup_id'        => $id,
+        'people'           => $people,
+        'removed_openings' => count($payload['openings']),
+        'added_credits'    => count($payload['credits_added']),
+        'removed_credits'  => count($payload['credits_removed']),
+    ];
+}
+
+/** The most recent recalculation that has not been undone, or null. */
+function staff_leave_recalc_last(): ?array
+{
+    try {
+        $r = db()->query(
+            'SELECT b.id, b.run_at, u.name AS by_name FROM staff_leave_recalc_backup b
+               LEFT JOIN users u ON u.id = b.run_by
+              WHERE b.undone_at IS NULL ORDER BY b.id DESC LIMIT 1'
+        )->fetch();
+        return $r ?: null;
+    } catch (Throwable $e) {
+        return null;
+    }
+}
+
+/** Put back what a recalculation removed and take away what it added. */
+function staff_leave_recalc_undo(int $backupId): bool
+{
+    $pdo = db();
+    $s = $pdo->prepare('SELECT payload FROM staff_leave_recalc_backup WHERE id = :i AND undone_at IS NULL');
+    $s->execute([':i' => $backupId]);
+    $raw = $s->fetchColumn();
+    if ($raw === false) return false;
+    $payload = json_decode((string)$raw, true);
+    if (!is_array($payload)) return false;
+
+    $pdo->beginTransaction();
+    try {
+        $del = $pdo->prepare('DELETE FROM staff_leave_credits WHERE user_id = :u AND credit_month = :m');
+        foreach ($payload['credits_added'] ?? [] as $c) {
+            $del->execute([':u' => (int)$c['user_id'], ':m' => (string)$c['credit_month']]);
+        }
+        $ins = $pdo->prepare(
+            'INSERT IGNORE INTO staff_leave_credits (user_id, credit_month, days) VALUES (:u, :m, :d)'
+        );
+        foreach ($payload['credits_removed'] ?? [] as $c) {
+            $ins->execute([':u' => (int)$c['user_id'], ':m' => (string)$c['credit_month'], ':d' => (float)$c['days']]);
+        }
+        $insOpen = $pdo->prepare(
+            "INSERT INTO staff_leave_ledger (user_id, entry_date, kind, days, note, created_by, created_at)
+             VALUES (:u, :d, 'opening', :n, :note, :by, :at)"
+        );
+        foreach ($payload['openings'] ?? [] as $o) {
+            $insOpen->execute([
+                ':u' => (int)$o['user_id'], ':d' => (string)$o['entry_date'], ':n' => (float)$o['days'],
+                ':note' => $o['note'] ?? null, ':by' => $o['created_by'] ?? null,
+                ':at' => (string)($o['created_at'] ?? date('Y-m-d H:i:s')),
+            ]);
+        }
+        $pdo->prepare('UPDATE staff_leave_recalc_backup SET undone_at = NOW() WHERE id = :i')
+            ->execute([':i' => $backupId]);
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $e;
+    }
+    foreach (staff_roster(true) as $p) {
+        staff_leave_resync_month((int)$p['id'], (int)date('Y'), (int)date('n'));
+    }
+    return true;
+}
+
+// ---- Staff calendar and absence taken as leave -------------------------
+//
+// A working day is any day that is not a weekly off day (app setting
+// staff_weekly_off, weekday numbers 0 = Sunday … 6 = Saturday) and not in
+// staff_holidays. When someone is absent on a working day and no leave
+// request covers it, the app writes an approved request of type 'absent'
+// ("Absent, no leave applied") for that day. From there it is ordinary
+// leave: it draws on the balance, and anything beyond the balance is loss
+// of pay on the payslip.
+//
+// "Absent" means the attendance row says absent. When the setting
+// staff_absence_count_unmarked is 1, a working day with no attendance row
+// at all counts too. Today is never counted: people can still check in.
+//
+// A request that is pending, approved or rejected covers its days, so it is
+// never doubled up. A rejected request leaves the absence as loss of pay,
+// which is what rejecting leave means. A cancelled request does not cover.
+
+const STAFF_ABSENCE_REASON = 'Absent on a working day with no leave applied';
+
+/** Weekly off days as weekday numbers, 0 = Sunday … 6 = Saturday. */
+function staff_weekly_off(): array
+{
+    $raw = (string)app_setting('staff_weekly_off', '0');
+    $out = [];
+    foreach (explode(',', $raw) as $p) {
+        $p = trim($p);
+        if ($p !== '' && ctype_digit($p) && (int)$p <= 6) $out[(int)$p] = (int)$p;
+    }
+    ksort($out);
+    return array_values($out);
+}
+
+function staff_weekday_names(): array
+{
+    return [0 => 'Sunday', 1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday',
+            4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday'];
+}
+
+/** @return array<string,string> Y-m-d => name */
+function staff_holidays_between(string $from, string $to): array
+{
+    try {
+        $s = db()->prepare(
+            'SELECT holiday_date, name FROM staff_holidays
+              WHERE holiday_date BETWEEN :f AND :t ORDER BY holiday_date'
+        );
+        $s->execute([':f' => $from, ':t' => $to]);
+        $out = [];
+        foreach ($s->fetchAll() as $r) $out[(string)$r['holiday_date']] = (string)$r['name'];
+        return $out;
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+function staff_is_working_day(string $date, array $holidays, array $weeklyOff): bool
+{
+    if (isset($holidays[$date])) return false;
+    return !in_array((int)date('w', strtotime($date)), $weeklyOff, true);
+}
+
+/** Working days in a month, after weekly offs and holidays. */
+function staff_working_days_in_month(int $year, int $month): int
+{
+    $start = sprintf('%04d-%02d-01', $year, $month);
+    $end   = date('Y-m-t', strtotime($start));
+    $hol   = staff_holidays_between($start, $end);
+    $off   = staff_weekly_off();
+    $n = 0;
+    for ($d = $start; $d <= $end; $d = date('Y-m-d', strtotime($d . ' +1 day'))) {
+        if (staff_is_working_day($d, $hol, $off)) $n++;
+    }
+    return $n;
+}
+
+function staff_absence_leave_start(): string
+{
+    $v = (string)app_setting('staff_absence_leave_start', '');
+    return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : '';
+}
+
+/** Days marked Absent that fall on working days of the month. */
+function staff_absent_working_days(int $userId, int $year, int $month): int
+{
+    $start = sprintf('%04d-%02d-01', $year, $month);
+    $end   = date('Y-m-t', strtotime($start));
+    $s = db()->prepare(
+        "SELECT att_date FROM staff_attendance
+          WHERE user_id = :u AND status = 'absent' AND att_date BETWEEN :s AND :e"
+    );
+    $s->execute([':u' => $userId, ':s' => $start, ':e' => $end]);
+    $hol = staff_holidays_between($start, $end);
+    $off = staff_weekly_off();
+    $n = 0;
+    foreach ($s->fetchAll() as $r) {
+        if (staff_is_working_day((string)$r['att_date'], $hol, $off)) $n++;
+    }
+    return $n;
+}
+
+/**
+ * Write "Absent, no leave applied" leave for every uncovered absence on a
+ * working day from the rule's start through yesterday. Safe to run on every
+ * page view: a day that already has a request is skipped.
+ *
+ * @return int requests written
+ */
+function staff_absence_sync(?string $through = null): int
+{
+    $start = staff_absence_leave_start();
+    if ($start === '') return 0;
+    $through = $through ?: date('Y-m-d', strtotime('-1 day'));
+    if ($start > $through) return 0;
+    try {
+        db()->query('SELECT 1 FROM staff_holidays LIMIT 1');
+    } catch (Throwable $e) {
+        return 0;   // not migrated yet
+    }
+
+    $pdo     = db();
+    $hol     = staff_holidays_between($start, $through);
+    $off     = staff_weekly_off();
+    $unmarked = app_setting('staff_absence_count_unmarked', '0') === '1';
+
+    $att = [];
+    $s = $pdo->prepare('SELECT user_id, att_date, status FROM staff_attendance WHERE att_date BETWEEN :f AND :t');
+    $s->execute([':f' => $start, ':t' => $through]);
+    foreach ($s->fetchAll() as $r) $att[(int)$r['user_id']][(string)$r['att_date']] = (string)$r['status'];
+
+    $covered = [];
+    $s = $pdo->prepare(
+        "SELECT user_id, start_date, end_date FROM staff_leave_requests
+          WHERE status IN ('pending','approved','rejected')
+            AND start_date <= :t AND end_date >= :f"
+    );
+    $s->execute([':f' => $start, ':t' => $through]);
+    foreach ($s->fetchAll() as $r) {
+        $d = max((string)$r['start_date'], $start);
+        $e = min((string)$r['end_date'], $through);
+        for (; $d <= $e; $d = date('Y-m-d', strtotime($d . ' +1 day'))) {
+            $covered[(int)$r['user_id']][$d] = true;
+        }
+    }
+
+    $insReq = $pdo->prepare(
+        "INSERT INTO staff_leave_requests
+            (user_id, leave_type, start_date, end_date, half_day, days_count, reason,
+             status, decided_at, decision_note)
+         VALUES (:u, 'absent', :d, :d2, '', 1, :r, 'approved', NOW(), 'Recorded automatically from attendance')"
+    );
+    $updAtt = $pdo->prepare(
+        "UPDATE staff_attendance SET status = 'leave', notes = COALESCE(notes, :n)
+          WHERE user_id = :u AND att_date = :d"
+    );
+    $insAtt = $pdo->prepare(
+        // marked_by is required; the person's own id, as for a self check-in.
+        "INSERT INTO staff_attendance (user_id, att_date, status, notes, marked_by)
+         VALUES (:u, :d, 'leave', :n, :u2)"
+    );
+
+    $n = 0;
+    $months = [];
+    foreach (staff_roster(true) as $p) {
+        $uid    = (int)$p['id'];
+        $joined = staff_leave_joined_on($uid);
+        $from   = ($joined !== '' && $joined > $start) ? $joined : $start;
+        for ($d = $from; $d <= $through; $d = date('Y-m-d', strtotime($d . ' +1 day'))) {
+            if (!staff_is_working_day($d, $hol, $off)) continue;
+            if (!empty($covered[$uid][$d])) continue;
+            $status = $att[$uid][$d] ?? null;
+            if ($status === 'absent') {
+                $updAtt->execute([':u' => $uid, ':d' => $d, ':n' => 'Absent, no leave applied']);
+            } elseif ($status === null && $unmarked) {
+                $insAtt->execute([':u' => $uid, ':d' => $d, ':n' => 'No attendance, no leave applied', ':u2' => $uid]);
+            } else {
+                continue;
+            }
+            $insReq->execute([':u' => $uid, ':d' => $d, ':d2' => $d, ':r' => STAFF_ABSENCE_REASON]);
+            $n++;
+            $months[$uid . '|' . substr($d, 0, 7)] = true;
+        }
+    }
+    foreach (array_keys($months) as $k) {
+        [$uid, $ym] = explode('|', $k, 2);
+        staff_leave_resync_month((int)$uid, (int)substr($ym, 0, 4), (int)substr($ym, 5, 2));
+    }
+    return $n;
+}
+
+/**
+ * Undo automatic absence leave on dates that turned out not to be working
+ * days (a holiday added afterwards). The attendance day becomes a holiday.
+ */
+function staff_absence_clear_on(array $dates, string $why): int
+{
+    if (!$dates) return 0;
+    $pdo = db();
+    $sel = $pdo->prepare(
+        "SELECT id, user_id, start_date FROM staff_leave_requests
+          WHERE leave_type = 'absent' AND status = 'approved' AND start_date = :d"
+    );
+    $can = $pdo->prepare(
+        "UPDATE staff_leave_requests SET status = 'cancelled', decision_note = :n WHERE id = :i"
+    );
+    $att = $pdo->prepare(
+        "UPDATE staff_attendance SET status = 'holiday' WHERE user_id = :u AND att_date = :d AND status = 'leave'"
+    );
+    $n = 0; $months = [];
+    foreach ($dates as $d) {
+        $sel->execute([':d' => $d]);
+        foreach ($sel->fetchAll() as $r) {
+            $can->execute([':n' => $why, ':i' => (int)$r['id']]);
+            $att->execute([':u' => (int)$r['user_id'], ':d' => $d]);
+            $months[(int)$r['user_id'] . '|' . substr($d, 0, 7)] = true;
+            $n++;
+        }
+    }
+    foreach (array_keys($months) as $k) {
+        [$uid, $ym] = explode('|', $k, 2);
+        staff_leave_resync_month((int)$uid, (int)substr($ym, 0, 4), (int)substr($ym, 5, 2));
+    }
+    return $n;
 }
 
 // ---- Leave notifications -------------------------------------------------
@@ -1663,7 +2249,12 @@ function staff_payslip_draft(int $userId, int $year, int $month): array
     $split     = staff_leave_resync_month($userId, $year, $month);
     $paidLeave = (float)$split['paid_days'];
     $lopLeave  = (float)$split['lop_days'];
-    $lopAbsent = (float)($att['absent'] ?? 0);
+    // Absent on a day off (a weekly off day or a holiday) costs nothing.
+    $lopAbsent = (float)staff_absent_working_days($userId, $year, $month);
+    $absentLeave = 0.0;
+    foreach ($split['lines'] as $line) {
+        if ($line['type'] === 'absent') $absentLeave += (float)$line['days'];
+    }
 
     $present   = (int)($att['present'] ?? 0) + (int)($att['late'] ?? 0) + (int)($att['wfh'] ?? 0);
     $lopDays   = round($lopLeave + $lopAbsent, 2);
@@ -1688,6 +2279,7 @@ function staff_payslip_draft(int $userId, int $year, int $month): array
         'lop_days'         => $lopDays,
         'lop_leave_days'   => round($lopLeave, 2),
         'lop_absent_days'  => round($lopAbsent, 2),
+        'absent_leave_days'=> round($absentLeave, 2),
         'leave_taken_days' => round($paidLeave + $lopLeave, 2),
         'leave_carry_days' => round((float)($split['opening_balance'] ?? 0), 2),
         'leave_credit_days'=> round((float)($split['credit_days'] ?? 0), 2),

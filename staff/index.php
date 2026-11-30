@@ -67,6 +67,8 @@ require __DIR__ . '/../includes/header.php';
         <a class="btn" href="/duties/admin.php">Duty lists</a>
         <a class="btn" href="/staff/shifts.php">Working hours</a>
         <a class="btn" href="/staff/leave.php">Leave requests</a>
+        <a class="btn" href="/staff/leave_balances.php">Leave balances</a>
+        <a class="btn" href="/staff/holidays.php">Holidays</a>
         <a class="btn" href="/staff/payroll.php">Payroll</a>
         <a class="btn" href="/staff/messages.php">Messages</a>
     </div>
