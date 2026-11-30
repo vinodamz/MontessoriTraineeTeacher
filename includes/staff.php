@@ -292,7 +292,19 @@ function staff_leave_types(): array
         'earned'  => 'Earned',
         'unpaid'  => 'Unpaid',
         'other'   => 'Other',
+        'absent'  => 'Absent, no leave applied',
     ];
+}
+
+/**
+ * Types a person can apply for. 'absent' is only ever written by the app
+ * (staff_absence_sync) for an absence nobody applied leave for.
+ */
+function staff_leave_apply_types(): array
+{
+    $t = staff_leave_types();
+    unset($t['absent']);
+    return $t;
 }
 
 function staff_leave_statuses(): array
@@ -464,7 +476,7 @@ function staff_leave_starting_balance_note(array $balance): string
 /** Leave types that draw on the balance. 'unpaid' deliberately does not. */
 function staff_leave_paid_types(): array
 {
-    return ['casual', 'sick', 'earned', 'other'];
+    return ['casual', 'sick', 'earned', 'other', 'absent'];
 }
 
 /** Record an opening balance or an adjustment. */
@@ -762,6 +774,9 @@ function staff_leave_sync_credits(): int
                 if ($ins->rowCount() > 0) $n++;
             }
         }
+        // Absences on working days with no leave applied become leave.
+        try { staff_absence_sync(); } catch (Throwable $e) { /* calendar not migrated */ }
+
         // Keep this month's paid / loss-of-pay split on each request in step
         // with the balance, including for people who did not get a credit.
         $year = (int)date('Y');
@@ -1217,6 +1232,231 @@ function staff_leave_recalc_undo(int $backupId): bool
         staff_leave_resync_month((int)$p['id'], (int)date('Y'), (int)date('n'));
     }
     return true;
+}
+
+// ---- Staff calendar and absence taken as leave -------------------------
+//
+// A working day is any day that is not a weekly off day (app setting
+// staff_weekly_off, weekday numbers 0 = Sunday … 6 = Saturday) and not in
+// staff_holidays. When someone is absent on a working day and no leave
+// request covers it, the app writes an approved request of type 'absent'
+// ("Absent, no leave applied") for that day. From there it is ordinary
+// leave: it draws on the balance, and anything beyond the balance is loss
+// of pay on the payslip.
+//
+// "Absent" means the attendance row says absent. When the setting
+// staff_absence_count_unmarked is 1, a working day with no attendance row
+// at all counts too. Today is never counted: people can still check in.
+//
+// A request that is pending, approved or rejected covers its days, so it is
+// never doubled up. A rejected request leaves the absence as loss of pay,
+// which is what rejecting leave means. A cancelled request does not cover.
+
+const STAFF_ABSENCE_REASON = 'Absent on a working day with no leave applied';
+
+/** Weekly off days as weekday numbers, 0 = Sunday … 6 = Saturday. */
+function staff_weekly_off(): array
+{
+    $raw = (string)app_setting('staff_weekly_off', '0');
+    $out = [];
+    foreach (explode(',', $raw) as $p) {
+        $p = trim($p);
+        if ($p !== '' && ctype_digit($p) && (int)$p <= 6) $out[(int)$p] = (int)$p;
+    }
+    ksort($out);
+    return array_values($out);
+}
+
+function staff_weekday_names(): array
+{
+    return [0 => 'Sunday', 1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday',
+            4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday'];
+}
+
+/** @return array<string,string> Y-m-d => name */
+function staff_holidays_between(string $from, string $to): array
+{
+    try {
+        $s = db()->prepare(
+            'SELECT holiday_date, name FROM staff_holidays
+              WHERE holiday_date BETWEEN :f AND :t ORDER BY holiday_date'
+        );
+        $s->execute([':f' => $from, ':t' => $to]);
+        $out = [];
+        foreach ($s->fetchAll() as $r) $out[(string)$r['holiday_date']] = (string)$r['name'];
+        return $out;
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+function staff_is_working_day(string $date, array $holidays, array $weeklyOff): bool
+{
+    if (isset($holidays[$date])) return false;
+    return !in_array((int)date('w', strtotime($date)), $weeklyOff, true);
+}
+
+/** Working days in a month, after weekly offs and holidays. */
+function staff_working_days_in_month(int $year, int $month): int
+{
+    $start = sprintf('%04d-%02d-01', $year, $month);
+    $end   = date('Y-m-t', strtotime($start));
+    $hol   = staff_holidays_between($start, $end);
+    $off   = staff_weekly_off();
+    $n = 0;
+    for ($d = $start; $d <= $end; $d = date('Y-m-d', strtotime($d . ' +1 day'))) {
+        if (staff_is_working_day($d, $hol, $off)) $n++;
+    }
+    return $n;
+}
+
+function staff_absence_leave_start(): string
+{
+    $v = (string)app_setting('staff_absence_leave_start', '');
+    return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : '';
+}
+
+/** Days marked Absent that fall on working days of the month. */
+function staff_absent_working_days(int $userId, int $year, int $month): int
+{
+    $start = sprintf('%04d-%02d-01', $year, $month);
+    $end   = date('Y-m-t', strtotime($start));
+    $s = db()->prepare(
+        "SELECT att_date FROM staff_attendance
+          WHERE user_id = :u AND status = 'absent' AND att_date BETWEEN :s AND :e"
+    );
+    $s->execute([':u' => $userId, ':s' => $start, ':e' => $end]);
+    $hol = staff_holidays_between($start, $end);
+    $off = staff_weekly_off();
+    $n = 0;
+    foreach ($s->fetchAll() as $r) {
+        if (staff_is_working_day((string)$r['att_date'], $hol, $off)) $n++;
+    }
+    return $n;
+}
+
+/**
+ * Write "Absent, no leave applied" leave for every uncovered absence on a
+ * working day from the rule's start through yesterday. Safe to run on every
+ * page view: a day that already has a request is skipped.
+ *
+ * @return int requests written
+ */
+function staff_absence_sync(?string $through = null): int
+{
+    $start = staff_absence_leave_start();
+    if ($start === '') return 0;
+    $through = $through ?: date('Y-m-d', strtotime('-1 day'));
+    if ($start > $through) return 0;
+    try {
+        db()->query('SELECT 1 FROM staff_holidays LIMIT 1');
+    } catch (Throwable $e) {
+        return 0;   // not migrated yet
+    }
+
+    $pdo     = db();
+    $hol     = staff_holidays_between($start, $through);
+    $off     = staff_weekly_off();
+    $unmarked = app_setting('staff_absence_count_unmarked', '0') === '1';
+
+    $att = [];
+    $s = $pdo->prepare('SELECT user_id, att_date, status FROM staff_attendance WHERE att_date BETWEEN :f AND :t');
+    $s->execute([':f' => $start, ':t' => $through]);
+    foreach ($s->fetchAll() as $r) $att[(int)$r['user_id']][(string)$r['att_date']] = (string)$r['status'];
+
+    $covered = [];
+    $s = $pdo->prepare(
+        "SELECT user_id, start_date, end_date FROM staff_leave_requests
+          WHERE status IN ('pending','approved','rejected')
+            AND start_date <= :t AND end_date >= :f"
+    );
+    $s->execute([':f' => $start, ':t' => $through]);
+    foreach ($s->fetchAll() as $r) {
+        $d = max((string)$r['start_date'], $start);
+        $e = min((string)$r['end_date'], $through);
+        for (; $d <= $e; $d = date('Y-m-d', strtotime($d . ' +1 day'))) {
+            $covered[(int)$r['user_id']][$d] = true;
+        }
+    }
+
+    $insReq = $pdo->prepare(
+        "INSERT INTO staff_leave_requests
+            (user_id, leave_type, start_date, end_date, half_day, days_count, reason,
+             status, decided_at, decision_note)
+         VALUES (:u, 'absent', :d, :d2, '', 1, :r, 'approved', NOW(), 'Recorded automatically from attendance')"
+    );
+    $updAtt = $pdo->prepare(
+        "UPDATE staff_attendance SET status = 'leave', notes = COALESCE(notes, :n)
+          WHERE user_id = :u AND att_date = :d"
+    );
+    $insAtt = $pdo->prepare(
+        // marked_by is required; the person's own id, as for a self check-in.
+        "INSERT INTO staff_attendance (user_id, att_date, status, notes, marked_by)
+         VALUES (:u, :d, 'leave', :n, :u2)"
+    );
+
+    $n = 0;
+    $months = [];
+    foreach (staff_roster(true) as $p) {
+        $uid    = (int)$p['id'];
+        $joined = staff_leave_joined_on($uid);
+        $from   = ($joined !== '' && $joined > $start) ? $joined : $start;
+        for ($d = $from; $d <= $through; $d = date('Y-m-d', strtotime($d . ' +1 day'))) {
+            if (!staff_is_working_day($d, $hol, $off)) continue;
+            if (!empty($covered[$uid][$d])) continue;
+            $status = $att[$uid][$d] ?? null;
+            if ($status === 'absent') {
+                $updAtt->execute([':u' => $uid, ':d' => $d, ':n' => 'Absent, no leave applied']);
+            } elseif ($status === null && $unmarked) {
+                $insAtt->execute([':u' => $uid, ':d' => $d, ':n' => 'No attendance, no leave applied', ':u2' => $uid]);
+            } else {
+                continue;
+            }
+            $insReq->execute([':u' => $uid, ':d' => $d, ':d2' => $d, ':r' => STAFF_ABSENCE_REASON]);
+            $n++;
+            $months[$uid . '|' . substr($d, 0, 7)] = true;
+        }
+    }
+    foreach (array_keys($months) as $k) {
+        [$uid, $ym] = explode('|', $k, 2);
+        staff_leave_resync_month((int)$uid, (int)substr($ym, 0, 4), (int)substr($ym, 5, 2));
+    }
+    return $n;
+}
+
+/**
+ * Undo automatic absence leave on dates that turned out not to be working
+ * days (a holiday added afterwards). The attendance day becomes a holiday.
+ */
+function staff_absence_clear_on(array $dates, string $why): int
+{
+    if (!$dates) return 0;
+    $pdo = db();
+    $sel = $pdo->prepare(
+        "SELECT id, user_id, start_date FROM staff_leave_requests
+          WHERE leave_type = 'absent' AND status = 'approved' AND start_date = :d"
+    );
+    $can = $pdo->prepare(
+        "UPDATE staff_leave_requests SET status = 'cancelled', decision_note = :n WHERE id = :i"
+    );
+    $att = $pdo->prepare(
+        "UPDATE staff_attendance SET status = 'holiday' WHERE user_id = :u AND att_date = :d AND status = 'leave'"
+    );
+    $n = 0; $months = [];
+    foreach ($dates as $d) {
+        $sel->execute([':d' => $d]);
+        foreach ($sel->fetchAll() as $r) {
+            $can->execute([':n' => $why, ':i' => (int)$r['id']]);
+            $att->execute([':u' => (int)$r['user_id'], ':d' => $d]);
+            $months[(int)$r['user_id'] . '|' . substr($d, 0, 7)] = true;
+            $n++;
+        }
+    }
+    foreach (array_keys($months) as $k) {
+        [$uid, $ym] = explode('|', $k, 2);
+        staff_leave_resync_month((int)$uid, (int)substr($ym, 0, 4), (int)substr($ym, 5, 2));
+    }
+    return $n;
 }
 
 // ---- Leave notifications -------------------------------------------------
@@ -2009,7 +2249,12 @@ function staff_payslip_draft(int $userId, int $year, int $month): array
     $split     = staff_leave_resync_month($userId, $year, $month);
     $paidLeave = (float)$split['paid_days'];
     $lopLeave  = (float)$split['lop_days'];
-    $lopAbsent = (float)($att['absent'] ?? 0);
+    // Absent on a day off (a weekly off day or a holiday) costs nothing.
+    $lopAbsent = (float)staff_absent_working_days($userId, $year, $month);
+    $absentLeave = 0.0;
+    foreach ($split['lines'] as $line) {
+        if ($line['type'] === 'absent') $absentLeave += (float)$line['days'];
+    }
 
     $present   = (int)($att['present'] ?? 0) + (int)($att['late'] ?? 0) + (int)($att['wfh'] ?? 0);
     $lopDays   = round($lopLeave + $lopAbsent, 2);
@@ -2034,6 +2279,7 @@ function staff_payslip_draft(int $userId, int $year, int $month): array
         'lop_days'         => $lopDays,
         'lop_leave_days'   => round($lopLeave, 2),
         'lop_absent_days'  => round($lopAbsent, 2),
+        'absent_leave_days'=> round($absentLeave, 2),
         'leave_taken_days' => round($paidLeave + $lopLeave, 2),
         'leave_carry_days' => round((float)($split['opening_balance'] ?? 0), 2),
         'leave_credit_days'=> round((float)($split['credit_days'] ?? 0), 2),

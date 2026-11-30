@@ -210,7 +210,7 @@ function api_staff_leave(array $user, array $in): array
     if ($op !== 'apply') api_error('Unknown leave action.', 400, 'bad_request');
 
     $type = (string)($in['leave_type'] ?? 'casual');
-    if (!array_key_exists($type, staff_leave_types())) $type = 'casual';
+    if (!array_key_exists($type, staff_leave_apply_types())) $type = 'casual';
     $start = (string)($in['start_date'] ?? '');
     $end = (string)($in['end_date'] ?? $start);
     $reason = trim((string)($in['reason'] ?? ''));

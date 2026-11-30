@@ -51,17 +51,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['op'] ?? '') === 'issue') {
         INSERT INTO staff_payslips
             (user_id, period_year, period_month, working_days, present_days,
              paid_leave_days, lop_days, lop_leave_days, lop_absent_days,
-             leave_carry_days, leave_credit_days,
+             leave_carry_days, leave_credit_days, absent_leave_days,
              hours_worked, earnings_json, deductions_json,
              gross_earnings, lop_amount, total_deductions, net_pay, notes, generated_by)
         VALUES
-            (:u, :y, :m, :wd, :pd, :pl, :lop, :lopl, :lopa, :carry, :credit, :hrs, :ej, :dj,
+            (:u, :y, :m, :wd, :pd, :pl, :lop, :lopl, :lopa, :carry, :credit, :absl, :hrs, :ej, :dj,
              :gross, :lopamt, :totded, :net, :notes, :by)
         ON DUPLICATE KEY UPDATE
             working_days = VALUES(working_days), present_days = VALUES(present_days),
             paid_leave_days = VALUES(paid_leave_days), lop_days = VALUES(lop_days),
             lop_leave_days = VALUES(lop_leave_days), lop_absent_days = VALUES(lop_absent_days),
             leave_carry_days = VALUES(leave_carry_days), leave_credit_days = VALUES(leave_credit_days),
+            absent_leave_days = VALUES(absent_leave_days),
             hours_worked = VALUES(hours_worked), earnings_json = VALUES(earnings_json),
             deductions_json = VALUES(deductions_json), gross_earnings = VALUES(gross_earnings),
             lop_amount = VALUES(lop_amount), total_deductions = VALUES(total_deductions),
@@ -77,6 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['op'] ?? '') === 'issue') {
         ':lopa' => max(0.0, $lopDays - (float)($draft['lop_leave_days'] ?? 0)),
         ':carry' => $draft['leave_carry_days'] ?? null,
         ':credit' => $draft['leave_credit_days'] ?? null,
+        ':absl' => $draft['absent_leave_days'] ?? null,
         ':hrs' => $draft['hours_worked'],
         ':ej' => json_encode($draft['earnings'], JSON_UNESCAPED_UNICODE),
         ':dj' => json_encode($draft['deductions'], JSON_UNESCAPED_UNICODE),
@@ -105,6 +107,7 @@ if ($issued) {
             ? (float)$issued['leave_carry_days'] : null,
         'leave_credit_days'=> array_key_exists('leave_credit_days', $issued) && $issued['leave_credit_days'] !== null
             ? (float)$issued['leave_credit_days'] : null,
+        'absent_leave_days'=> isset($issued['absent_leave_days']) ? (float)$issued['absent_leave_days'] : null,
         'hours_worked'     => (float)$issued['hours_worked'],
         'earnings'         => $earnings,
         'deductions'       => $deductions,
@@ -219,6 +222,9 @@ require __DIR__ . '/../includes/header.php';
                     <tr><td>Added on the 1st of this month</td><td><?= e($dd($credit)) ?> day<?= (float)$credit == 1 ? '' : 's' ?></td></tr>
                 <?php endif; ?>
                 <tr><td>Leave taken</td><td><?= e($dd($leaveTaken)) ?> day<?= (float)$leaveTaken == 1 ? '' : 's' ?></td></tr>
+                <?php $absLeave = (float)($view['absent_leave_days'] ?? 0); if ($absLeave > 0): ?>
+                    <tr><td class="muted">of which absent with no leave applied</td><td><?= e($dd($absLeave)) ?> day<?= $absLeave == 1 ? '' : 's' ?></td></tr>
+                <?php endif; ?>
                 <tr><td>Paid leave (covered by the balance)</td><td><?= e($dd($paidLeave)) ?> day<?= (float)$paidLeave == 1 ? '' : 's' ?></td></tr>
                 <tr><td>Loss of pay — leave beyond the balance</td><td><?= e($dd($lopLeave)) ?> day<?= (float)$lopLeave == 1 ? '' : 's' ?></td></tr>
                 <tr><td>Loss of pay — absent</td><td><?= e($dd($lopAbsent)) ?> day<?= (float)$lopAbsent == 1 ? '' : 's' ?></td></tr>

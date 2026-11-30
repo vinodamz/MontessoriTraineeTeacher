@@ -93,7 +93,8 @@ require __DIR__ . '/../includes/header.php';
         <h1>Leave balances</h1>
         <p class="muted">
             <a href="/staff/index.php">← Staff</a> ·
-            <a href="/staff/leave.php">Leave requests</a>
+            <a href="/staff/leave.php">Leave requests</a> ·
+            <a href="/staff/holidays.php">Holidays</a>
         </p>
     </div>
 </div>

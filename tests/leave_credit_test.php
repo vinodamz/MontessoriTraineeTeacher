@@ -138,7 +138,7 @@ if ($appDb !== 'mtt_leave_test') {
 $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
 foreach ([
     'staff_payslips', 'staff_pay', 'staff_attendance', 'staff_leave_credits',
-    'staff_profiles', 'staff_leave_recalc_backup',
+    'staff_profiles', 'staff_leave_recalc_backup', 'staff_holidays',
     'staff_leave_requests', 'staff_leave_ledger', 'app_settings', 'users',
 ] as $table) {
     $pdo->exec("DROP TABLE IF EXISTS `$table`");
@@ -185,7 +185,7 @@ $pdo->exec("
     CREATE TABLE staff_leave_requests (
         id INT UNSIGNED NOT NULL AUTO_INCREMENT,
         user_id INT UNSIGNED NOT NULL,
-        leave_type ENUM('casual','sick','earned','unpaid','other') NOT NULL DEFAULT 'casual',
+        leave_type ENUM('casual','sick','earned','unpaid','other','absent') NOT NULL DEFAULT 'casual',
         start_date DATE NOT NULL,
         end_date DATE NOT NULL,
         half_day ENUM('','first','second') NOT NULL DEFAULT '',
@@ -218,8 +218,9 @@ $pdo->exec("
         check_in TIME NULL,
         check_out TIME NULL,
         notes VARCHAR(255) NULL,
-        marked_by INT UNSIGNED NULL,
-        PRIMARY KEY (id)
+        marked_by INT UNSIGNED NOT NULL,
+        PRIMARY KEY (id),
+        UNIQUE KEY uq_sa_user_date (user_id, att_date)
     ) ENGINE=InnoDB
 ");
 $pdo->exec("
@@ -257,6 +258,16 @@ $pdo->exec("
         payload MEDIUMTEXT NOT NULL,
         undone_at DATETIME NULL,
         PRIMARY KEY (id)
+    ) ENGINE=InnoDB
+");
+
+$pdo->exec("
+    CREATE TABLE staff_holidays (
+        holiday_date DATE NOT NULL,
+        name VARCHAR(120) NOT NULL,
+        created_by INT UNSIGNED NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (holiday_date)
     ) ENGINE=InnoDB
 ");
 
@@ -434,6 +445,71 @@ expect_same(
 );
 expect_same(staff_leave_balance_at($withCarry, $asOf)['balance'], $meeraBefore['balance'], 'undo restores the old balance');
 expect_same(staff_leave_recalc_undo($run['backup_id']), false, 'the same run cannot be undone twice');
+
+// ---- Absent on a working day with no leave applied ---------------------
+
+$ravi = add_user('Ravi Absent', 'non_teaching', 1, '2026-11-01');
+staff_leave_setting_put('staff_weekly_off', '0');               // Sundays off
+staff_leave_setting_put('staff_absence_count_unmarked', '0');
+staff_leave_setting_put('staff_absence_leave_start', '2026-11-01');
+db()->exec("INSERT INTO staff_holidays (holiday_date, name) VALUES ('2026-11-09', 'Test holiday')");
+$absent = db()->prepare("INSERT INTO staff_attendance (user_id, att_date, status, marked_by) VALUES (:u, :d, 'absent', :m)");
+foreach (['2026-11-03', '2026-11-08', '2026-11-09', '2026-11-11'] as $d) {
+    $absent->execute([':u' => $ravi, ':d' => $d, ':m' => $ravi]);
+}
+// Approved leave marks its day as leave in attendance.
+db()->exec("INSERT INTO staff_attendance (user_id, att_date, status, marked_by) VALUES ($ravi, '2026-11-10', 'leave', $ravi)");
+$req = db()->prepare(
+    "INSERT INTO staff_leave_requests (user_id, leave_type, start_date, end_date, days_count, status)
+     VALUES (:u, :t, :d, :d2, 1, :s)"
+);
+$req->execute([':u' => $ravi, ':t' => 'sick',   ':d' => '2026-11-10', ':d2' => '2026-11-10', ':s' => 'approved']);
+$req->execute([':u' => $ravi, ':t' => 'casual', ':d' => '2026-11-11', ':d2' => '2026-11-11', ':s' => 'rejected']);
+
+expect_same(staff_is_working_day('2026-11-08', ['2026-11-09' => 'x'], [0]), false, 'Sunday is a day off');
+expect_same(staff_is_working_day('2026-11-09', ['2026-11-09' => 'x'], [0]), false, 'a holiday is a day off');
+expect_same(staff_is_working_day('2026-11-10', ['2026-11-09' => 'x'], [0]), true, 'Tuesday is a working day');
+
+staff_leave_sync_reset();
+staff_leave_sync_credits();          // Ravi's November credit (and the absence catch-up)
+staff_absence_sync('2026-11-29');
+$auto = db()->query(
+    "SELECT start_date FROM staff_leave_requests WHERE user_id = $ravi AND leave_type = 'absent' AND status = 'approved'"
+)->fetchAll(PDO::FETCH_COLUMN);
+expect_same($auto, ['2026-11-03'], 'only the uncovered absence on a working day becomes leave');
+expect_same(staff_absence_sync('2026-11-29'), 0, 'running it again writes nothing new');
+expect_same(
+    (string)db()->query("SELECT status FROM staff_attendance WHERE user_id = $ravi AND att_date = '2026-11-03'")->fetchColumn(),
+    'leave',
+    'the attendance day now reads as leave'
+);
+
+$raviSplit = staff_leave_month_split($ravi, 2026, 11);
+expect_same([$raviSplit['paid_days'], $raviSplit['lop_days']], [1.0, 1.0],
+    'the absence uses the one day of balance first, so the later sick day is loss of pay');
+$raviSlip = staff_payslip_draft($ravi, 2026, 11);
+expect_same($raviSlip['absent_leave_days'], 1.0, 'payslip shows 1 absent day taken as leave');
+expect_same($raviSlip['lop_absent_days'], 1.0, 'absence on a rejected-leave day is loss of pay; Sunday and holiday absences are not');
+expect_same($raviSlip['lop_days'], 2.0, 'total loss of pay: 1 sick beyond balance + 1 rejected');
+
+// Unmarked working days, when the school wants that.
+staff_leave_setting_put('staff_absence_count_unmarked', '1');
+staff_absence_sync('2026-11-05');
+$autoNow = db()->query(
+    "SELECT start_date FROM staff_leave_requests WHERE user_id = $ravi AND leave_type = 'absent' AND status = 'approved' ORDER BY start_date"
+)->fetchAll(PDO::FETCH_COLUMN);
+expect_same($autoNow, ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05'],
+    'with the setting on, working days with no attendance count too (Sunday the 1st does not)');
+
+// A holiday added afterwards takes the leave back.
+db()->exec("INSERT INTO staff_holidays (holiday_date, name) VALUES ('2026-11-04', 'Late holiday')");
+expect_same(staff_absence_clear_on(['2026-11-04'], 'Holiday added') >= 1, true, 'adding a holiday clears absence leave that day');
+expect_same(
+    (string)db()->query("SELECT status FROM staff_attendance WHERE user_id = $ravi AND att_date = '2026-11-04'")->fetchColumn(),
+    'holiday',
+    'and the attendance day becomes a holiday'
+);
+staff_leave_setting_put('staff_absence_count_unmarked', '0');
 
 echo "\n$passed passed, $failed failed (total)\n";
 exit($failed > 0 ? 1 : 0);
