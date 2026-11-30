@@ -266,6 +266,7 @@ require __DIR__ . '/../includes/header.php';
         <h1>Leave</h1>
         <p class="muted">
             <a href="/staff/index.php">← Staff</a>
+            <?php if ($isAdmin): ?> · <a href="/staff/leave_balances.php">All balances and joining dates</a><?php endif; ?>
             <?php if ($focusStaff): ?> · for <strong><?= e($focusStaff['name']) ?></strong>
                 <a class="muted" href="/staff/leave.php">(clear)</a><?php endif; ?>
         </p>

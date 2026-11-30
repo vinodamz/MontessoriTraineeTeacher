@@ -127,9 +127,18 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 $pdo = db();
+// db() connects to whatever includes/config.php names, not the probe above.
+// The tables below are dropped, so never touch a database that is not the
+// throwaway test one (this once wiped a local dev database).
+$appDb = (string)$pdo->query('SELECT DATABASE()')->fetchColumn();
+if ($appDb !== 'mtt_leave_test') {
+    echo "skip database tests (includes/config.php points at '$appDb', not mtt_leave_test)\n";
+    exit($failed > 0 ? 1 : 0);
+}
 $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
 foreach ([
     'staff_payslips', 'staff_pay', 'staff_attendance', 'staff_leave_credits',
+    'staff_profiles', 'staff_leave_recalc_backup',
     'staff_leave_requests', 'staff_leave_ledger', 'app_settings', 'users',
 ] as $table) {
     $pdo->exec("DROP TABLE IF EXISTS `$table`");
@@ -233,6 +242,24 @@ $pdo->exec("
     ) ENGINE=InnoDB
 ");
 
+$pdo->exec("
+    CREATE TABLE staff_profiles (
+        user_id INT UNSIGNED NOT NULL,
+        joined_on DATE NULL,
+        PRIMARY KEY (user_id)
+    ) ENGINE=InnoDB
+");
+$pdo->exec("
+    CREATE TABLE staff_leave_recalc_backup (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        run_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        run_by INT UNSIGNED NULL,
+        payload MEDIUMTEXT NOT NULL,
+        undone_at DATETIME NULL,
+        PRIMARY KEY (id)
+    ) ENGINE=InnoDB
+");
+
 function add_user(string $name, string $role, int $active, string $created): int
 {
     $s = db()->prepare(
@@ -268,7 +295,7 @@ expect_same($bina['balance'], 9.0, 'inactive balance does not grow');
 
 $chaya = staff_leave_balance_at($midMonthId, '2026-11-13');
 expect_same($chaya['from_open'], false, 'someone who joins after the change is not given a made-up history');
-expect_same($chaya['balance'], 0.0, 'a mid-month joiner waits until the next 1st');
+expect_same($chaya['balance'], 1.0, 'the joining month counts, even for a mid-month joiner');
 
 $diya = staff_leave_balance_at($firstId, '2026-11-13');
 expect_same($diya['balance'], 1.0, 'joining on the 1st earns that month credit');
@@ -350,6 +377,63 @@ $storedLop = (float)db()->query(
     "SELECT lop_days FROM staff_leave_requests WHERE user_id = $withCarry"
 )->fetchColumn();
 expect_same($storedLop, 1.0, 'the leave request records the one loss-of-pay day');
+
+// ---- Counting from the joining month, and rebuilding everyone ----------
+
+expect_same(staff_leave_months_inclusive('2026-01-20', '2026-01-31'), 1, 'joined in January: 1 month in January');
+expect_same(staff_leave_months_inclusive('2026-01-20', '2026-02-01'), 2, 'joined in January: 2 months in February');
+expect_same(staff_leave_months_inclusive('2025-12-31', '2026-11-30'), 12, 'December to November is 12 months');
+expect_same(staff_leave_months_inclusive('2026-12-01', '2026-11-30'), 0, 'not joined yet: 0 months');
+
+$asOf = date('Y-m-d');  // the catch-up always writes through today
+$monthsAsha = staff_leave_months_inclusive('2026-01-10', $asOf);
+staff_leave_joined_on_save($activeId, '2026-01-10');
+expect_same(staff_leave_joined_on($activeId), '2026-01-10', 'an admin-set joining date wins over the login date');
+
+$row = null;
+foreach (staff_leave_overview($asOf) as $r) if ($r['id'] === $activeId) $row = $r;
+expect_same($row['months'], $monthsAsha, 'overview counts months from the joining month, inclusive');
+expect_same($row['new_balance'], (float)$monthsAsha, 'no leave taken: balance equals months since joining');
+
+$meeraBefore = staff_leave_balance_at($withCarry, $asOf);
+$meeraRow = null;
+foreach (staff_leave_overview($asOf) as $r) if ($r['id'] === $withCarry) $meeraRow = $r;
+
+$ledgerBefore = (int)db()->query("SELECT COUNT(*) FROM staff_leave_ledger WHERE kind = 'opening'")->fetchColumn();
+$creditsBefore = (int)db()->query('SELECT COUNT(*) FROM staff_leave_credits')->fetchColumn();
+$run = staff_leave_recalc_apply(null);
+staff_leave_sync_reset();
+
+$ashaAfter = staff_leave_balance_at($activeId, $asOf);
+expect_same($ashaAfter['from_open'], false, 'after the rebuild there is no opening balance');
+expect_same($ashaAfter['balance'], (float)$monthsAsha, 'after the rebuild the balance is months since joining');
+
+$meeraAfter = staff_leave_balance_at($withCarry, $asOf);
+expect_same($meeraAfter['balance'], $meeraRow['new_balance'], 'the preview matches the balance after applying');
+$meeraLop = (float)db()->query("SELECT lop_days FROM staff_leave_requests WHERE user_id = $withCarry")->fetchColumn();
+expect_same($meeraLop, 0.0, 'this month leave is re-split: the larger balance now covers it');
+
+$binaAfter = staff_leave_balance_at($inactiveId, $asOf);
+expect_same($binaAfter['balance'], 9.0, 'inactive staff are left alone by the rebuild');
+
+$chayaAfter = staff_leave_balance_at($midMonthId, $asOf);
+expect_same($chayaAfter['balance'], 1.0, 'a November joiner still has 1 in November');
+
+staff_leave_recalc_undo($run['backup_id']);
+staff_leave_sync_reset();
+$GLOBALS['_staff_leave_synced'] = true;  // look at the restored rows without a fresh catch-up
+expect_same(
+    (int)db()->query("SELECT COUNT(*) FROM staff_leave_ledger WHERE kind = 'opening'")->fetchColumn(),
+    $ledgerBefore,
+    'undo puts every opening balance back'
+);
+expect_same(
+    (int)db()->query('SELECT COUNT(*) FROM staff_leave_credits')->fetchColumn(),
+    $creditsBefore,
+    'undo removes the credits the rebuild added'
+);
+expect_same(staff_leave_balance_at($withCarry, $asOf)['balance'], $meeraBefore['balance'], 'undo restores the old balance');
+expect_same(staff_leave_recalc_undo($run['backup_id']), false, 'the same run cannot be undone twice');
 
 echo "\n$passed passed, $failed failed (total)\n";
 exit($failed > 0 ? 1 : 0);
