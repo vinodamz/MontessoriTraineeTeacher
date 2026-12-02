@@ -33,6 +33,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($sid > 0 && $op === 'open') {
             survey_set_active($sid, true);
             flash_set('ok', 'Survey reopened.');
+        } elseif ($sid > 0 && $op === 'fill_photos') {
+            $st = db()->prepare("SELECT spec_key FROM surveys WHERE id = :id");
+            $st->execute([':id' => $sid]);
+            $specKey = (string)($st->fetchColumn() ?: '');
+            $fillSpec = $specKey !== '' ? survey_spec($specKey) : null;
+            if (!$fillSpec || survey_fill_missing_student_photo_config($fillSpec) === null) {
+                flash_set('error', 'This survey is not set to fill missing admission photos.');
+            } else {
+                $report = survey_backfill_missing_student_photos($sid);
+                $msg = survey_backfill_missing_student_photos_summary($report);
+                if ((int)$report['failed'] > 0 && !empty($report['notes'][0])) {
+                    $msg .= ' ' . (string)$report['notes'][0];
+                }
+                flash_set((int)$report['failed'] > 0 ? 'error' : 'ok', $msg);
+            }
         }
     } catch (Throwable $e) {
         flash_set('error', 'Could not update the survey: ' . $e->getMessage());
@@ -116,6 +131,16 @@ require __DIR__ . '/../includes/header.php';
                 <a class="btn" href="/surveys/summary.php?id=<?= (int)$survey['id'] ?>">Summary</a>
                 <a class="btn btn-ghost" href="/surveys/responses.php?id=<?= (int)$survey['id'] ?>&amp;csv=1">Download CSV</a>
 
+                <?php if (survey_fill_missing_student_photo_config($spec)): ?>
+                    <form method="post" class="inline-form"
+                          onsubmit="return confirm('Copy the latest survey photo onto each child who has no admission photo yet? Photos already on file are left as they are. Safe to run again.');">
+                        <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+                        <input type="hidden" name="op" value="fill_photos">
+                        <input type="hidden" name="survey_id" value="<?= (int)$survey['id'] ?>">
+                        <button class="btn" type="submit">Fill missing admission photos</button>
+                    </form>
+                <?php endif; ?>
+
                 <?php if ((int)$survey['active'] === 1): ?>
                     <form method="post" class="inline-form"
                           onsubmit="return confirm('Close this survey? The link stops accepting responses. You can reopen it later.');">
@@ -133,6 +158,13 @@ require __DIR__ . '/../includes/header.php';
                     </form>
                 <?php endif; ?>
             </div>
+            <?php if (survey_fill_missing_student_photo_config($spec)): ?>
+                <p class="muted small" style="margin:.7rem 0 0;">
+                    Fill missing admission photos copies the latest survey photo onto a child
+                    whose admission record has none. It never replaces a photo already there,
+                    and it is safe to run more than once.
+                </p>
+            <?php endif; ?>
         <?php endif; ?>
     </div>
 <?php endforeach; ?>

@@ -890,12 +890,33 @@ function student_doc_category_label(string $code): string
 // ---------- Student photo upload helpers ------------------------------------
 
 /**
+ * Point student-photo storage at a temp directory. Production never calls
+ * this; tests do, so a unit test cannot write into the real upload folder.
+ */
+function student_photos_testing_dir(?string $dir = null): ?string
+{
+    static $override = false;
+    if (func_num_args() >= 1) $override = $dir;
+    return $override === false ? null : $override;
+}
+
+/**
  * Photos for the child, father, mother. Stored under /uploads/student_photos/
  * (gitignored). Served via /students/photo.php with an auth check — keep
  * this directory outside the web root if your host supports it.
+ *
+ * Tests redirect this with student_photos_testing_dir(). Production does not.
  */
 function student_photos_dir(): string
 {
+    $override = student_photos_testing_dir();
+    if (is_string($override) && $override !== '') {
+        if (!is_dir($override) && !@mkdir($override, 0700, true) && !is_dir($override)) {
+            throw new RuntimeException('Could not create the student photo folder.');
+        }
+        return $override;
+    }
+
     $dir = realpath(__DIR__ . '/..') . '/uploads/student_photos';
     if (!is_dir($dir)) {
         @mkdir($dir, 0755, true);
@@ -903,6 +924,10 @@ function student_photos_dir(): string
     return $dir;
 }
 
+// 5 MB is what the admission form accepts. A survey that opts in to filling a
+// missing photo tries to stay under this (see survey_photo_admission_bytes()).
+// When a JPEG, PNG or WebP cannot be resized, that copier still stores the
+// original: the copy is made on the server, not through the upload form.
 const STUDENT_PHOTO_MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 const STUDENT_PHOTO_MIME_ALLOW = [
     'image/jpeg' => 'jpg',
