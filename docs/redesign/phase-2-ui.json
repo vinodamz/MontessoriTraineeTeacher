@@ -1,0 +1,328 @@
+[
+  {
+    "check": "admin-1366-navigation",
+    "pass_": true,
+    "state": {
+      "width": 1366,
+      "scroll": 1366,
+      "sidebar": "flex",
+      "tabs": "none",
+      "tabLabels": [
+        "Today",
+        "Children",
+        "Inbox",
+        "Me"
+      ],
+      "links": [
+        "/index.php",
+        "/index.php",
+        "/notifications.php",
+        "/students/index.php",
+        "/students/attendance.php",
+        "/assessment/index.php",
+        "/plans/index.php",
+        "/crm/index.php",
+        "/wacrm/index.php",
+        "/staff/index.php",
+        "/staff/leave.php",
+        "/staff/payroll.php",
+        "/recruitment/index.php",
+        "/duties/index.php",
+        "/tasks/index.php",
+        "/logbook/index.php",
+        "/inventory/index.php",
+        "/materials/daily.php",
+        "/daycare/index.php",
+        "/transport/index.php",
+        "/n8n/index.php",
+        "/expenses/index.php",
+        "/fees/index.php",
+        "/feedback/index.php",
+        "/surveys/index.php",
+        "/grades.php",
+        "/mcp_admin.php",
+        "/admin.php",
+        "/notifications.php",
+        "/notification_preferences.php",
+        "/logout.php"
+      ],
+      "active": [
+        "/index.php",
+        "/index.php"
+      ],
+      "smallTargets": 0
+    }
+  },
+  {
+    "check": "admin-390-navigation",
+    "pass_": true,
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "sidebar": "none",
+      "tabs": "grid",
+      "tabLabels": [
+        "Today",
+        "Children",
+        "Inbox",
+        "Me"
+      ],
+      "links": [
+        "/index.php",
+        "/index.php",
+        "/notifications.php",
+        "/students/index.php",
+        "/students/attendance.php",
+        "/assessment/index.php",
+        "/plans/index.php",
+        "/crm/index.php",
+        "/wacrm/index.php",
+        "/staff/index.php",
+        "/staff/leave.php",
+        "/staff/payroll.php",
+        "/recruitment/index.php",
+        "/duties/index.php",
+        "/tasks/index.php",
+        "/logbook/index.php",
+        "/inventory/index.php",
+        "/materials/daily.php",
+        "/daycare/index.php",
+        "/transport/index.php",
+        "/n8n/index.php",
+        "/expenses/index.php",
+        "/fees/index.php",
+        "/feedback/index.php",
+        "/surveys/index.php",
+        "/grades.php",
+        "/mcp_admin.php",
+        "/admin.php",
+        "/notifications.php",
+        "/notification_preferences.php",
+        "/logout.php"
+      ],
+      "active": [
+        "/index.php",
+        "/index.php"
+      ],
+      "smallTargets": 0
+    }
+  },
+  {
+    "check": "admin-phone-drawer-focus",
+    "pass_": true
+  },
+  {
+    "check": "teacher-1366-navigation",
+    "pass_": true,
+    "state": {
+      "width": 1366,
+      "scroll": 1366,
+      "sidebar": "flex",
+      "tabs": "none",
+      "tabLabels": [
+        "Today",
+        "Class",
+        "Observe",
+        "Me"
+      ],
+      "links": [
+        "/today.php",
+        "/today.php",
+        "/students/index.php",
+        "/assessment/index.php",
+        "/assessment/index.php",
+        "/materials/daily.php",
+        "/plans/index.php",
+        "/duties/index.php",
+        "/staff/leave.php",
+        "/tasks/index.php",
+        "/index.php?all=1",
+        "/notifications.php",
+        "/notification_preferences.php",
+        "/logout.php"
+      ],
+      "active": [
+        "/today.php",
+        "/today.php"
+      ],
+      "smallTargets": 0
+    }
+  },
+  {
+    "check": "teacher-390-navigation",
+    "pass_": true,
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "sidebar": "none",
+      "tabs": "grid",
+      "tabLabels": [
+        "Today",
+        "Class",
+        "Observe",
+        "Me"
+      ],
+      "links": [
+        "/today.php",
+        "/today.php",
+        "/students/index.php",
+        "/assessment/index.php",
+        "/assessment/index.php",
+        "/materials/daily.php",
+        "/plans/index.php",
+        "/duties/index.php",
+        "/staff/leave.php",
+        "/tasks/index.php",
+        "/index.php?all=1",
+        "/notifications.php",
+        "/notification_preferences.php",
+        "/logout.php"
+      ],
+      "active": [
+        "/today.php",
+        "/today.php"
+      ],
+      "smallTargets": 0
+    }
+  },
+  {
+    "check": "teacher-phone-drawer-focus",
+    "pass_": true
+  },
+  {
+    "check": "support-1366-navigation",
+    "pass_": true,
+    "state": {
+      "width": 1366,
+      "scroll": 1366,
+      "sidebar": "flex",
+      "tabs": "none",
+      "tabLabels": [
+        "Today",
+        "Duties",
+        "Leave",
+        "Me"
+      ],
+      "links": [
+        "/index.php",
+        "/index.php",
+        "/duties/index.php",
+        "/staff/leave.php",
+        "/tasks/index.php",
+        "/transport/index.php",
+        "/index.php?all=1",
+        "/notifications.php",
+        "/notification_preferences.php",
+        "/logout.php"
+      ],
+      "active": [
+        "/index.php",
+        "/index.php"
+      ],
+      "smallTargets": 0
+    }
+  },
+  {
+    "check": "support-390-navigation",
+    "pass_": true,
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "sidebar": "none",
+      "tabs": "grid",
+      "tabLabels": [
+        "Today",
+        "Duties",
+        "Leave",
+        "Me"
+      ],
+      "links": [
+        "/index.php",
+        "/index.php",
+        "/duties/index.php",
+        "/staff/leave.php",
+        "/tasks/index.php",
+        "/transport/index.php",
+        "/index.php?all=1",
+        "/notifications.php",
+        "/notification_preferences.php",
+        "/logout.php"
+      ],
+      "active": [
+        "/index.php",
+        "/index.php"
+      ],
+      "smallTargets": 0
+    }
+  },
+  {
+    "check": "support-phone-drawer-focus",
+    "pass_": true
+  },
+  {
+    "check": "admin-1366-search-keyboard-empty-xss-open",
+    "pass_": true
+  },
+  {
+    "check": "admin-390-search-keyboard-empty-xss-open",
+    "pass_": true
+  },
+  {
+    "check": "QA Restricted search Lina",
+    "pass_": true,
+    "results": {
+      "status": "1 result. Use arrow keys to choose.",
+      "labels": [
+        "Lina Restricted"
+      ]
+    }
+  },
+  {
+    "check": "QA Restricted search Asha",
+    "pass_": true,
+    "results": {
+      "status": "No matches. Try another name.",
+      "labels": []
+    }
+  },
+  {
+    "check": "QA Restricted search QA Restricted Guardian",
+    "pass_": true,
+    "results": {
+      "status": "1 result. Use arrow keys to choose.",
+      "labels": [
+        "QA Restricted Guardian"
+      ]
+    }
+  },
+  {
+    "check": "QA Restricted search QA Guardian 1",
+    "pass_": true,
+    "results": {
+      "status": "No matches. Try another name.",
+      "labels": []
+    }
+  },
+  {
+    "check": "QA Staff search QA",
+    "pass_": true,
+    "results": {
+      "status": "1 result. Use arrow keys to choose.",
+      "labels": [
+        "QA Staff"
+      ]
+    }
+  },
+  {
+    "check": "QA Staff search Asha",
+    "pass_": true,
+    "results": {
+      "status": "No matches. Try another name.",
+      "labels": []
+    }
+  },
+  {
+    "check": "support-search-controls-and-shortcut-unavailable",
+    "pass_": true
+  }
+]

@@ -13,3 +13,8 @@ html.lg-workspace :focus-visible { outline: 3px solid var(--info-ink); outline-o
 @media (prefers-reduced-motion: reduce) {
   html.lg-workspace *, html.lg-workspace *::before, html.lg-workspace *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+/* Flutter owns global navigation around the embedded tool. */
+html.lg-workspace body.has-workspace-nav { padding-left: 0; }
+html.lg-workspace :is(.workspace-sidebar, .workspace-topbar, .workspace-tabs, .workspace-backdrop, .workspace-skip, .workspace-search-dialog) { display: none !important; }
+html.lg-workspace body.has-workspace-nav > main.container { margin-top: 0; padding-top: 16px; padding-bottom: 32px; }
+html.lg-workspace .att-savebar { bottom: 0; }

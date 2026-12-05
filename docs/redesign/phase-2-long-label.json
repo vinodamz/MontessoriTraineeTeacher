@@ -1,0 +1,10 @@
+{
+  "dialogWidth": 352,
+  "dialogScroll": 352,
+  "documentWidth": 390,
+  "documentScroll": 390,
+  "injection": false,
+  "images": 0,
+  "label": "QA <img src=x onerror=\"window.__qaInjection=true\">",
+  "wrap": "anywhere"
+}

@@ -1,0 +1,6 @@
+{
+  "test": "App device logout revokes existing workspace search session",
+  "before_status": 200,
+  "after_status": 401,
+  "pass": true
+}
