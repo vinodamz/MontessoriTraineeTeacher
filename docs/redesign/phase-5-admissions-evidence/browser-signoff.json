@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "baseline_browser_cells": 32,
+  "candidate_browser_cells": 32,
+  "allowed_per_matrix": 20,
+  "expected_denied_per_matrix": 12,
+  "embedded_cells": 18,
+  "workflow_groups": 21,
+  "leads_refreshed_cells": 6,
+  "unexpected_console_errors": 0,
+  "document_overflows": 0,
+  "known_baseline_failure": "Lost dialog Cancel then Escape raises uncaught NotFoundError; candidate lifecycle and focus tests pass.",
+  "native_bridge_limit": "Simulated native LGWorkspace channel in Chromium; not a physical Flutter device.",
+  "no_external_contact_actions": true,
+  "no_pending_browser_mutations": true,
+  "evidence": [
+    "before.json",
+    "after.json",
+    "flows.json",
+    "baseline-lost-cleanup.json",
+    "leads-refreshed.json",
+    "embedded.json"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "test": "trusted-pointer-Sortable-drag-persisted",
+  "pass": true,
+  "family_id": 3,
+  "actor_id": 12,
+  "from": "new",
+  "to": "intro_sent",
+  "method": "Chromium trusted mouse movement/down/up, no synthetic drag events",
+  "post_status": 200,
+  "acknowledged": true,
+  "before": {
+    "new": {
+      "displayed": 2,
+      "actual": 2
+    },
+    "intro_sent": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "details_shared": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "call_requested": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "tour_scheduled": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "school_visited": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "application_submitted": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "offered": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "enrolled": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "waitlisted": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "future_intake": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "lost": {
+      "displayed": 2,
+      "actual": 2
+    }
+  },
+  "after": {
+    "new": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "intro_sent": {
+      "displayed": 2,
+      "actual": 2
+    },
+    "details_shared": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "call_requested": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "tour_scheduled": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "school_visited": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "application_submitted": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "offered": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "enrolled": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "waitlisted": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "future_intake": {
+      "displayed": 1,
+      "actual": 1
+    },
+    "lost": {
+      "displayed": 2,
+      "actual": 2
+    }
+  },
+  "uniqueCard": true,
+  "errors": []
+}

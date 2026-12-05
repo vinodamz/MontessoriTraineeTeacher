@@ -1,0 +1,464 @@
+[
+  {
+    "role": "admin",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "open": [
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 417.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 744.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 1071.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 1398.09375,
+              "height": 15
+            }
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        }
+      ]
+    },
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-leads-390.png"
+  },
+  {
+    "role": "admin",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "open": [
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 306.09375,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 387.484375,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 468.875,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 550.265625,
+              "height": 16
+            }
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        }
+      ]
+    },
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-leads-1366.png"
+  },
+  {
+    "role": "crm-teacher",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "open": [
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 417.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 744.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 1071.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 1398.09375,
+              "height": 15
+            }
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        }
+      ]
+    },
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-leads-390.png"
+  },
+  {
+    "role": "crm-teacher",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "open": [
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 306.09375,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 387.484375,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 468.875,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 550.265625,
+              "height": 16
+            }
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        }
+      ]
+    },
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-leads-1366.png"
+  },
+  {
+    "role": "crm-support",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "open": [
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 417.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 744.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 1071.09375,
+              "height": 15
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 64,
+          "height": 44,
+          "rects": [
+            {
+              "y": 1398.09375,
+              "height": 15
+            }
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "normal",
+          "height": 26
+        }
+      ]
+    },
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-leads-390.png"
+  },
+  {
+    "role": "crm-support",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "open": [
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 306.09375,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 387.484375,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 468.875,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "whiteSpace": "nowrap",
+          "width": 73.71875,
+          "height": 44,
+          "rects": [
+            {
+              "y": 550.265625,
+              "height": 16
+            }
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        },
+        {
+          "text": "Leads",
+          "whiteSpace": "nowrap",
+          "height": 26
+        }
+      ]
+    },
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-leads-1366.png"
+  }
+]

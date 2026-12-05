@@ -1,0 +1,10 @@
+{
+  "expected_existing_failure": "Cancel then Escape invokes a stale listener that tries to remove an already-removed Lost overlay.",
+  "uncaughtWindowErrors": [
+    "Uncaught NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node."
+  ],
+  "state": {
+    "stage": "new",
+    "dialogs": 0
+  }
+}

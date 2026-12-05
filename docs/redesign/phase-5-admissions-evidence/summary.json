@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "candidate_branch": "codex/calm-classroom-phase-5-admissions",
+  "baseline_commit": "90e6123",
+  "configured_ci_local": "passed",
+  "local_runtime": "PHP8.3/MariaDB with synthetic CRM fixtures; assessment checks on dedicated mtt_test",
+  "baseline_matrix_cells": 32,
+  "candidate_matrix_cells": 32,
+  "allowed_per_matrix": 20,
+  "expected_403_per_matrix": 12,
+  "embedded_views": 18,
+  "browser_workflow_groups": 21,
+  "trusted_drag_groups": 1,
+  "native_chart_click_groups": 1,
+  "total_interactive_workflow_groups": 23,
+  "final_leads_refreshed_cells_subset_of_matrix": 6,
+  "http_scope_filter_negative_write_checks": 55,
+  "safe_integration_api_checks": 18,
+  "chart_cdn_blocked_checks": 2,
+  "no_javascript_native_filter_checks": 2,
+  "chart_version": "4.4.3",
+  "chart_instances": 4,
+  "baseline_lost_bug_reproduced": true,
+  "candidate_lost_lifecycle_keyboard_focus": "passed",
+  "stage_picker_immediate_and_reload_counts": "passed",
+  "trusted_drag_ack_reload_counts_no_duplicates": "passed",
+  "native_funnel_click_destination": "/crm/index.php#col-new",
+  "leads_final_wrapping_refresh": "passed",
+  "open_product_defects": [],
+  "fixed_findings": [
+    "Lost Cancel/backdrop Escape listener cleanup, repeated closure and keyboard focus",
+    "Stage-picker count refresh ordering with authoritative reload",
+    "Desktop Leads stage/Open wrapping contained without phone overflow"
+  ],
+  "harness_corrections": [
+    "Unassigned fixture expectation corrected (existing family1 is owned)",
+    "Trusted drag response matcher handles multipart FormData",
+    "Real server drag acknowledgement captured before automatic reload makes browser response body unavailable"
+  ],
+  "post_workflow_fixture_state": {
+    "family2": "Lost with distance reason",
+    "family3": "Intro sent after trusted drag",
+    "family4": "Reassigned to CRM support13",
+    "family18": "New native cold lead with null contact data"
+  },
+  "limits": [
+    "Targeted admissions board/list/dashboard and meaningful workflows, not every CRM route",
+    "Chromium native-channel simulation, no physical Flutter device",
+    "Local PHP8.3; committed head must pass GitHub PHP8.1 CI"
+  ],
+  "evidence": [
+    "REPORT.md",
+    "ci.log",
+    "browser-signoff.json",
+    "before.json",
+    "after.json",
+    "flows.json",
+    "baseline-lost-cleanup.json",
+    "leads-refreshed.json",
+    "embedded.json",
+    "trusted-drag.json",
+    "chart-click.json",
+    "http.json",
+    "api-auth-audit.json",
+    "supplemental-network-nojs.json",
+    "fixtures.json"
+  ]
+}
