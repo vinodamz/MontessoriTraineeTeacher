@@ -307,7 +307,19 @@ if ($leaveSummaryBalance === null && $leaveSummaryStaff) {
 $leaveCredited = $leaveSummaryBalance ? max(0.0, (float)$leaveSummaryBalance['balance'] + (float)$leaveSummaryBalance['taken']) : 0.0;
 $leaveRemainingPercent = $leaveCredited > 0 ? max(0, min(100, round((float)$leaveSummaryBalance['balance'] / $leaveCredited * 100))) : 0;
 $applyUser = $focusUser > 0 ? $focusUser : (int)$user['id'];
-$bodyClass = 'page-leave';
+// Presentation only: reuse the apply form's roster read and the existing
+// request result. No per-request balance/accrual queries are added here.
+$leaveAdminRoster = $isAdmin ? staff_roster(true) : [];
+$leaveReviewPeople = [];
+foreach ($leaveAdminRoster as $person) $leaveReviewPeople[(int)$person['id']] = (string)$person['name'];
+if ($isAdmin) {
+    foreach ($requests as $request) $leaveReviewPeople[(int)$request['user_id']] = (string)$request['user_name'];
+    if ($focusStaff) $leaveReviewPeople[(int)$focusStaff['id']] = (string)$focusStaff['name'];
+    asort($leaveReviewPeople, SORT_NATURAL | SORT_FLAG_CASE);
+}
+$pendingRequests = $isAdmin ? array_values(array_filter($requests, static fn(array $request): bool => $request['status'] === 'pending')) : [];
+$historyRequests = $isAdmin ? array_values(array_filter($requests, static fn(array $request): bool => $request['status'] !== 'pending')) : $requests;
+$bodyClass = 'page-leave' . ($isAdmin ? ' page-leave-admin' : '');
 $pageTitle  = 'Staff leave';
 $wideLayout = $isAdmin;
 require __DIR__ . '/../includes/header.php';
@@ -324,6 +336,37 @@ require __DIR__ . '/../includes/header.php';
         </p>
     </div>
 </div>
+
+<?php if ($isAdmin): ?>
+<div class="leave-review-toolbar">
+    <nav class="leave-review-nav" aria-label="Staff sections"><a href="/staff/index.php">Staff</a><a href="/staff/attendance.php">Attendance</a><a href="/staff/leave.php" aria-current="page">Leave</a><a href="/staff/payroll.php">Payroll</a></nav>
+    <form method="get" class="leave-review-filter"><label for="leave-review-person">Staff member</label><select id="leave-review-person" name="user_id"><option value="0">All staff</option><?php foreach ($leaveReviewPeople as $personId => $personName): ?><option value="<?= $personId ?>"<?= $focusUser === $personId ? ' selected' : '' ?>><?= e($personName) ?></option><?php endforeach; ?></select><button class="btn" type="submit">Show</button><?php if ($focusUser > 0): ?><a class="btn btn-ghost" href="/staff/leave.php">Clear</a><?php endif; ?></form>
+</div>
+
+<section class="leave-review-queue" aria-labelledby="leave-review-heading">
+    <div class="leave-review-heading"><div><h2 id="leave-review-heading">Leave requests</h2><p><?= $focusStaff ? e($focusStaff['name']) : 'All staff' ?> · <?= count($pendingRequests) ?> pending in this view</p></div><span class="leave-review-count"><?= count($pendingRequests) ?></span></div>
+    <?php if (!$pendingRequests): ?><p class="leave-review-empty">No pending requests in this view.</p><?php else: ?>
+    <div class="leave-review-cards">
+        <?php foreach ($pendingRequests as $request): $requestId = (int)$request['id']; ?>
+        <article class="leave-review-card" id="leave-request-<?= $requestId ?>">
+            <div class="leave-review-card-heading"><span class="leave-review-avatar" aria-hidden="true"><?= e(user_initials($request['user_name'])) ?></span><div><h3><a href="/staff/view.php?id=<?= (int)$request['user_id'] ?>"><?= e($request['user_name']) ?></a></h3><p><?= e(staff_leave_types()[$request['leave_type']] ?? $request['leave_type']) ?> · <?= e(staff_leave_days_phrase((float)$request['days_count'])) ?></p></div><span class="leave-review-status">Pending</span></div>
+            <p class="leave-review-dates"><?= e(date('D j M Y', strtotime($request['start_date']))) ?><?php if ($request['end_date'] !== $request['start_date']): ?> to <?= e(date('D j M Y', strtotime($request['end_date']))) ?><?php endif; ?><?php if ($request['half_day'] !== ''): ?> · <?= $request['half_day'] === 'first' ? 'First half' : 'Second half' ?><?php endif; ?></p>
+            <?php if (trim((string)$request['reason']) !== ''): ?><p class="leave-review-reason"><?= nl2br(e($request['reason'])) ?></p><?php endif; ?>
+            <a class="leave-review-balance-link" href="/staff/leave.php?user_id=<?= (int)$request['user_id'] ?>#balance">View balance and history</a>
+            <form method="post" class="leave-review-decision">
+                <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="op" value="decide"><input type="hidden" name="id" value="<?= $requestId ?>"><input type="hidden" name="user_id" value="<?= $focusUser ?>">
+                <details class="leave-review-note"><summary>Decision note <span>optional</span></summary><label for="leave-decision-note-<?= $requestId ?>">Note for the staff member</label><textarea id="leave-decision-note-<?= $requestId ?>" name="note" rows="2" placeholder="Add context for this decision"></textarea></details>
+                <div class="leave-review-decision-actions"><button class="btn leave-review-approve" type="submit" name="decision" value="approved">Approve</button><button class="btn" type="submit" name="decision" value="rejected">Reject</button></div>
+            </form>
+        </article>
+        <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+    <p class="leave-review-scope">This view contains up to 200 requests, with pending requests first.</p>
+</section>
+
+<details class="leave-admin-application" id="leave-admin-apply"><summary>Apply for leave <span>Yourself or another staff member</span></summary><div class="leave-admin-application-body">
+<?php endif; ?>
 
 <?php if ($leaveSummaryBalance !== null): ?>
 <section class="leave-summary" aria-labelledby="leave-summary-title">
@@ -345,7 +388,7 @@ require __DIR__ . '/../includes/header.php';
             <div class="field">
                 <label for="leave-for-user">Staff member</label>
                 <select name="user_id" id="leave-for-user">
-                    <?php foreach (staff_roster(true) as $s): ?>
+                    <?php foreach ($leaveAdminRoster as $s): ?>
                         <option value="<?= (int)$s['id'] ?>" <?= $applyUser === (int)$s['id'] ? 'selected' : '' ?>>
                             <?= e($s['name']) ?>
                         </option>
@@ -372,6 +415,8 @@ require __DIR__ . '/../includes/header.php';
         <div class="actions"><button class="btn btn-primary" type="submit">Send leave request</button></div>
     </form>
 </div>
+
+<?php if ($isAdmin): ?></div></details><?php endif; ?>
 
 <?php if ($focusStaff): ?>
 <?php $d = fn($v) => rtrim(rtrim(number_format((float)$v, 1), '0'), '.'); ?>
@@ -479,9 +524,9 @@ require __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <div class="card leave-requests">
-    <h2><?= $isAdmin ? 'Requests' : 'My requests' ?></h2>
-    <?php if (!$requests): ?>
-        <p class="muted">No requests yet.</p>
+    <h2><?= $isAdmin ? 'Request history' : 'My requests' ?></h2>
+    <?php if (!$historyRequests): ?>
+        <p class="muted"><?= $isAdmin ? 'No decided or cancelled requests in this view.' : 'No requests yet.' ?></p>
     <?php else: ?>
         <table class="admin-table">
             <thead>
@@ -491,8 +536,8 @@ require __DIR__ . '/../includes/header.php';
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($requests as $r): ?>
-                    <tr>
+                <?php foreach ($historyRequests as $r): ?>
+                    <tr<?= $isAdmin ? ' id="leave-request-' . (int)$r['id'] . '"' : '' ?>>
                         <td data-label="Staff"><a href="/staff/view.php?id=<?= (int)$r['user_id'] ?>"><?= e($r['user_name']) ?></a></td>
                         <td data-label="Type"><?= e(staff_leave_types()[$r['leave_type']] ?? $r['leave_type']) ?></td>
                         <td data-label="From"><?= e(date('D j M Y', strtotime($r['start_date']))) ?></td>
@@ -614,6 +659,22 @@ require __DIR__ . '/../includes/header.php';
 })();
 </script>
 
+<?php if ($isAdmin): ?>
+<script>
+(() => {
+    function openLeaveSection() {
+        if (location.hash === '#balance') {
+            const balance = document.getElementById('balance');
+            if (balance) balance.open = true;
+        } else if (location.hash === '#apply' || location.hash === '#leave-admin-apply') {
+            document.getElementById('leave-admin-apply').open = true;
+        }
+    }
+    window.addEventListener('hashchange', openLeaveSection);
+    openLeaveSection();
+})();
+</script>
+<?php endif; ?>
 
 </div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
