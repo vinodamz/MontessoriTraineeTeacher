@@ -1,0 +1,1072 @@
+{
+  "paired_cases": 106,
+  "status_changes": 0,
+  "php_warnings": 0,
+  "http_500s": 0,
+  "after_document_overflows": 0,
+  "successful_http_200_cases": 88,
+  "console_errors_on_200_pages": 0,
+  "embedded_cases": 12,
+  "cases": [
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/admin.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/today.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/students/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/students/view.php?id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/students/attendance.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/assessment/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/assessment/observe.php",
+      "before_status": 404,
+      "after_status": 404,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/duties/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/staff/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/staff/attendance.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/staff/leave.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/staff/payroll.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/fees/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/expenses/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/money.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/tasks/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/tasks/tasks.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/materials/daily.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/plans/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/transport/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/transport/trip.php",
+      "before_status": 404,
+      "after_status": 404,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/crm/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/crm/leads.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/crm/attention.php",
+      "before_status": 401,
+      "after_status": 401,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/crm/dedupe.php",
+      "before_status": 401,
+      "after_status": 401,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/crm/dedupe_all.php",
+      "before_status": 401,
+      "after_status": 401,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/crm/lead_summary.php",
+      "before_status": 401,
+      "after_status": 401,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/notifications.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/admin.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/today.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/students/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/students/view.php?id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/students/attendance.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/assessment/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/assessment/observe.php",
+      "before_status": 404,
+      "after_status": 404,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/duties/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/staff/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/staff/attendance.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/staff/leave.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/staff/payroll.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/fees/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/expenses/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/money.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/tasks/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/tasks/tasks.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/materials/daily.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/plans/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/transport/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/transport/trip.php",
+      "before_status": 404,
+      "after_status": 404,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/crm/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/crm/leads.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/crm/attention.php",
+      "before_status": 401,
+      "after_status": 401,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/crm/dedupe.php",
+      "before_status": 401,
+      "after_status": 401,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/crm/dedupe_all.php",
+      "before_status": 401,
+      "after_status": 401,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/crm/lead_summary.php",
+      "before_status": 401,
+      "after_status": 401,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/notifications.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/today.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/students/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/students/view.php?id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/students/attendance.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/assessment/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/assessment/observe.php",
+      "before_status": 404,
+      "after_status": 404,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/duties/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/staff/leave.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/tasks/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/materials/daily.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/plans/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 390,
+      "route": "/notifications.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/today.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/students/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/students/view.php?id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/students/attendance.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/assessment/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/assessment/observe.php",
+      "before_status": 404,
+      "after_status": 404,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/duties/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/staff/leave.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/tasks/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/materials/daily.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/plans/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "teacher",
+      "width": 1366,
+      "route": "/notifications.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 390,
+      "route": "/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 390,
+      "route": "/today.php",
+      "before_status": 403,
+      "after_status": 403,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "support",
+      "width": 390,
+      "route": "/duties/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 390,
+      "route": "/staff/leave.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 390,
+      "route": "/tasks/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 390,
+      "route": "/transport/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 390,
+      "route": "/transport/trip.php",
+      "before_status": 404,
+      "after_status": 404,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "support",
+      "width": 390,
+      "route": "/notifications.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 1366,
+      "route": "/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 1366,
+      "route": "/today.php",
+      "before_status": 403,
+      "after_status": 403,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "support",
+      "width": 1366,
+      "route": "/duties/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 1366,
+      "route": "/staff/leave.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 1366,
+      "route": "/tasks/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 1366,
+      "route": "/transport/index.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "support",
+      "width": 1366,
+      "route": "/transport/trip.php",
+      "before_status": 404,
+      "after_status": 404,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": true
+    },
+    {
+      "role": "support",
+      "width": 1366,
+      "route": "/notifications.php",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/assessment/observe.php?student_id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/assessment/custom_indicators.php?student_id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/staff/pay.php?id=2",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 390,
+      "route": "/transport/trip.php?id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/assessment/observe.php?student_id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/assessment/custom_indicators.php?student_id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/staff/pay.php?id=2",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    },
+    {
+      "role": "admin",
+      "width": 1366,
+      "route": "/transport/trip.php?id=1",
+      "before_status": 200,
+      "after_status": 200,
+      "php_warning": false,
+      "document_overflow": false,
+      "console_errors": false
+    }
+  ]
+}

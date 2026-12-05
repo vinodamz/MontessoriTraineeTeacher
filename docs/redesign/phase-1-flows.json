@@ -1,0 +1,23 @@
+[
+  {
+    "flow": "Teacher marks late and note; save/reload persists",
+    "pass": true,
+    "evidence": "flow-attendance-390.png; verified in prior run"
+  },
+  {
+    "flow": "Teacher saves dated observation through form",
+    "pass": true
+  },
+  {
+    "flow": "Support staff submits leave request",
+    "pass": true
+  },
+  {
+    "flow": "Admin approves support request",
+    "pass": true
+  },
+  {
+    "flow": "Support staff sees persisted approved leave",
+    "pass": true
+  }
+]

@@ -1,0 +1,40 @@
+test_missing_applied_marker_is_rejected (__main__.DeploymentFiles.test_missing_applied_marker_is_rejected) ... ok
+test_missing_config_stops_before_copy (__main__.DeploymentFiles.test_missing_config_stops_before_copy) ... ok
+test_nonzero_migration_fails_without_success_marker (__main__.DeploymentFiles.test_nonzero_migration_fails_without_success_marker) ... ok
+test_rsync_failure_is_not_published (__main__.DeploymentFiles.test_rsync_failure_is_not_published) ... ok
+test_success_preserves_data_excludes_tools_and_publishes_revision (__main__.DeploymentFiles.test_success_preserves_data_excludes_tools_and_publishes_revision) ... ok
+test_unreadable_migration_skip_is_rejected (__main__.DeploymentFiles.test_unreadable_migration_skip_is_rejected) ... ok
+test_zero_exit_diagnostic_failure_is_rejected (__main__.DeploymentFiles.test_zero_exit_diagnostic_failure_is_rejected) ... ok
+test_external_login_redirect_rejected (__main__.ReadOnlyVerifier.test_external_login_redirect_rejected) ... ok
+test_old_attempt_same_revision_rejected (__main__.ReadOnlyVerifier.test_old_attempt_same_revision_rejected) ... ok
+test_public_tooling_rejected (__main__.ReadOnlyVerifier.test_public_tooling_rejected) ... ok
+test_stale_revision_rejected (__main__.ReadOnlyVerifier.test_stale_revision_rejected) ... ok
+test_success_uses_only_safe_get_requests (__main__.ReadOnlyVerifier.test_success_uses_only_safe_get_requests) ... ok
+test_waf_html_is_not_a_login_success (__main__.ReadOnlyVerifier.test_waf_html_is_not_a_login_success) ... ok
+test_wrong_migration_rejected (__main__.ReadOnlyVerifier.test_wrong_migration_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.760s
+
+OK
+PASS: workspace destinations, active/deactivated users, identity binding, revocation
+PASS: 44 isolated HTTP bridge assertions (fixture auth, real PHP sessions; no DB integration)
+PASS: 8 public-page handoff HTTP assertions (no calculator or receipt page requests)
+PASS: 56 external-handoff HTTP assertions (real auth/SSO helpers and SQLite fixture DB; local external endpoints only)
+PASS: internal links remain embedded and external links are handed to the app
+PASS: external download-like URLs cannot bypass app routing
+PASS: cached pages restore the current history marker
+PASS: hash navigation updates back availability and returning to root disables it
+PASS: back is ignored at root and for untrusted message sources
+PASS: public calculator and receipt links stay out of the web workspace
+PASS: native public-page links emit external action without loading
+PASS: wide tables gain a labelled keyboard region without changing the table
+PASS: fitting tables do not add tab stops and overflow state follows resize
+PASS: existing scroll containers and normal desktop tables stay untouched
+PASS: web click reserves one detached tab before session POST and preserves workspace
+PASS: native click emits external action without popup or workspace navigation
+PASS: blocked popup issues no token request and leaves a retryable button
+PASS: duplicate clicks prepare just one handoff
+PASS: expired session closes the blank tab and preserves inline recovery
+PASS: network failure and timeout close the placeholder and permit retry
+PASS: closed tab and unsafe destinations never navigate the current workspace
