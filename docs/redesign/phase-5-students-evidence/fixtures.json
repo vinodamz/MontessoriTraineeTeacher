@@ -1,0 +1,68 @@
+{
+  "users": {
+    "students_only": {
+      "id": 11,
+      "name": "QA Students Only",
+      "role": "teacher",
+      "modules": "students"
+    }
+  },
+  "students": {
+    "QA Former": 5,
+    "QA Daycare": 6,
+    "QA Pending": 7
+  },
+  "fees": [
+    {
+      "student_id": 1,
+      "invoice_id": 1,
+      "amount": 731.25,
+      "balance": 731.25
+    },
+    {
+      "student_id": 4,
+      "invoice_id": 2,
+      "amount": 842.5,
+      "balance": 842.5
+    },
+    {
+      "student_id": 2,
+      "invoice_id": 3,
+      "amount": 100,
+      "balance": 0
+    },
+    {
+      "student_id": 3,
+      "invoice_count": 0,
+      "expect": "No invoices; distinct from settled balance"
+    }
+  ],
+  "learning": {
+    "month": "Dec-26",
+    "student1_active_configured_skills": 32,
+    "student1_distinct_rated_current": 2,
+    "duplicate_teacher_rows": true,
+    "retired_id": 120,
+    "missing_id": 999999,
+    "null_unrated_id": 24,
+    "prior_month_ignored": "Nov-26",
+    "student4_distinct_rated_current": 1,
+    "custom_id": 1
+  },
+  "observations": [
+    {
+      "student_id": 1,
+      "id": 3,
+      "marker": "QA P5 OWN OBSERVATION 731"
+    },
+    {
+      "student_id": 4,
+      "id": 4,
+      "marker": "QA P5 FOREIGN OBSERVATION 842"
+    }
+  ],
+  "academic_years": {
+    "current": "2026-27",
+    "former": "2025-26"
+  }
+}

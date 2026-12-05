@@ -1,0 +1,167 @@
+[
+  {
+    "role": "admin",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "regions": [
+        {
+          "label": "Monthly attendance summary",
+          "tabindex": 0,
+          "width": 304,
+          "scrollWidth": 528
+        },
+        {
+          "label": "Daily attendance records",
+          "tabindex": 0,
+          "width": 304,
+          "scrollWidth": 416
+        }
+      ],
+      "keyboardScrollLeft": 3
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "regions": [
+        {
+          "label": "Monthly attendance summary",
+          "tabindex": 0,
+          "width": 1020,
+          "scrollWidth": 1020
+        },
+        {
+          "label": "Daily attendance records",
+          "tabindex": 0,
+          "width": 1020,
+          "scrollWidth": 1020
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "teacher",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "regions": [
+        {
+          "label": "Monthly attendance summary",
+          "tabindex": 0,
+          "width": 304,
+          "scrollWidth": 528
+        },
+        {
+          "label": "Daily attendance records",
+          "tabindex": 0,
+          "width": 304,
+          "scrollWidth": 416
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "teacher",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "regions": [
+        {
+          "label": "Monthly attendance summary",
+          "tabindex": 0,
+          "width": 1020,
+          "scrollWidth": 1020
+        },
+        {
+          "label": "Daily attendance records",
+          "tabindex": 0,
+          "width": 1020,
+          "scrollWidth": 1020
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/attendance_history.php?student_id=4",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=4 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "regions": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/attendance_history.php?student_id=4",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=4 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "regions": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "aya",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (403)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "regions": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n[2026-12-05T11:43:55.747Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "aya",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (403)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "regions": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n[2026-12-05T11:43:55.967Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  }
+]

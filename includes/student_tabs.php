@@ -20,18 +20,17 @@ function student_tab_strip(int $studentId, string $active, array $user): void
     $canLearn = ($user['role'] ?? '') === 'admin' || user_has_module($user, 'montessori');
 
     $tabs = [
-        ['profile', 'Profile', '/students/view.php?id=' . $studentId],
+        ['profile', 'Overview', '/students/view.php?id=' . $studentId],
     ];
-    if ($canEdit) {
-        $tabs[] = ['documents', 'Documents', '/students/documents.php?student_id=' . $studentId];
-    }
     $tabs[] = ['attendance', 'Attendance', '/students/attendance_history.php?student_id=' . $studentId];
-    if ($canEdit) {
-        $tabs[] = ['fees', 'Fees', '/students/fees.php?student_id=' . $studentId];
-    }
     if ($canLearn) {
         $tabs[] = ['learning', 'Learning', '/students/learning.php?student_id=' . $studentId];
     }
+    if ($canEdit) {
+        $tabs[] = ['fees', 'Fees', '/students/fees.php?student_id=' . $studentId];
+        $tabs[] = ['documents', 'Documents', '/students/documents.php?student_id=' . $studentId];
+    }
+    $tabs[] = ['parents', 'Parents', '/students/view.php?id=' . $studentId . '#student-parents'];
 
     echo '<nav class="student-tabs" aria-label="Child record sections">';
     foreach ($tabs as [$key, $label, $href]) {

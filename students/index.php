@@ -95,7 +95,7 @@ if ($user['role'] !== 'admin' && !user_has_module($user, 'students')) {
 }
 
 $sql = "
-    SELECT s.id, s.admission_number, s.first_name, s.last_name, s.grade, s.gender,
+    SELECT s.id, s.admission_number, s.first_name, s.last_name, s.grade, s.section, s.gender,
            s.dob, s.joining_date, s.photo_path, s.is_active, s.teacher_id,
            s.academic_year, s.enrollment_status, s.withdrawal_reason,
            u.name AS teacher_name
@@ -117,147 +117,139 @@ $teachers = db()->query("
     ORDER BY name
 ")->fetchAll();
 
-// Grade counts for the summary chips.
+// Grade totals retain every other filter and the same permission scope. The
+// selected grade is deliberately omitted so neighboring tabs remain useful.
+$gradeCountWhere = array_values(array_filter($where, static fn(string $clause): bool => $clause !== 's.grade = :g'));
+$gradeCountParams = $params;
+unset($gradeCountParams[':g']);
+$gradeCountStatement = db()->prepare('SELECT s.grade, COUNT(*) AS total FROM students s '
+    . ($gradeCountWhere ? 'WHERE ' . implode(' AND ', $gradeCountWhere) : '') . ' GROUP BY s.grade');
+$gradeCountStatement->execute($gradeCountParams);
 $gradeCounts = grade_buckets(0);
-foreach ($students as $s) {
-    $gradeCounts[$s['grade']] = ($gradeCounts[$s['grade']] ?? 0) + 1;
-}
+foreach ($gradeCountStatement->fetchAll() as $countRow) $gradeCounts[$countRow['grade']] = (int)$countRow['total'];
 
-$canEdit   = $user['role'] === 'admin' || user_has_module($user, 'students');
+$canEdit = $user['role'] === 'admin' || user_has_module($user, 'students');
+$showLearning = user_has_module($user, 'montessori');
+require_once __DIR__ . '/../includes/student_overview.php';
+$studentOverview = student_overview_batch($user, $students);
+$visibleClasses = [];
+foreach ($students as $student) $visibleClasses[$student['grade'] . '|' . ($student['section'] ?? '')] = true;
+$listParams = ['q' => $q, 'grade' => $gradeFilter, 'teacher_id' => $teacherIn, 'year' => $yearIn, 'status' => $statusIn, 'active' => $activeIn];
+$gradeHref = static function (string $grade) use ($listParams): string {
+    return '/students/index.php?' . http_build_query(array_merge($listParams, ['grade' => $grade]));
+};
+$exportHref = '/students/export.php' . (!empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '');
+$advancedFilterCount = (int)($teacherIn > 0) + (int)($yearIn !== $defaultYear) + (int)($statusIn !== 'enrolled') + (int)($activeIn !== 'active');
+$listMoney = static fn($amount): string => '₹' . number_format((float)$amount, abs((float)$amount - round((float)$amount)) > 0.009 ? 2 : 0);
+$bodyClass = 'page-students-list';
+$wideLayout = true;
 $pageTitle = 'Students';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="page-head">
-    <div>
-        <h1>Students</h1>
-        <p class="muted"><?= count($students) ?> result<?= count($students) === 1 ? '' : 's' ?>
-            <?php foreach ($gradeCounts as $g => $n): if ($n): ?>
-                · <span class="<?= e(grade_badge_class($g)) ?>"><?= e($g) ?></span> <?= $n ?>
-            <?php endif; endforeach; ?>
-        </p>
-    </div>
-    <div class="actionbar">
-        <a class="btn" href="/students/attendance.php">Mark attendance</a>
-        <?php if ($canEdit): ?>
-            <a class="btn btn-primary" href="/students/add.php">+ Add child</a>
-            <details class="more-menu">
-                <summary class="btn">More ▾</summary>
-                <div class="more-menu-list">
+<div class="students-page">
+    <div class="students-heading">
+        <div><h1>Students</h1><p><?= count($students) ?> matching <?= count($students) === 1 ? 'child' : 'children' ?> · <?= e($yearIn === '' || $yearIn === 'all' ? 'All academic years' : $yearIn) ?><?php if ($visibleClasses): ?> · <?= count($visibleClasses) ?> <?= count($visibleClasses) === 1 ? 'class' : 'classes' ?><?php endif; ?></p></div>
+        <div class="students-page-actions">
+            <?php if ($canEdit): ?>
+                <a class="btn students-desktop-tool" href="/students/import.php">Import</a>
+                <a class="btn students-desktop-tool" href="<?= e($exportHref) ?>">Export</a>
+                <a class="btn btn-primary" href="/students/add.php">+ Add child</a>
+            <?php endif; ?>
+            <details class="students-tools"><summary class="btn">More <span aria-hidden="true">⌄</span></summary><div>
+                <a href="/students/attendance.php">Mark attendance</a>
+                <?php if ($canEdit): ?>
                     <a href="/students/dashboard.php">Dashboard</a>
                     <a href="/students/grid.php">Edit all (grid)</a>
-                    <a href="/students/export.php<?= !empty($_SERVER['QUERY_STRING']) ? '?' . e($_SERVER['QUERY_STRING']) : '' ?>" title="Download current view as Excel">Export to Excel</a>
+                    <a href="<?= e($exportHref) ?>">Export to Excel</a>
                     <a href="/students/import.php">Import from Excel</a>
                     <a href="/students/fees_report.php">Fees report</a>
                     <a href="/students/withdrawals.php">Withdrawals</a>
                     <a href="/students/yearend.php">Promote classes</a>
-                </div>
-            </details>
-        <?php endif; ?>
+                <?php endif; ?>
+            </div></details>
+        </div>
     </div>
-</div>
 
-<form method="get" class="filter-row card">
-    <div class="field">
-        <label for="q">Search</label>
-        <input id="q" type="search" name="q" value="<?= e($q) ?>" placeholder="Name or admission no." autocomplete="off">
-    </div>
-    <div class="field">
-        <label for="grade">Grade</label>
-        <select id="grade" name="grade">
-            <option value="">All grades</option>
-            <?php foreach ($validGrades as $g): ?>
-                <option value="<?= e($g) ?>" <?= $gradeFilter === $g ? 'selected' : '' ?>><?= e($g) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-    <div class="field">
-        <label for="teacher_id">Teacher</label>
-        <select id="teacher_id" name="teacher_id">
-            <option value="0">All teachers</option>
-            <?php foreach ($teachers as $t): ?>
-                <option value="<?= (int)$t['id'] ?>" <?= $teacherIn === (int)$t['id'] ? 'selected' : '' ?>><?= e($t['name']) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-    <div class="field">
-        <label for="year">Academic year</label>
-        <select id="year" name="year">
-            <?php foreach ($availableYears as $y): ?>
-                <option value="<?= e($y) ?>" <?= $yearIn === $y ? 'selected' : '' ?>><?= e($y) ?></option>
-            <?php endforeach; ?>
-            <option value="all" <?= $yearIn === 'all' ? 'selected' : '' ?>>All years</option>
-        </select>
-    </div>
-    <div class="field">
-        <label for="status">Enrollment</label>
-        <select id="status" name="status">
-            <option value="enrolled" <?= $statusIn === 'enrolled' ? 'selected' : '' ?>>Currently enrolled</option>
-            <option value="left"     <?= $statusIn === 'left'     ? 'selected' : '' ?>>Left (withdrawn / graduated)</option>
-            <option value="all"      <?= $statusIn === 'all'      ? 'selected' : '' ?>>Any status</option>
-            <?php foreach (ENROLLMENT_STATUSES as $code => $label): ?>
-                <option value="<?= e($code) ?>" <?= $statusIn === $code ? 'selected' : '' ?>><?= e($label) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-    <div class="actions">
-        <button class="btn btn-primary" type="submit">Filter</button>
-        <a class="btn btn-ghost" href="/students/index.php">Reset</a>
-    </div>
-</form>
+    <form method="get" class="students-filter-form" id="studentsFilterForm">
+        <div class="students-search-row">
+            <label class="students-search" for="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search children by name or admission number</span><input id="q" type="search" name="q" value="<?= e($q) ?>" placeholder="Name or admission number" autocomplete="off"></label>
+            <button class="btn" type="submit">Search</button>
+        </div>
+        <details class="students-advanced" id="studentsAdvancedFilters">
+            <summary>More filters<?php if ($advancedFilterCount): ?> <span><?= $advancedFilterCount ?> set</span><?php endif; ?></summary>
+            <div class="students-filter-grid">
+                <div class="field"><label for="grade">Grade</label><select id="grade" name="grade"><option value="">All grades</option><?php foreach ($validGrades as $g): ?><option value="<?= e($g) ?>" <?= $gradeFilter === $g ? 'selected' : '' ?>><?= e($g) ?></option><?php endforeach; ?></select></div>
+                <div class="field"><label for="teacher_id">Teacher</label><select id="teacher_id" name="teacher_id"><option value="0">All teachers</option><?php foreach ($teachers as $t): ?><option value="<?= (int)$t['id'] ?>" <?= $teacherIn === (int)$t['id'] ? 'selected' : '' ?>><?= e($t['name']) ?></option><?php endforeach; ?></select></div>
+                <div class="field"><label for="year">Academic year</label><select id="year" name="year"><?php foreach ($availableYears as $y): ?><option value="<?= e($y) ?>" <?= $yearIn === $y ? 'selected' : '' ?>><?= e($y) ?></option><?php endforeach; ?><option value="all" <?= $yearIn === '' || $yearIn === 'all' ? 'selected' : '' ?>>All years</option></select></div>
+                <div class="field"><label for="status">Enrollment</label><select id="status" name="status"><option value="enrolled" <?= $statusIn === 'enrolled' ? 'selected' : '' ?>>Currently enrolled</option><option value="left" <?= $statusIn === 'left' ? 'selected' : '' ?>>Left (withdrawn / graduated)</option><option value="all" <?= $statusIn === 'all' ? 'selected' : '' ?>>Any status</option><?php foreach (ENROLLMENT_STATUSES as $code => $label): ?><option value="<?= e($code) ?>" <?= $statusIn === $code ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?></select></div>
+                <div class="field"><label for="active">Active records</label><select id="active" name="active"><option value="active" <?= $activeIn === 'active' ? 'selected' : '' ?>>Active</option><option value="inactive" <?= $activeIn === 'inactive' ? 'selected' : '' ?>>Inactive</option><option value="all" <?= !in_array($activeIn, ['active', 'inactive'], true) ? 'selected' : '' ?>>All records</option></select></div>
+            </div>
+            <div class="students-filter-actions"><button class="btn" type="submit">Apply filters</button><a class="btn" href="/students/index.php">Reset filters</a></div>
+        </details>
+    </form>
 
-<?php if (!$students): ?>
-    <div class="empty">
-        <p>No students matching the current filters.<?php if ($canEdit): ?> <a href="/students/edit.php">Add one</a>.<?php endif; ?></p>
-    </div>
-<?php else: ?>
-    <ul class="student-grid" role="list">
-        <?php foreach ($students as $s):
-            $full = trim($s['first_name'] . ' ' . $s['last_name']);
-            $sid  = (int)$s['id'];
-        ?>
-            <?php
-                $enrStatus = $s['enrollment_status'] ?? 'enrolled';
-                $hasLeft   = in_array($enrStatus, ['withdrawn','graduated','on_break'], true);
-            ?>
-            <li class="student-card <?= $s['is_active'] && !$hasLeft ? '' : 'is-inactive' ?>"
-                style="--card: <?= e(user_color($sid)) ?>;">
-                <div class="student-head">
-                    <span class="student-avatar"><?= e(user_initials($full)) ?></span>
-                    <div>
-                        <div class="student-name">
-                            <a href="/students/view.php?id=<?= $sid ?>"><?= e($full) ?></a>
-                            <?php if ($enrStatus !== 'enrolled'): ?>
-                                <span class="pill enr-<?= e($enrStatus) ?>"><?= e(enrollment_status_label($enrStatus)) ?></span>
+    <nav class="students-grade-tabs" aria-label="Filter children by grade">
+        <a href="<?= e($gradeHref('')) ?>"<?= $gradeFilter === '' ? ' aria-current="page"' : '' ?>>All <span><?= array_sum($gradeCounts) ?></span></a>
+        <?php foreach ($validGrades as $g): ?><a href="<?= e($gradeHref($g)) ?>"<?= $gradeFilter === $g ? ' aria-current="page"' : '' ?>><?= e($g) ?> <span><?= (int)($gradeCounts[$g] ?? 0) ?></span></a><?php endforeach; ?>
+    </nav>
+    <p class="students-filter-context">Grade counts use your other filters.<?= $gradeFilter !== '' ? ' Showing ' . e($gradeFilter) . '.' : '' ?></p>
+
+    <?php if (!$students): ?>
+        <div class="students-empty"><h2>No children match these filters</h2><p>Try another grade or clear your filters to see more children.</p><a class="btn" href="/students/index.php">Reset filters</a><?php if ($canEdit): ?> <a class="students-text-link" href="/students/add.php">Add a child</a><?php endif; ?></div>
+    <?php else: ?>
+        <div class="students-table-wrap">
+            <table class="students-table">
+                <caption class="sr-only">Children matching your filters, with current-month attendance and available school records</caption>
+                <thead><tr><th scope="col">Child</th><th scope="col">Class</th><th scope="col"><?= e(date('F')) ?> attendance</th><?php if ($showLearning): ?><th scope="col">Learning</th><?php endif; ?><?php if ($canEdit): ?><th scope="col">Fees</th><?php endif; ?><th scope="col">Parent</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody>
+                    <?php foreach ($students as $s):
+                        $sid = (int)$s['id'];
+                        $full = trim($s['first_name'] . ' ' . $s['last_name']);
+                        $enrStatus = $s['enrollment_status'] ?? 'enrolled';
+                        $hasLeft = in_array($enrStatus, ['withdrawn', 'graduated', 'on_break'], true);
+                        $itemOverview = $studentOverview[$sid] ?? [];
+                        $attendance = $itemOverview['attendance'] ?? null;
+                        $learning = $itemOverview['learning'] ?? null;
+                        $fees = $itemOverview['fees'] ?? null;
+                        $parent = $itemOverview['primary_parent'] ?? null;
+                    ?>
+                    <tr class="<?= $s['is_active'] && !$hasLeft ? '' : 'students-inactive' ?>" data-student-id="<?= $sid ?>">
+                        <th scope="row" class="students-child-cell">
+                            <a class="students-child-link" href="/students/view.php?id=<?= $sid ?>"><span class="students-avatar students-avatar-<?= $sid % 4 ?>"><?php if (!empty($s['photo_path'])): ?><img src="<?= e(student_photo_url($s['photo_path'])) ?>" alt="" loading="lazy"><?php else: ?><?= e(user_initials($full)) ?><?php endif; ?></span><span><strong><?= e($full) ?></strong><small><?= !empty($s['admission_number']) ? e($s['admission_number']) : 'No admission number' ?></small></span></a>
+                            <?php if ($enrStatus !== 'enrolled'): ?><span class="students-enrollment"><?= e(enrollment_status_label($enrStatus)) ?></span><?php elseif (!$s['is_active']): ?><span class="students-enrollment">Inactive</span><?php endif; ?>
+                            <?php if ($enrStatus === 'withdrawn' && !empty($s['withdrawal_reason'])): ?><small class="students-subtext">Reason: <?= e(withdrawal_reason_label($s['withdrawal_reason'])) ?></small><?php endif; ?>
+                        </th>
+                        <td data-label="Class"><strong><?= e($s['grade']) ?><?= !empty($s['section']) ? ' · ' . e($s['section']) : '' ?></strong><small class="students-subtext"><?= e($s['teacher_name'] ?: 'No teacher assigned') ?><?php if (!empty($s['academic_year'])): ?> · <?= e($s['academic_year']) ?><?php endif; ?></small></td>
+                        <td data-label="<?= e(date('M')) ?> attendance">
+                            <?php if ($attendance === null): ?><span class="students-muted">Unavailable</span>
+                            <?php elseif ((int)$attendance['recorded_days'] === 0): ?><span class="students-muted"><?= (int)$attendance['total'] > 0 ? 'Only holidays marked' : 'Not marked this month' ?></span>
+                            <?php else: ?><strong><?= (int)$attendance['attended'] ?>/<?= (int)$attendance['recorded_days'] ?></strong><small class="students-subtext">present or late / recorded days</small><?php endif; ?>
+                        </td>
+                        <?php if ($showLearning): ?><td data-label="Learning">
+                            <?php if (empty($itemOverview['can_view_learning'])): ?><span class="students-muted">Unavailable</span>
+                            <?php elseif ($learning === null): ?><span class="students-muted">Unavailable</span>
+                            <?php elseif (!$learning['assessed']): ?><span class="students-muted">No skill ratings this month</span>
+                            <?php else: ?>
+                                <?php if ((int)$learning['configured_skills'] > 0 && (int)$learning['rated_skills'] <= (int)$learning['configured_skills']): ?><progress class="students-learning-progress" value="<?= (int)$learning['rated_skills'] ?>" max="<?= (int)$learning['configured_skills'] ?>" aria-label="Skills rated this month"></progress><small class="students-subtext"><?= (int)$learning['rated_skills'] ?>/<?= (int)$learning['configured_skills'] ?> skills rated</small>
+                                <?php else: ?><span><?= (int)$learning['rated_skills'] ?> skills rated</span><?php endif; ?>
                             <?php endif; ?>
-                        </div>
-                        <span class="<?= e(grade_badge_class($s['grade'])) ?>"><?= e($s['grade']) ?></span>
-                        <?php if (!empty($s['teacher_name'])): ?>
-                            <span class="muted small"> · <?= e($s['teacher_name']) ?></span>
-                        <?php endif; ?>
-                        <?php if (!empty($s['academic_year'])): ?>
-                            <span class="muted small"> · <?= e($s['academic_year']) ?></span>
-                        <?php endif; ?>
-                        <?php if (!empty($s['admission_number'])): ?>
-                            <div class="muted small">Adm #<?= e($s['admission_number']) ?></div>
-                        <?php endif; ?>
-                        <?php if ($enrStatus === 'withdrawn' && !empty($s['withdrawal_reason'])): ?>
-                            <div class="muted small">Reason: <?= e(withdrawal_reason_label($s['withdrawal_reason'])) ?></div>
-                        <?php endif; ?>
-                    </div>
-                </div>
-                <div class="student-actions">
-                    <a class="btn" href="/students/view.php?id=<?= $sid ?>">View</a>
-                    <?php if ($canEdit): ?>
-                        <a class="btn btn-ghost" href="/students/edit.php?id=<?= $sid ?>">Edit</a>
-                    <?php endif; ?>
-                    <?php if (user_has_module($user, 'montessori')): ?>
-                        <a class="btn btn-ghost" href="/assessment/progress.php?student_id=<?= $sid ?>">Progress</a>
-                    <?php endif; ?>
-                </div>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-<?php endif; ?>
-
+                        </td><?php endif; ?>
+                        <?php if ($canEdit): ?><td data-label="Fees">
+                            <?php if (empty($itemOverview['can_view_fees']) || $fees === null): ?><span class="students-muted">Unavailable</span>
+                            <?php else:
+                                $feeStatus = $fees['status'];
+                                $feeLabel = $feeStatus === 'no_invoices' ? 'No invoices' : ($feeStatus === 'clear' ? 'No dues' : ($feeStatus === 'overdue' ? $listMoney($fees['overdue']) . ' overdue' : $listMoney($fees['balance']) . ' due'));
+                            ?><a class="students-fee students-fee-<?= e($feeStatus) ?>" href="/students/fees.php?student_id=<?= $sid ?>"><?= e($feeLabel) ?></a><?php endif; ?>
+                        </td><?php endif; ?>
+                        <td data-label="Parent"><span><?= $parent ? e($parent['name']) : (!empty($itemOverview['parents_available']) ? 'Not recorded' : 'Unavailable') ?></span><?php if ($parent && !empty($parent['relation'])): ?><small class="students-subtext"><?= e(ucfirst($parent['relation'])) ?></small><?php endif; ?></td>
+                        <td class="students-action-cell"><details class="students-row-actions"><summary aria-label="Actions for <?= e($full) ?>">•••</summary><div><a href="/students/view.php?id=<?= $sid ?>">View profile</a><?php if ($canEdit): ?><a href="/students/edit.php?id=<?= $sid ?>">Edit</a><?php endif; ?><?php if (!empty($itemOverview['can_view_observations'])): ?><a href="/assessment/progress.php?student_id=<?= $sid ?>">Progress</a><?php elseif (!empty($itemOverview['can_view_learning'])): ?><a href="/students/learning.php?student_id=<?= $sid ?>">Learning</a><?php endif; ?></div></details></td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+            <div class="students-table-foot"><span>Showing all <?= count($students) ?> matching <?= count($students) === 1 ? 'child' : 'children' ?></span><span>Attendance uses saved days, excludes holidays and includes late arrivals as present.</span></div>
+        </div>
+    <?php endif; ?>
+</div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

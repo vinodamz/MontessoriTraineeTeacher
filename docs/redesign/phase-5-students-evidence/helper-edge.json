@@ -1,0 +1,29 @@
+[
+    {
+        "name": "Cross-invoice credit preserves overdue queue semantics",
+        "pass": true,
+        "details": {
+            "invoice_count": 4,
+            "billed": 300,
+            "paid": 300,
+            "balance": 0,
+            "overdue": 100,
+            "status": "overdue"
+        }
+    },
+    {
+        "name": "Cancelled and waived excluded from billed total but counted invoices",
+        "pass": true,
+        "details": null
+    },
+    {
+        "name": "Disabling new observations retains permitted dated history",
+        "pass": true,
+        "details": null
+    },
+    {
+        "name": "Temporary invoice\/preference fixtures rolled back",
+        "pass": true,
+        "details": null
+    }
+]

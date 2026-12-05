@@ -1,0 +1,109 @@
+{
+    "checks": [
+        {
+            "test": "Admin sees every supplied child",
+            "pass": true
+        },
+        {
+            "test": "Available summaries for child 1",
+            "pass": true
+        },
+        {
+            "test": "Coverage cannot exceed active configuration for child 1",
+            "pass": true
+        },
+        {
+            "test": "Available summaries for child 2",
+            "pass": true
+        },
+        {
+            "test": "Coverage cannot exceed active configuration for child 2",
+            "pass": true
+        },
+        {
+            "test": "Available summaries for child 3",
+            "pass": true
+        },
+        {
+            "test": "Coverage cannot exceed active configuration for child 3",
+            "pass": true
+        },
+        {
+            "test": "Available summaries for child 4",
+            "pass": true
+        },
+        {
+            "test": "Coverage cannot exceed active configuration for child 4",
+            "pass": true
+        },
+        {
+            "test": "Available summaries for child 5",
+            "pass": true
+        },
+        {
+            "test": "Coverage cannot exceed active configuration for child 5",
+            "pass": true
+        },
+        {
+            "test": "Available summaries for child 6",
+            "pass": true
+        },
+        {
+            "test": "Coverage cannot exceed active configuration for child 6",
+            "pass": true
+        },
+        {
+            "test": "Available summaries for child 7",
+            "pass": true
+        },
+        {
+            "test": "Coverage cannot exceed active configuration for child 7",
+            "pass": true
+        },
+        {
+            "test": "Retired, unknown, duplicate and unrated cards excluded",
+            "pass": true
+        },
+        {
+            "test": "Actual own fee balance",
+            "pass": true
+        },
+        {
+            "test": "Paid invoice distinct from missing invoice",
+            "pass": true
+        },
+        {
+            "test": "Students plus Montessori retains broader monthly summaries",
+            "pass": true
+        },
+        {
+            "test": "Foreign observations remain forbidden with Students module",
+            "pass": true
+        },
+        {
+            "test": "Own observation uses saved evidence",
+            "pass": true
+        },
+        {
+            "test": "Assessment-only visibility rechecked from DB",
+            "pass": true
+        },
+        {
+            "test": "Assessment-only own fees not exposed",
+            "pass": true
+        },
+        {
+            "test": "Forged caller assignment cannot expand visibility",
+            "pass": true
+        },
+        {
+            "test": "Students-only sees fees without learning or observations",
+            "pass": true
+        },
+        {
+            "test": "Transport-only cannot read child summaries",
+            "pass": true
+        }
+    ],
+    "count": 26
+}
