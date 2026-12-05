@@ -1,0 +1,39 @@
+[
+  {
+    "name": "blank-shared-device-hides-roster"
+  },
+  {
+    "name": "no-match-message"
+  },
+  {
+    "name": "substring-search",
+    "names": [
+      "QA Cover Teacher",
+      "QA Teacher"
+    ]
+  },
+  {
+    "name": "keyboard-native-digit-enter-space-backspace-modifier-six-cap"
+  },
+  {
+    "name": "tab-wrap-native-close-enter-focus-restore"
+  },
+  {
+    "name": "native-close-space-escape-restores-background"
+  },
+  {
+    "name": "wrong-pin-native-submit-clears-digits-no-recent"
+  },
+  {
+    "name": "simulated-network-failure-restores-retry-controls"
+  },
+  {
+    "name": "four-digit-success-native-space-records-only-profile-id"
+  },
+  {
+    "name": "clear-device-recents-restores-search-focus"
+  },
+  {
+    "name": "six-digit-real-login"
+  }
+]

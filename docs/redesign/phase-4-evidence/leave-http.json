@@ -1,0 +1,165 @@
+[
+  {
+    "test": "Caller own balance",
+    "status": 200,
+    "pass": true,
+    "data": {
+      "ok": true,
+      "days": 1,
+      "paid": 1,
+      "unpaid": 0,
+      "balance": 1.25
+    }
+  },
+  {
+    "test": "Forged other user id retains caller balance",
+    "status": 200,
+    "pass": true,
+    "data": {
+      "ok": true,
+      "days": 1,
+      "paid": 1,
+      "unpaid": 0,
+      "balance": 1.25
+    }
+  },
+  {
+    "test": "Forged nonexistent user retains caller balance",
+    "status": 200,
+    "pass": true,
+    "data": {
+      "ok": true,
+      "days": 1,
+      "paid": 1,
+      "unpaid": 0,
+      "balance": 1.25
+    }
+  },
+  {
+    "test": "Admin can explicitly preview other balance",
+    "status": 200,
+    "pass": true,
+    "data": {
+      "ok": true,
+      "days": 1,
+      "paid": 1,
+      "unpaid": 0,
+      "balance": 9.75
+    }
+  },
+  {
+    "test": "Unauthenticated preview redirects to login",
+    "status": 302,
+    "pass": true,
+    "location": "/login.php"
+  },
+  {
+    "test": "Single-date half-day uses existing helper",
+    "status": 200,
+    "pass": true,
+    "data": {
+      "ok": true,
+      "days": 0.5,
+      "paid": 0.5,
+      "unpaid": 0,
+      "balance": 1.25
+    }
+  },
+  {
+    "test": "Multi-date ignores half-day same as submit",
+    "status": 200,
+    "pass": true,
+    "data": {
+      "ok": true,
+      "days": 3,
+      "paid": 1.25,
+      "unpaid": 1.75,
+      "balance": 1.25
+    }
+  },
+  {
+    "test": "Invalid calendar date rejected",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Reversed date range rejected",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Invalid leave type rejected",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Invalid half-day rejected",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Admin invalid target rejected",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Array start_date rejected as JSON",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Array end_date rejected as JSON",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Array leave_type rejected as JSON",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Array half_day rejected as JSON",
+    "status": 400,
+    "pass": true,
+    "data": {
+      "ok": false,
+      "error": "Choose a valid staff member and date range."
+    }
+  },
+  {
+    "test": "Preview submits or approves no leave requests",
+    "pass": true
+  }
+]

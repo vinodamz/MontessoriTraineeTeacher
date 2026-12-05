@@ -55,3 +55,6 @@ jobs:
           ASSESSMENT_TEST_USER: root
           ASSESSMENT_TEST_PASSWORD: test
         run: php tests/assessment_rating_test.php
+
+      - name: Materials autosave ordering regression
+        run: node tests/materials_autosave_test.cjs

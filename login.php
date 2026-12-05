@@ -171,38 +171,45 @@ $users = db()->query("
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#FFF8F0">
+    <meta name="theme-color" content="#F7F6F3">
     <title>Sign in — <?= e(app_name()) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/css/tasks.css?v=<?= e(asset_version()) ?>">
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= e(asset_version()) ?>">
 </head>
-<body class="landing">
-
-<header class="topbar">
-    <a href="/login.php" class="brand">
-        <img src="/assets/img/logo.png" alt="" class="brand-logo">
-        <span class="brand-mark"><?= e(app_name()) ?></span>
-    </a>
-    <div class="topbar-date muted"><?= e(date('l, j M')) ?></div>
-</header>
-
-<main class="landing-main">
-    <h1 class="landing-title">Who&rsquo;s here?</h1>
-    <p class="landing-sub">Tap your name to sign in.</p>
-
+<body class="landing calm-login">
+<main class="login-shell" id="loginContent">
+    <section class="login-panel" aria-labelledby="loginTitle">
+        <a href="/login.php" class="brand login-brand"><img src="/assets/img/logo.png" alt="" class="brand-logo"><span class="brand-mark"><?= e(app_name()) ?></span></a>
+        <div class="login-welcome">
+            <h1 id="loginTitle"><?= (int)date('G') < 12 ? 'Good morning' : ((int)date('G') < 17 ? 'Good afternoon' : 'Good evening') ?></h1>
+            <p>Tap your name, then your PIN.</p>
+        </div>
     <?php if (!$users): ?>
         <div class="empty">
             <p>No active users yet. Open <code>/install.php</code> to create the first admin.</p>
         </div>
     <?php else: ?>
+        <label class="login-find" for="profileSearch">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+            <span class="sr-only">Find your name</span><input type="search" id="profileSearch" placeholder="Find your name" autocomplete="off" aria-controls="profileResults" aria-describedby="loginStatus">
+        </label>
+        <p id="loginStatus" class="login-status" role="status">Start typing your name to find your profile.</p>
+        <section id="recentProfiles" class="login-recents" aria-labelledby="recentProfilesTitle" hidden>
+            <div class="login-section-heading"><h2 id="recentProfilesTitle">Used on this device</h2><button type="button" id="clearRecent">Clear history</button></div>
+            <ul id="recentProfileList" class="login-recent-grid"></ul>
+        </section>
+        <section id="profileResults" class="login-results" aria-labelledby="profileResultsTitle" hidden>
+        <h2 id="profileResultsTitle">Matching names</h2>
         <ul class="profile-grid" role="list">
             <?php foreach ($users as $u): ?>
                 <li>
                     <button type="button"
                             class="profile-card"
                             data-uid="<?= (int)$u['id'] ?>"
-                            data-name="<?= e($u['name']) ?>"
-                            style="--card: <?= e(user_color((int)$u['id'])) ?>">
+                            data-name="<?= e($u['name']) ?>">
                         <span class="profile-avatar"><?= e(user_initials($u['name'])) ?></span>
                         <span class="profile-meta">
                             <span class="profile-name"><?= e($u['name']) ?></span>
@@ -212,27 +219,38 @@ $users = db()->query("
                 </li>
             <?php endforeach; ?>
         </ul>
+        </section>
+        <noscript><p class="flash">Enable JavaScript to search for your name and enter your PIN.</p></noscript>
     <?php endif; ?>
+        <p class="login-help">Forgot your PIN? Ask the school office.</p>
+    </section>
+    <aside class="login-art" aria-hidden="true">
+        <img src="/assets/img/montessori-login.png" width="1254" height="1254" alt="" loading="lazy" decoding="async">
+        <div><p>Little Graduates</p><h2>A calm start.<br>A purposeful day.</h2></div>
+    </aside>
 </main>
 
 <div class="pin-overlay" id="pinOverlay" hidden>
-    <div class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pinHello">
+    <div class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pinHello" aria-describedby="pinPrompt" tabindex="-1">
+        <span class="pin-handle" aria-hidden="true"></span>
         <button class="pin-close" type="button" aria-label="Close" id="pinClose">&times;</button>
-        <p class="pin-hello" id="pinHello">Hi —</p>
-        <p class="pin-prompt">Enter your PIN</p>
-        <div class="pin-dots" id="pinDots">
+        <div class="pin-person"><span class="pin-person-avatar" id="pinAvatar" aria-hidden="true"></span><p class="pin-hello" id="pinHello">Enter your PIN</p></div>
+        <p class="pin-prompt" id="pinPrompt">Use your 4–6 digit PIN.</p>
+        <div class="pin-dots" id="pinDots" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <p class="pin-error" id="pinError">&nbsp;</p>
+        <span id="pinProgress" class="sr-only" role="status">No digits entered.</span>
+        <p class="pin-error" id="pinError" role="alert">&nbsp;</p>
         <div class="numpad" id="numpad">
             <?php foreach ([1,2,3,4,5,6,7,8,9] as $n): ?>
                 <button type="button" class="key" data-k="<?= $n ?>"><?= $n ?></button>
             <?php endforeach; ?>
             <button type="button" class="key key-ghost" data-k="clear">Clear</button>
             <button type="button" class="key" data-k="0">0</button>
-            <button type="button" class="key key-ghost" data-k="back">&larr;</button>
+            <button type="button" class="key key-ghost" data-k="back" aria-label="Delete last digit">⌫</button>
         </div>
         <button type="button" id="pinSubmit" class="btn btn-primary pin-submit" disabled>Sign in</button>
+        <p class="pin-help">Forgot your PIN? Ask the school office.</p>
     </div>
 </div>
 

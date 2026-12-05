@@ -19,3 +19,8 @@ html.lg-workspace body.has-workspace-nav { padding-left: 0; }
 html.lg-workspace :is(.workspace-sidebar, .workspace-topbar, .workspace-tabs, .workspace-backdrop, .workspace-skip, .workspace-search-dialog) { display: none !important; }
 html.lg-workspace body.has-workspace-nav > main.container { margin-top: 0; padding-top: 16px; padding-bottom: 32px; }
 html.lg-workspace .att-savebar { bottom: 0; }
+html.lg-workspace :is(.attendance-savebar, .observation-savebar) { bottom: 0; }
+@media (max-width: 700px) {
+  html.lg-workspace body.page-attendance > main.container { padding-bottom: 110px; }
+  html.lg-workspace body.page-observation > main.container { padding-bottom: 160px; }
+}

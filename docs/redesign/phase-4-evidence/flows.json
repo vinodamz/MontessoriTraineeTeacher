@@ -1,0 +1,60 @@
+[
+  {
+    "name": "attendance-cycle-five-statuses-save-reload",
+    "states": [
+      "excused",
+      "holiday",
+      "present",
+      "absent",
+      "late"
+    ],
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/flow-attendance.png"
+  },
+  {
+    "name": "attendance-everyone-else-preserves-exception",
+    "statuses": [
+      "present",
+      "absent",
+      "present"
+    ]
+  },
+  {
+    "name": "observation-search-two-areas-hidden-selected-save-reload",
+    "skills": [
+      "rating[std:35]",
+      "rating[std:46]"
+    ],
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/flow-observation.png"
+  },
+  {
+    "name": "materials-delayed-response-blocks-next-queued-note-persists",
+    "material_id": "134",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/flow-materials.png"
+  },
+  {
+    "name": "leave-half-day-estimate-submit-reload",
+    "estimate": "Wed, 9 Dec, 2026\n0.5 days \u00b7 0 paid \u00b7 0.5 unpaid\nEstimate uses your current balance. Final paid days are confirmed at approval and payroll.",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/flow-leave-pending.png"
+  },
+  {
+    "name": "leave-admin-approval",
+    "url": "http://127.0.0.1:3000/staff/leave.php"
+  },
+  {
+    "name": "leave-approved-persists-for-requester",
+    "text": "QA Aya\nCasual\nWed 9 Dec 2026\nWed 9 Dec 2026\n0.5\n(1st half)\n0.5\nApproved\nQA Phase4 half-day roundtrip\n\nby Demo Admin",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/flow-leave-approved.png"
+  },
+  {
+    "name": "trip-start-pickup-save-reload",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/flow-trip-one-recorded.png"
+  },
+  {
+    "name": "trip-absent-auto-completion-save-reload",
+    "state": {
+      "text": "\u2713\nTrip completed\n\n1 picked up \u00b7 1 absent\n\nBack to transport",
+      "counts": "2 of 2 stops recorded\n0 remaining"
+    },
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/flow-trip-completed.png"
+  }
+]

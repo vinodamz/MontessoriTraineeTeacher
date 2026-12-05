@@ -33,6 +33,47 @@ require_once __DIR__ . '/../includes/notify.php';
 $user    = require_login();
 $isAdmin = staff_is_admin($user);
 
+// Preview does not submit or approve leave. It uses the existing duration,
+// balance (including lazy credit maintenance), and payroll allocation helpers.
+// Non-admin callers always preview their own balance.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['preview'] ?? '') === '1') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    $previewUser = $isAdmin ? (int)($_GET['user_id'] ?? $user['id']) : (int)$user['id'];
+    $previewStart = is_string($_GET['start_date'] ?? null) ? $_GET['start_date'] : '';
+    $previewEnd = is_string($_GET['end_date'] ?? null) ? $_GET['end_date'] : '';
+    $previewType = is_string($_GET['leave_type'] ?? 'casual') ? ($_GET['leave_type'] ?? 'casual') : '';
+    $previewHalf = is_string($_GET['half_day'] ?? '') ? ($_GET['half_day'] ?? '') : 'invalid';
+    $validDate = static function (string $value): bool {
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value)) return false;
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        return $date !== false && $date->format('Y-m-d') === $value;
+    };
+    if (!$validDate($previewStart) || !$validDate($previewEnd) || $previewEnd < $previewStart
+        || !array_key_exists($previewType, staff_leave_types())
+        || !in_array($previewHalf, ['', 'first', 'second'], true)
+        || ($isAdmin && !staff_member($previewUser))) {
+        http_response_code(400);
+        echo json_encode(['ok' => false, 'error' => 'Choose a valid staff member and date range.']);
+        exit;
+    }
+    try {
+        $previewBalance = staff_leave_balance_at($previewUser);
+        $previewDays = staff_leave_days($previewStart, $previewEnd, $previewStart === $previewEnd ? $previewHalf : '');
+        $previewAllocation = staff_leave_allocate((float)$previewBalance['balance'], [[
+            'days' => $previewDays, 'type' => $previewType,
+            'draws' => in_array($previewType, staff_leave_paid_types(), true),
+        ]]);
+        echo json_encode(['ok' => true, 'days' => $previewDays,
+            'paid' => $previewAllocation['paid_days'], 'unpaid' => $previewAllocation['lop_days'],
+            'balance' => (float)$previewBalance['balance']]);
+    } catch (Throwable $e) {
+        http_response_code(503);
+        echo json_encode(['ok' => false, 'error' => 'Leave estimate is unavailable. Your request can still be submitted.']);
+    }
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $op = $_POST['op'] ?? '';
@@ -256,51 +297,69 @@ if ($focusStaff) {
     } catch (Throwable $e) { /* credits table not migrated yet */ }
 }
 
+$leaveNumber = static fn($value): string => rtrim(rtrim(number_format((float)$value, 1), '0'), '.');
+$leaveSummaryStaff = $focusStaff ?: staff_member((int)$user['id']);
+$leaveSummaryBalance = $focusStaff ? $balance : null;
+if ($leaveSummaryBalance === null && $leaveSummaryStaff) {
+    try { $leaveSummaryBalance = staff_leave_balance_at((int)$leaveSummaryStaff['id']); }
+    catch (Throwable $e) { /* Keep the form usable if a balance is unavailable. */ }
+}
+$leaveCredited = $leaveSummaryBalance ? max(0.0, (float)$leaveSummaryBalance['balance'] + (float)$leaveSummaryBalance['taken']) : 0.0;
+$leaveRemainingPercent = $leaveCredited > 0 ? max(0, min(100, round((float)$leaveSummaryBalance['balance'] / $leaveCredited * 100))) : 0;
+$applyUser = $focusUser > 0 ? $focusUser : (int)$user['id'];
+$bodyClass = 'page-leave';
 $pageTitle  = 'Staff leave';
 $wideLayout = $isAdmin;
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="leave-page">
 <div class="page-head">
     <div>
-        <h1>Leave</h1>
+        <h1><?= $isAdmin ? 'Staff leave' : 'My leave' ?></h1>
         <p class="muted">
-            <a href="/staff/index.php">← Staff</a>
+            <a href="<?= $isAdmin ? '/staff/index.php' : '/today.php' ?>">← <?= $isAdmin ? 'Staff' : 'Today' ?></a>
             <?php if ($focusStaff): ?> · for <strong><?= e($focusStaff['name']) ?></strong>
-                <a class="muted" href="/staff/leave.php">(clear)</a><?php endif; ?>
+                <?php if ($isAdmin): ?><a class="muted" href="/staff/leave.php">(clear)</a><?php endif; ?><?php endif; ?>
         </p>
     </div>
 </div>
 
-<div class="card" id="apply">
-    <h3>Apply for leave</h3>
-    <form method="post" class="row">
+<?php if ($leaveSummaryBalance !== null): ?>
+<section class="leave-summary" aria-labelledby="leave-summary-title">
+    <div class="leave-balance-ring" style="--leave-remaining:<?= e((string)$leaveRemainingPercent) ?>%" aria-hidden="true"><div><strong><?= e($leaveNumber($leaveSummaryBalance['balance'])) ?></strong><span>days</span></div></div>
+    <div><h2 id="leave-summary-title"><?= e($leaveNumber($leaveSummaryBalance['balance'])) ?> days available today</h2>
+        <?php if ($isAdmin): ?><p class="muted small"><?= e($leaveSummaryStaff['name'] ?? $user['name']) ?></p><?php endif; ?>
+        <p><?= e($leaveNumber($leaveSummaryBalance['taken'])) ?> paid leave days used since <?= e(date('j M Y', strtotime($leaveSummaryBalance['since']))) ?>.</p>
+        <details class="leave-summary-help"><summary>How leave is counted</summary><p class="muted small"><?= e(staff_leave_balance_explanation($leaveSummaryBalance)) ?></p></details>
+    </div>
+</section>
+<?php endif; ?>
+
+<div class="card leave-apply" id="apply">
+    <h2>Ask for time off</h2>
+    <form method="post" class="leave-apply-form" id="leaveApplyForm">
         <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
         <input type="hidden" name="op" value="apply">
         <?php if ($isAdmin): ?>
             <div class="field">
-                <label>Staff member</label>
-                <select name="user_id">
+                <label for="leave-for-user">Staff member</label>
+                <select name="user_id" id="leave-for-user">
                     <?php foreach (staff_roster(true) as $s): ?>
-                        <option value="<?= (int)$s['id'] ?>" <?= $focusUser === (int)$s['id'] ? 'selected' : '' ?>>
+                        <option value="<?= (int)$s['id'] ?>" <?= $applyUser === (int)$s['id'] ? 'selected' : '' ?>>
                             <?= e($s['name']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
             </div>
         <?php endif; ?>
+        <fieldset class="leave-types"><legend>Leave type</legend><div>
+            <?php foreach (staff_leave_types() as $code => $label): ?><label><input type="radio" name="leave_type" value="<?= e($code) ?>"<?= $code === 'casual' ? ' checked' : '' ?>><span><?= e($label) ?></span></label><?php endforeach; ?>
+        </div></fieldset>
+        <div class="leave-date-range"><div class="field"><label for="lv-from">From</label><input type="date" name="start_date" id="lv-from" aria-describedby="leaveFromLabel" required><span class="muted small" id="leaveFromLabel">Choose a start date</span></div>
+        <div class="field"><label for="lv-to">To</label><input type="date" name="end_date" id="lv-to" aria-describedby="leaveToLabel" required><span class="muted small" id="leaveToLabel">Choose an end date</span></div></div>
         <div class="field">
-            <label>Type</label>
-            <select name="leave_type">
-                <?php foreach (staff_leave_types() as $code => $label): ?>
-                    <option value="<?= e($code) ?>"><?= e($label) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div class="field"><label>From</label><input type="date" name="start_date" id="lv-from" required></div>
-        <div class="field"><label>To</label><input type="date" name="end_date" id="lv-to" required></div>
-        <div class="field">
-            <label>Half day</label>
+            <label for="lv-half">Day length</label>
             <select name="half_day" id="lv-half">
                 <option value="">Full day</option>
                 <option value="first">First half</option>
@@ -308,15 +367,16 @@ require __DIR__ . '/../includes/header.php';
             </select>
             <span class="muted small" id="lv-half-note">Only for a single date</span>
         </div>
-        <div class="field" style="flex: 2 1 280px;"><label>Reason</label><input name="reason" maxlength="500"></div>
-        <div class="actions"><button class="btn btn-primary">Submit request</button></div>
+        <div class="leave-estimate" aria-live="polite"><strong id="leaveRange">Choose your dates</strong><span id="leaveEstimate">Your duration and paid / unpaid estimate will appear here.</span><small>Estimate uses your current balance. Final paid days are confirmed at approval and payroll.</small></div>
+        <div class="field"><label for="leave-reason">Reason <span class="muted">(optional)</span></label><input name="reason" id="leave-reason" maxlength="500" placeholder="Anything your reviewer should know"></div>
+        <div class="actions"><button class="btn btn-primary" type="submit">Send leave request</button></div>
     </form>
 </div>
 
 <?php if ($focusStaff): ?>
 <?php $d = fn($v) => rtrim(rtrim(number_format((float)$v, 1), '0'), '.'); ?>
-<div class="card" id="balance">
-    <h3>Leave balance — <?= e($focusStaff['name']) ?></h3>
+<details class="card leave-balance-details" id="balance">
+    <summary>Balance details — <?= e($focusStaff['name']) ?></summary>
 
     <p style="font-size:1.6rem;margin:.2rem 0;">
         <strong><?= e($d($balance['balance'])) ?></strong>
@@ -368,7 +428,7 @@ require __DIR__ . '/../includes/header.php';
                 <label class="small">Note</label>
                 <input name="note" maxlength="255" placeholder="e.g. agreed at review">
             </div>
-            <button class="btn btn-primary" type="submit">Set</button>
+            <button class="btn" type="submit">Set</button>
         </form>
 
         <form method="post" class="row" style="gap:.4rem; align-items:flex-end;">
@@ -415,11 +475,11 @@ require __DIR__ . '/../includes/header.php';
         </tbody>
     </table>
     <?php endif; ?>
-</div>
+</details>
 <?php endif; ?>
 
-<div class="card">
-    <h3>Requests</h3>
+<div class="card leave-requests">
+    <h2><?= $isAdmin ? 'Requests' : 'My requests' ?></h2>
     <?php if (!$requests): ?>
         <p class="muted">No requests yet.</p>
     <?php else: ?>
@@ -433,30 +493,30 @@ require __DIR__ . '/../includes/header.php';
             <tbody>
                 <?php foreach ($requests as $r): ?>
                     <tr>
-                        <td><a href="/staff/view.php?id=<?= (int)$r['user_id'] ?>"><?= e($r['user_name']) ?></a></td>
-                        <td><?= e(staff_leave_types()[$r['leave_type']] ?? $r['leave_type']) ?></td>
-                        <td><?= e((string)$r['start_date']) ?></td>
-                        <td><?= e((string)$r['end_date']) ?></td>
-                        <td>
+                        <td data-label="Staff"><a href="/staff/view.php?id=<?= (int)$r['user_id'] ?>"><?= e($r['user_name']) ?></a></td>
+                        <td data-label="Type"><?= e(staff_leave_types()[$r['leave_type']] ?? $r['leave_type']) ?></td>
+                        <td data-label="From"><?= e(date('D j M Y', strtotime($r['start_date']))) ?></td>
+                        <td data-label="To"><?= e(date('D j M Y', strtotime($r['end_date']))) ?></td>
+                        <td data-label="Days">
                             <?= e(rtrim(rtrim(number_format((float)$r['days_count'], 1), '0'), '.')) ?>
                             <?php if ($r['half_day'] !== ''): ?>
                                 <span class="muted small">(<?= $r['half_day'] === 'first' ? '1st' : '2nd' ?> half)</span>
                             <?php endif; ?>
                         </td>
-                        <td>
+                        <td data-label="Unpaid days">
                             <?php if ((float)$r['lop_days'] > 0): ?>
                                 <strong style="color:#c62828;"><?= e(rtrim(rtrim(number_format((float)$r['lop_days'], 1), '0'), '.')) ?></strong>
                             <?php else: ?>
                                 <span class="muted">—</span>
                             <?php endif; ?>
                         </td>
-                        <td><span class="pill pill-status-<?= e($r['status']) ?>"><?= e(staff_leave_statuses()[$r['status']] ?? $r['status']) ?></span></td>
-                        <td class="muted small">
+                        <td data-label="Status"><span class="pill pill-status-<?= e($r['status']) ?>"><?= e(staff_leave_statuses()[$r['status']] ?? $r['status']) ?></span></td>
+                        <td class="muted small" data-label="Notes">
                             <?php if ($r['reason']): ?><?= e($r['reason']) ?><?php endif; ?>
                             <?php if ($r['decision_note']): ?><br><em>→ <?= e($r['decision_note']) ?></em><?php endif; ?>
                             <?php if ($r['decider_name']): ?><br><span class="muted">by <?= e($r['decider_name']) ?></span><?php endif; ?>
                         </td>
-                        <td>
+                        <td class="leave-request-actions">
                             <?php if ($r['status'] === 'pending' && $isAdmin): ?>
                                 <form method="post" style="display:inline;">
                                     <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
@@ -492,33 +552,68 @@ require __DIR__ . '/../includes/header.php';
 </div>
 
 <script>
-// A half day only means something on one date. Rather than let someone pick
-// "first half" across a fortnight and have the server silently ignore it,
-// disable the control the moment the dates differ.
-(function () {
-    var from = document.getElementById('lv-from'),
-        to   = document.getElementById('lv-to'),
-        half = document.getElementById('lv-half'),
-        note = document.getElementById('lv-half-note');
-    if (!from || !to || !half) return;
-
-    function sync() {
-        var single = from.value !== '' && from.value === to.value;
+(() => {
+    const form = document.getElementById('leaveApplyForm');
+    if (!form) return;
+    const from = document.getElementById('lv-from');
+    const to = document.getElementById('lv-to');
+    const half = document.getElementById('lv-half');
+    const note = document.getElementById('lv-half-note');
+    const range = document.getElementById('leaveRange');
+    const result = document.getElementById('leaveEstimate');
+    const readable = new Intl.DateTimeFormat('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    let request;
+    let sequence = 0;
+    const dateLabel = value => {
+        if (!value) return '';
+        const parts = value.split('-').map(Number);
+        return readable.format(new Date(parts[0], parts[1] - 1, parts[2], 12));
+    };
+    async function sync() {
+        const single = from.value !== '' && from.value === to.value;
         half.disabled = !single;
         if (!single) half.value = '';
-        if (note) note.textContent = single ? 'Counts as 0.5 days' : 'Only for a single date';
+        note.textContent = single && half.value ? 'Counts as 0.5 days' : 'Half day is available for a single date';
+        document.getElementById('leaveFromLabel').textContent = dateLabel(from.value) || 'Choose a start date';
+        document.getElementById('leaveToLabel').textContent = dateLabel(to.value) || 'Choose an end date';
+        if (request) request.abort();
+        const current = ++sequence;
+        result.classList.remove('is-unpaid');
+        if (!from.value || !to.value || to.value < from.value) {
+            range.textContent = 'Choose your dates';
+            result.textContent = 'Your duration and paid / unpaid estimate will appear here.';
+            return;
+        }
+        range.textContent = single ? dateLabel(from.value) : dateLabel(from.value) + ' to ' + dateLabel(to.value);
+        if (!window.fetch) return;
+        result.textContent = 'Checking your balance…';
+        const params = new URLSearchParams(new FormData(form));
+        params.delete('_csrf'); params.delete('op'); params.delete('reason');
+        params.set('preview', '1');
+        request = new AbortController();
+        try {
+            const response = await fetch('/staff/leave.php?' + params, {credentials:'same-origin', signal:request.signal, headers:{Accept:'application/json'}});
+            const estimate = await response.json();
+            if (current !== sequence) return;
+            if (!response.ok || !estimate.ok) throw new Error(estimate.error || 'Estimate unavailable.');
+            result.textContent = estimate.days + (estimate.days === 1 ? ' day' : ' days') + ' · ' + estimate.paid + ' paid · ' + estimate.unpaid + ' unpaid';
+            result.classList.toggle('is-unpaid', estimate.unpaid > 0);
+        } catch (error) {
+            if (error.name !== 'AbortError' && current === sequence) result.textContent = 'Estimate unavailable. You can still submit your request.';
+        }
     }
-    // Keep "To" from preceding "From", which would otherwise submit a
-    // negative range and store zero days.
-    function clampTo() {
+    from.addEventListener('change', () => {
         if (from.value && (!to.value || to.value < from.value)) to.value = from.value;
-        if (from.value) to.min = from.value;
+        to.min = from.value;
         sync();
-    }
-    from.addEventListener('change', clampTo);
+    });
     to.addEventListener('change', sync);
+    half.addEventListener('change', sync);
+    form.querySelectorAll('[name="leave_type"], [name="user_id"]').forEach(control => control.addEventListener('change', sync));
     sync();
 })();
 </script>
 
+
+</div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

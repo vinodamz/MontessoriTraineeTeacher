@@ -1,0 +1,29 @@
+[
+  {
+    "name": "observation-rating-evidence-next-steps-history-reload",
+    "verified": [
+      "P",
+      "E",
+      "QA Phase4 observation evidence",
+      "Offer the activity again"
+    ]
+  },
+  {
+    "name": "materials-walker-photo-upload-thumbnail-reload",
+    "state": {
+      "id": "134",
+      "src": "http://127.0.0.1:3000/materials/media.php?id=1&daily=1&thumb=1",
+      "complete": true,
+      "width": 8,
+      "count": "1"
+    },
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/flow-material-photo.png"
+  },
+  {
+    "name": "materials-keyboard-and-rest-good-preserve-existing-exception-note"
+  },
+  {
+    "name": "leave-own-request-cancel-reload",
+    "text": "QA Aya\nCasual\nThu 10 Dec 2026\nThu 10 Dec 2026\n1\n\u2014\nCancelled\nQA Phase4 own cancellation"
+  }
+]

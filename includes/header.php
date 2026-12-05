@@ -77,9 +77,9 @@ if ($user) {
     } else {
         $daily = [['Today', $navHome, 'home']];
         if ($isNavTeacher && $hasClass) $daily[] = ['My class', $navClass, 'users'];
-        // Observation entry needs a child ID. Use the existing child chooser until the daily-tools phase.
+        // The observation route offers a chooser within the existing child scope.
         if ($isNavTeacher && isset($moduleLinks['montessori'])) {
-            $daily[] = ['Observations', '/assessment/index.php', 'write', 'Choose a child, then open Progress to record an observation'];
+            $daily[] = ['Observations', '/assessment/observe.php', 'write'];
             $daily[] = $moduleLinks['montessori'];
         }
         if ($isNavTeacher) $daily = array_merge($daily, $takeModules(['plans', 'materials']));
@@ -93,7 +93,7 @@ if ($user) {
     $phoneItems = [['Today', $navHome, 'home']];
     if ($isNavTeacher) {
         $phoneItems[] = $hasClass ? ['Class', $navClass, 'users'] : ['Duties', '/duties/index.php', 'check'];
-        $phoneItems[] = isset($moduleLinks['montessori']) ? ['Observe', '/assessment/index.php', 'write', 'Choose a child, then open Progress to record an observation'] : ['Leave', '/staff/leave.php', 'calendar'];
+        $phoneItems[] = isset($moduleLinks['montessori']) ? ['Observe', '/assessment/observe.php', 'write'] : ['Leave', '/staff/leave.php', 'calendar'];
     } elseif ($isNavAdmin) {
         $phoneItems[] = ['Children', '/students/index.php', 'users'];
         $phoneItems[] = ['Inbox', '/notifications.php', 'inbox'];

@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "candidate_branch": "codex/calm-classroom-phase-4",
+  "baseline_commit": "f97aedea45040bcaf32cd08138e545e7cd884000",
+  "configured_ci_local": "passed",
+  "local_runtime": "PHP8.3/MariaDB; synthetic local DB; dedicated mtt_test regression DB",
+  "before_page_views": 32,
+  "after_page_views": 32,
+  "login_views_per_version": 2,
+  "expected_denied_browser_views": 8,
+  "embedded_views": 14,
+  "login_flow_groups": 11,
+  "primary_workflow_groups": 9,
+  "supplemental_workflow_groups": 4,
+  "leave_preview_http_checks": 17,
+  "daily_tool_scope_http_checks": 27,
+  "no_javascript_views": 6,
+  "no_javascript_native_posts": 2,
+  "no_javascript_manual_save_guidance_recheck": "passed",
+  "materials_delayed_autosave": "candidate passes deterministic and browser delayed response; Phase3 deterministic failure reproduced",
+  "current_php_diagnostics_or_500": "none observed",
+  "open_product_defects": [],
+  "fixed_findings": [
+    "Materials no-JavaScript default guidance now explicitly requires manual Save; verified visible after fix"
+  ],
+  "limits": [
+    "Targeted daily-tool routes/personas; not every application route",
+    "Chromium WebView channel simulation, no physical Flutter device",
+    "Existing login requires JavaScript and visibly explains it",
+    "Local PHP8.3; committed head must pass configured GitHub PHP8.1 CI"
+  ],
+  "evidence": [
+    "REPORT.md",
+    "ci.log",
+    "autosave-baseline.log",
+    "after.json",
+    "before.json",
+    "denied-browser.json",
+    "embedded.json",
+    "login-flows.json",
+    "flows.json",
+    "supplemental.json",
+    "leave-http.json",
+    "permissions-http.json",
+    "nojs.json",
+    "nojs-attendance-submit.json",
+    "nojs-materials-submit.json",
+    "nojs-materials-copy.json"
+  ]
+}

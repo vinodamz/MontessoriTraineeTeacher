@@ -170,7 +170,7 @@ require __DIR__ . '/includes/header.php';
                     <?php foreach (array_slice($myClass, 0, 3) as $child): ?><span style="--card:<?= e(user_color((int)$child['id'])) ?>"><?= e(user_initials(trim($child['first_name'] . ' ' . $child['last_name']))) ?></span><?php endforeach; ?>
                     <?php if (count($myClass) > 3): ?><span class="today-avatar-more">+<?= count($myClass) - 3 ?></span><?php endif; ?>
                 </div>
-                <a class="btn btn-primary today-primary" href="#my-class-attendance" data-open-attendance><?= $unmarked > 0 ? 'Take attendance' : 'Review attendance' ?></a>
+                <a class="btn btn-primary today-primary" href="/students/attendance.php?scope=own"><?= $unmarked > 0 ? 'Take attendance' : 'Review attendance' ?></a>
             </section>
             <?php elseif ($canCover && $coverClasses): ?>
             <section class="today-panel today-cover" aria-labelledby="cover-heading">
@@ -226,11 +226,13 @@ require __DIR__ . '/includes/header.php';
             <?php endif; ?>
 
             <?php if (!$isSupport): ?><nav class="today-quick-actions" aria-label="Quick actions">
-                <?php if ($hasAssessments && $myClass && !$hasLogbook): ?>
-                <a href="/assessment/index.php" title="Choose a child, then open Progress to record an observation"><span class="today-quick-pink"><?= $homeIcon('write') ?></span><strong>Note an observation</strong></a>
+                <?php if ($hasAssessments && $myClass): ?>
+                <a href="/assessment/observe.php"><span class="today-quick-pink"><?= $homeIcon('write') ?></span><strong>Note an observation</strong></a>
                 <?php endif; ?>
                 <?php if ($hasLogbook): ?>
+                <?php if (!$hasAssessments || !$myClass): ?>
                 <a href="/logbook/add.php?type=observation"><span class="today-quick-pink"><?= $homeIcon('write') ?></span><strong>Note an observation</strong></a>
+                <?php endif; ?>
                 <a href="/logbook/add.php?type=incident"><span class="today-quick-amber"><?= $homeIcon('alert') ?></span><strong>Report an incident</strong></a>
                 <?php endif; ?>
                 <?php if ($onStaffRoster): ?><a href="/staff/leave.php"><span class="today-quick-green"><?= $homeIcon('calendar') ?></span><strong>Apply for leave</strong></a><?php endif; ?>
