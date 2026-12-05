@@ -25,16 +25,23 @@
 
     // In-page dropdown dialog (replaces the old "type a number 1-8" prompt,
     // which was hopeless on mobile). Resolves to the reason code, or null.
-    function promptLostReason() {
+    function promptLostReason(restoreFocus) {
         return new Promise(function (resolve) {
+            var previousFocus = restoreFocus || document.activeElement;
+            var closed = false;
             var overlay = document.createElement('div');
             overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;';
             var box = document.createElement('div');
+            box.setAttribute('role', 'dialog');
+            box.setAttribute('aria-modal', 'true');
+            box.setAttribute('aria-labelledby', 'crm-lost-reason-title');
             box.style.cssText = 'background:#fff;border-radius:12px;padding:1.1rem 1.2rem;max-width:22rem;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25);';
             var h = document.createElement('h3');
+            h.id = 'crm-lost-reason-title';
             h.textContent = 'Why was this inquiry lost?';
             h.style.cssText = 'margin:0 0 .7rem;font-size:1.05rem;';
             var sel = document.createElement('select');
+            sel.setAttribute('aria-label', 'Lost reason');
             sel.style.cssText = 'width:100%;padding:.5rem;font-size:1rem;margin-bottom:.9rem;';
             Object.keys(lostReasons).forEach(function (code) {
                 var o = document.createElement('option');
@@ -61,19 +68,44 @@
             document.body.appendChild(overlay);
             sel.focus();
             function done(val) {
-                document.body.removeChild(overlay);
+                if (closed) return;
+                closed = true;
+                document.removeEventListener('keydown', onKeyDown);
+                document.removeEventListener('focusin', keepFocusInside);
+                overlay.remove();
                 resolve(val);
+                // A picker is temporarily disabled while the reason is being
+                // chosen. Let cancellation re-enable it before restoring focus.
+                Promise.resolve().then(function () {
+                    if (!previousFocus || !previousFocus.isConnected) return;
+                    if (!previousFocus.disabled) previousFocus.focus();
+                    else {
+                        var actions = previousFocus.closest('details');
+                        var summary = actions && actions.querySelector('summary');
+                        if (summary) summary.focus();
+                    }
+                });
+            }
+            function onKeyDown(ev) {
+                if (ev.key === 'Escape') { ev.preventDefault(); done(null); return; }
+                if (ev.key !== 'Tab') return;
+                var controls = [sel, cancel, ok];
+                var current = controls.indexOf(document.activeElement);
+                if (ev.shiftKey && current <= 0) { ev.preventDefault(); ok.focus(); }
+                else if (!ev.shiftKey && (current < 0 || current === controls.length - 1)) { ev.preventDefault(); sel.focus(); }
+            }
+            function keepFocusInside(ev) {
+                if (!closed && !box.contains(ev.target)) sel.focus();
             }
             cancel.addEventListener('click', function () { done(null); });
             ok.addEventListener('click', function () { done(sel.value || null); });
             overlay.addEventListener('click', function (ev) { if (ev.target === overlay) done(null); });
-            document.addEventListener('keydown', function esc(ev) {
-                if (ev.key === 'Escape') { document.removeEventListener('keydown', esc); done(null); }
-            });
+            document.addEventListener('keydown', onKeyDown);
+            document.addEventListener('focusin', keepFocusInside);
         });
     }
 
-    function moveCard(card, newStatus, oldStatus, onSnapBack) {
+    function moveCard(card, newStatus, oldStatus, onSnapBack, focusTarget) {
         if (!newStatus || newStatus === oldStatus) return Promise.resolve(false);
         if (newStatus === 'enrolled') {
             if (onSnapBack) onSnapBack();
@@ -84,7 +116,7 @@
         // For Lost, capture the reason BEFORE we hit the server so we don't
         // bounce on the "lost_reason required" 400 and surprise the user.
         if (newStatus === 'lost') {
-            return promptLostReason().then(function (reason) {
+            return promptLostReason(focusTarget || card.querySelector('.admissions-card-actions > summary') || board).then(function (reason) {
                 if (reason === null) {
                     if (onSnapBack) onSnapBack();
                     return false;
@@ -126,13 +158,6 @@
                 return false;
             }
             dedup(inquiryId);
-            updateColumnCounts();
-            // Reload after landing in Lost so the "Lost: <reason>" pill shows
-            // on the card without JS having to mirror the server template.
-            if (newStatus === 'lost') {
-                window.location.reload();
-                return true;
-            }
             return true;
         }).catch(function (err) {
             delete inflight[inquiryId];
@@ -148,6 +173,8 @@
             var pill = col.querySelector('.crm-col-head .pill');
             var n    = col.querySelectorAll('.crm-card-li').length;
             if (pill) pill.textContent = String(n);
+            var empty = col.querySelector('.crm-col-empty');
+            if (empty) empty.hidden = n > 0;
         });
     }
 
@@ -191,11 +218,15 @@
             moveCard(li, newStatus, oldStatus, function () {
                 sel.disabled = false;
                 sel.value = '';
-            }).then(function (ok) {
+            }, sel).then(function (ok) {
                 if (ok) {
                     targetList.appendChild(li);
                     syncSelect(li, newStatus);
                     sel.disabled = false;
+                    updateColumnCounts();
+                    // The server also updates default probability and related
+                    // summaries. Reload this filtered URL for authoritative data.
+                    window.location.reload();
                 }
             });
             return;
@@ -292,6 +323,8 @@
                 }).then(function (ok) {
                     if (ok) {
                         syncSelect(card, newStatus);
+                        updateColumnCounts();
+                        window.location.reload();
                     }
                 });
             },

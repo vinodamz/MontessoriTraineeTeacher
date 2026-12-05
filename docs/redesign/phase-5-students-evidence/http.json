@@ -1,0 +1,473 @@
+[
+  {
+    "role": "admin",
+    "path": "/students/index.php",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-default",
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-default",
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?grade=Daycare",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-grade",
+    "ids": [
+      6
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?grade=Daycare",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-grade",
+    "ids": [
+      6
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?q=Restricted",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-name",
+    "ids": [
+      4
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?q=Restricted",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-name",
+    "ids": [
+      4
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?year=2025-26&status=all&active=all",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-year",
+    "ids": [
+      5
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?year=2025-26&status=all&active=all",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-year",
+    "ids": [
+      5
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?status=left&year=all",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-left",
+    "ids": [
+      5
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?status=left&year=all",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-left",
+    "ids": [
+      5
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?status=intake_pending",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-intake",
+    "ids": [
+      7
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?status=intake_pending",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-intake",
+    "ids": [
+      7
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?teacher_id=4&year=all&status=all&active=all",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-teacher",
+    "ids": [
+      4,
+      5,
+      7
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?teacher_id=4&year=all&status=all&active=all",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-teacher",
+    "ids": [
+      4,
+      5,
+      7
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?active=inactive&status=all&year=all",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-inactive",
+    "ids": [
+      5,
+      7
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?active=inactive&status=all&year=all",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-inactive",
+    "ids": [
+      5,
+      7
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?year=all&status=all&active=all",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-all",
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?year=all&status=all&active=all",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-all",
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?q=NobodyMatchesQA",
+    "port": 3001,
+    "status": 200,
+    "pass": true,
+    "test": "filter-empty",
+    "ids": []
+  },
+  {
+    "role": "admin",
+    "path": "/students/index.php?q=NobodyMatchesQA",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "test": "filter-empty",
+    "ids": []
+  },
+  {
+    "role": "students_only",
+    "path": "/students/index.php",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  {
+    "role": "teacher",
+    "path": "/students/index.php",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  {
+    "role": "restricted",
+    "path": "/students/index.php",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "ids": [
+      4
+    ]
+  },
+  {
+    "role": "restricted",
+    "path": "/students/index.php?teacher_id=2",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "restricted",
+    "path": "/students/index.php?year=all&status=all&active=all",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "ids": [
+      4,
+      5,
+      7
+    ]
+  },
+  {
+    "role": "unassigned",
+    "path": "/students/index.php",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "admin",
+    "path": "/students/view.php?id=1",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "sections": {
+      "learning": true,
+      "fees": true,
+      "observations": true
+    }
+  },
+  {
+    "role": "teacher",
+    "path": "/students/view.php?id=1",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "sections": {
+      "learning": true,
+      "fees": true,
+      "observations": true
+    }
+  },
+  {
+    "role": "teacher",
+    "path": "/students/view.php?id=4",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "sections": {
+      "learning": true,
+      "fees": true,
+      "observations": false
+    }
+  },
+  {
+    "role": "restricted",
+    "path": "/students/view.php?id=4",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "sections": {
+      "learning": true,
+      "fees": false,
+      "observations": true
+    }
+  },
+  {
+    "role": "students_only",
+    "path": "/students/view.php?id=1",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "sections": {
+      "learning": false,
+      "fees": true,
+      "observations": false
+    }
+  },
+  {
+    "role": "students_only",
+    "path": "/students/view.php?id=4",
+    "port": 3000,
+    "status": 200,
+    "pass": true,
+    "sections": {
+      "learning": false,
+      "fees": true,
+      "observations": false
+    }
+  },
+  {
+    "role": "support",
+    "path": "/students/index.php",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "support",
+    "path": "/students/view.php?id=1",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "support",
+    "path": "/students/dashboard.php",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "restricted",
+    "path": "/students/view.php?id=1",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "restricted",
+    "path": "/students/fees.php?student_id=4",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "restricted",
+    "path": "/students/documents.php?student_id=4",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "restricted",
+    "path": "/students/dashboard.php",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "students_only",
+    "path": "/students/learning.php?student_id=1",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "students_only",
+    "path": "/assessment/progress.php?student_id=1",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "teacher",
+    "path": "/assessment/progress.php?student_id=4",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "students_only",
+    "path": "/students/view.php?id=7",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "teacher",
+    "path": "/students/view.php?id=7",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "restricted",
+    "path": "/students/view.php?id=7",
+    "port": 3000,
+    "status": 403,
+    "pass": true
+  }
+]

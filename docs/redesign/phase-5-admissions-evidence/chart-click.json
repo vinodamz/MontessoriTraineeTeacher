@@ -1,0 +1,40 @@
+{
+  "test": "trusted-mouse-funnel-bar-click-through",
+  "pass": true,
+  "state": {
+    "version": "4.4.3",
+    "label": "New inquiry",
+    "value": 1,
+    "instances": [
+      {
+        "id": "chart-funnel",
+        "width": 1020,
+        "height": 320,
+        "instance": true
+      },
+      {
+        "id": "chart-trend",
+        "width": 1020,
+        "height": 240,
+        "instance": true
+      },
+      {
+        "id": "chart-sources",
+        "width": 481,
+        "height": 240,
+        "instance": true
+      },
+      {
+        "id": "chart-lost",
+        "width": 481,
+        "height": 240,
+        "instance": true
+      }
+    ],
+    "x": 654.1486549377441,
+    "y": 322.925
+  },
+  "destination": "http://127.0.0.1:3000/crm/index.php#col-new",
+  "targetStageExists": true,
+  "errors": []
+}

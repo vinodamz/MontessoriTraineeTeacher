@@ -1,0 +1,115 @@
+{
+  "phase": "Phase 5 Tasks",
+  "status": "passed",
+  "scope": [
+    "tasks/index.php",
+    "tasks/tasks.php",
+    "assets/css/tasks.css",
+    "assets/js/kanban.js"
+  ],
+  "baseline_commit": "9a8a0781",
+  "candidate_branch": "codex/calm-classroom-phase-5-tasks",
+  "publication": "Sanitized commands, counts, outcomes and limitations only; raw fixtures, logs and screenshots remain private.",
+  "browser": {
+    "viewports": [
+      390,
+      1366
+    ],
+    "baseline": {
+      "total": 40,
+      "allowed": 24,
+      "expected_denied": 16
+    },
+    "candidate": {
+      "total": 40,
+      "allowed": 24,
+      "expected_denied": 16
+    },
+    "embedded": {
+      "total": 24,
+      "passed": 24
+    },
+    "native_workflows": {
+      "gstack_total": 18,
+      "gstack_passed": 18,
+      "supplemental_trusted_drag_directions": 2,
+      "total_passed": 20
+    },
+    "new_document_overflows": 0,
+    "php_diagnostics": 0,
+    "unexpected_console_errors": 0
+  },
+  "http_access_filters_negative_actions": {
+    "total": 45,
+    "passed": 45,
+    "protected_task_tables": 6
+  },
+  "recurrence_checks": {
+    "baseline": {
+      "total": 23,
+      "passed": 23
+    },
+    "candidate": {
+      "total": 23,
+      "passed": 23
+    },
+    "one_instance_per_due_occurrence": true,
+    "repeated_get_idempotence": true,
+    "backfill_rule_and_due_offsets": true,
+    "get_materializes_due_instances": true
+  },
+  "no_javascript_read_checks": {
+    "total": 7,
+    "passed": 7
+  },
+  "no_javascript_write_checks": {
+    "total": 5,
+    "passed": 5,
+    "literal_title_and_default_semantics": "passed",
+    "native_full_create_edit": "passed",
+    "native_recurrence_controls": "passed"
+  },
+  "source_contract_checks": {
+    "total": 5,
+    "passed": 5,
+    "move_request_unchanged_success_reload_added": true
+  },
+  "baseline_assignee_filter_loss": {
+    "reproduced": true,
+    "native_candidate_preservation_with_and_without_bucket": "passed"
+  },
+  "regression_suite": {
+    "all_configured_commands": "passed",
+    "deployment_assertions": 14,
+    "assessment_unit_assertions": 17,
+    "assessment_database_assertions": 52,
+    "workspace_http_assertions": 108,
+    "workspace_javascript_bridge": "passed",
+    "student_overview_sqlite_assertions": 43,
+    "student_overview_mariadb_assertions": 43,
+    "materials_autosave_regression": "passed",
+    "additional_native_mariadb_search": "passed"
+  },
+  "limits": [
+    "Tasks-module access remains team-wide; personal home/filter scope is not an authorization boundary.",
+    "GET requests intentionally materialize due recurrences and are not claimed read-only.",
+    "Embedded checks use Chromium simulation, not physical devices.",
+    "Attachments and unrelated legacy Tasks routes are outside the focused phase checks.",
+    "Local PHP 8.3/MariaDB checks pass; exact-head remote PHP 8.1 CI is separate."
+  ],
+  "trusted_drag_regression": {
+    "total": 2,
+    "passed": 2,
+    "saved_column_and_status": "passed",
+    "completed_neutral_then_overdue_date_presentation": "passed",
+    "current_filter_url_preserved": true,
+    "counts_and_unique_membership": "passed",
+    "original_column_restored": true
+  },
+  "native_recurrence_identity": {
+    "total": 1,
+    "passed": 1,
+    "exact_template_date_uniqueness": true,
+    "due_offset_correct": true
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "name": "native-advanced-filters-grade-tabs-preserve-other-filters",
+    "ids": [
+      4,
+      7
+    ],
+    "query": {
+      "q": "",
+      "grade": "Nursery",
+      "teacher_id": "4",
+      "year": "all",
+      "status": "all",
+      "active": "all"
+    },
+    "grade_counts": [
+      "All\n3",
+      "Daycare\n0",
+      "Playgroup\n0",
+      "Nursery\n2",
+      "LKG\n1",
+      "UKG\n0"
+    ]
+  },
+  {
+    "name": "native-search-empty-reset",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/flow-empty-roster.png"
+  },
+  {
+    "name": "left-status-includes-inactive-form-state",
+    "ids": [
+      5
+    ]
+  },
+  {
+    "name": "inactive-filter-includes-former-and-intake",
+    "ids": [
+      5,
+      7
+    ]
+  },
+  {
+    "name": "roster-fee-states-and-distinct-learning-coverage",
+    "fees": {
+      "1": "\u20b9731.25 due",
+      "2": "No dues",
+      "3": "No invoices",
+      "4": "\u20b9842.50 due",
+      "6": "No invoices"
+    },
+    "learning": {
+      "value": 2,
+      "max": 32
+    }
+  },
+  {
+    "name": "admin-row-edit-link",
+    "url": "http://127.0.0.1:3000/students/edit.php?id=1"
+  },
+  {
+    "name": "profile-parents-and-pickup-detail-links-open-native-sections"
+  },
+  {
+    "name": "profile-fees-2",
+    "expected": "No balance due"
+  },
+  {
+    "name": "profile-fees-3",
+    "expected": "No invoices"
+  },
+  {
+    "name": "local-chart-version-instances-canvas-click-through",
+    "state": {
+      "version": "4.4.3",
+      "scripts": [
+        "http://127.0.0.1:3000/assets/vendor/chart.js-4.4.3/chart.umd.min.js"
+      ],
+      "canvases": [
+        {
+          "id": "chart-grades",
+          "width": 129,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-withdrawals",
+          "width": 129,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-attendance",
+          "width": 304,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-joiners",
+          "width": 304,
+          "height": 200,
+          "instance": true
+        }
+      ]
+    },
+    "filtered_url": "http://127.0.0.1:3000/students/index.php?grade=Nursery",
+    "ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "dashboard-month-range-link"
+  },
+  {
+    "name": "teacher-own-profile-panels-gated",
+    "state": {
+      "learning": true,
+      "fees": true,
+      "observation": "Recent observations\nView history\nIdentifying objects\nProgressing \u00b7 SENSORIAL\n\nQA P5 OWN OBSERVATION 731\n\n5 Dec 2026 \u00b7 QA Teacher\nNaming parts of the body and activities done with them\nEmerging \u00b7 EVS\n5 Dec 2026 \u00b7 QA Teacher\nNaming of common things and talking about pictures\nProgressing \u00b7 ENGLISH\n\nQA Phase4 observation evidence\n\n5 Dec 2026 \u00b7 QA Teacher",
+      "parentTools": false,
+      "rings": [
+        "ENGLISH: 0 of 11 configured skills rated",
+        "EVS: 0 of 8 configured skills rated",
+        "MATHEMATICS: 0 of 7 configured skills rated",
+        "QA Active: 1 of 1 configured skills rated",
+        "SENSORIAL: 1 of 5 configured skills rated"
+      ]
+    }
+  },
+  {
+    "name": "teacher-foreign-monthly-learning-without-dated-observation",
+    "state": {
+      "learning": true,
+      "fees": true,
+      "observation": false,
+      "report": false,
+      "text": "\u2190 Students\nLR\nLina Restricted\n\nNursery B \u00b7 QA Restricted \u00b7 QA-RESTRICTED\n\n2026-27\nEdit details\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nLearning this month\nLearning record\n\nDec 2026 \u00b7 Assessment recorded\n\n0\n/ 11\nENGLISH\nskills rated\n0\n/ 8\nEVS\nskills rated\n0\n/ 7\nMATHEMATICS\nskills rated\n1\n/ 5\nSENSORIAL\nskills rated\n\nRings show ratings recorded out of active configured skills, not achievement scores.\n\nATTENDANCE \u00b7 DECEMBER\nHistory\n\nNo marks yet\n\nNo attendance recorded this month.\n\nFEES\nView fees\n\n\u20b9842.50\n\nOutstanding balance\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nProfile details\nAddress & emergency\nParents / guardians 1 recorded\nDocuments 0 uploaded"
+    }
+  },
+  {
+    "name": "foreign-row-links-use-permitted-learning-route"
+  },
+  {
+    "name": "restricted-own-observations-no-fees-forged-roster-scope-empty",
+    "state": {
+      "learning": true,
+      "observation": "Recent observations\nView history\nIdentifying objects\nProgressing \u00b7 SENSORIAL\n\nQA P5 FOREIGN OBSERVATION 842\n\n5 Dec 2026 \u00b7 QA Restricted",
+      "fees": false,
+      "tabs": [
+        "Overview",
+        "Attendance",
+        "Learning",
+        "Parents"
+      ],
+      "parentTools": false,
+      "text": "\u2190 Students\nLR\nLina Restricted\n\nNursery B \u00b7 QA Restricted \u00b7 QA-RESTRICTED\n\n2026-27\nShare report\nOverview\nAttendance\nLearning\nParents\nLearning this month\nLearning record\n\nDec 2026 \u00b7 Assessment recorded\n\n0\n/ 11\nENGLISH\nskills rated\n0\n/ 8\nEVS\nskills rated\n0\n/ 7\nMATHEMATICS\nskills rated\n1\n/ 5\nSENSORIAL\nskills rated\n\nRings show ratings recorded out of active configured skills, not achievement scores.\n\nRecent observations\nView history\nIdentifying objects\nProgressing \u00b7 SENSORIAL\n\nQA P5 FOREIGN OBSERVATION 842\n\n5 Dec 2026 \u00b7 QA Restricted\nATTENDANCE \u00b7 DECEMBER\nHistory\n\nNo marks yet\n\nNo attendance recorded this month.\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nProfile details\nAddress & emergency\nParents / guardians 1 recorded\nDocuments 0 uploaded"
+    }
+  },
+  {
+    "name": "students-only-fees-without-learning-observation-admin-tools",
+    "state": {
+      "learning": false,
+      "observation": false,
+      "fees": "FEES\nView fees\n\n\u20b9731.25\n\nOutstanding balance",
+      "tabs": [
+        "Overview",
+        "Attendance",
+        "Fees",
+        "Documents",
+        "Parents"
+      ],
+      "parentTools": false,
+      "text": "\u2190 Students\nAD\nAsha Demo\n\nNursery A \u00b7 QA Teacher \u00b7 4y 9m \u00b7 QA-1\n\nExcused today\n2026-27\nEdit details\nOverview\nAttendance\nFees\nDocuments\nParents\nATTENDANCE \u00b7 DECEMBER\nHistory\n\n0 of 1 days\n\nPresent or late \u00b7 recorded days excluding holidays\n\n1 excused\n\nFEES\nView fees\n\n\u20b9731.25\n\nOutstanding balance\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nProfile details\nAddress & emergency\nParents / guardians 2 recorded\nDocuments 0 uploaded"
+    }
+  }
+]

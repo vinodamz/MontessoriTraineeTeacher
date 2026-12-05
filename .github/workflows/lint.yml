@@ -48,9 +48,14 @@ jobs:
           php tests/app_workspace_test.php
           php tests/class_attendance_test.php
           php tests/bot_flag_test.php
+          php tests/search_test.php
+          php tests/student_overview_test.php
       - name: Assessment rating round-trip and comment carry-forward
         env:
           ASSESSMENT_TEST_DSN: mysql:host=127.0.0.1;port=3306;dbname=mtt_test
           ASSESSMENT_TEST_USER: root
           ASSESSMENT_TEST_PASSWORD: test
         run: php tests/assessment_rating_test.php
+
+      - name: Materials autosave ordering regression
+        run: node tests/materials_autosave_test.cjs

@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "candidate_branch": "codex/calm-classroom-phase-5-students",
+  "baseline_commit": "29a6a59",
+  "configured_ci_local": "passed",
+  "local_runtime": "PHP8.3/MariaDB with synthetic school fixtures and dedicated mtt_test regression database",
+  "baseline_matrix_cells": 34,
+  "candidate_primary_cells": 34,
+  "candidate_shared_tab_cells": 32,
+  "candidate_unique_cells": 66,
+  "candidate_allowed_cells": 48,
+  "candidate_expected_denials": 18,
+  "embedded_views": 16,
+  "native_workflow_groups": 16,
+  "token_intake_workflow_groups": 9,
+  "attendance_focused_checks_subset_of_tabs": 8,
+  "http_filter_permission_checks": 45,
+  "helper_real_db_smoke_checks": 26,
+  "helper_transactional_edge_checks": 4,
+  "committed_helper_sqlite_assertions": 43,
+  "committed_helper_mariadb_assertions": 43,
+  "chart_cdn_blocked_checks": 2,
+  "no_javascript_native_checks": 2,
+  "chart_version": "4.4.3",
+  "chart_instances": 4,
+  "open_product_defects": [],
+  "fixed_findings": [
+    "Strict report/history gate on roster actions; permitted foreign monthly summaries link to Learning record",
+    "Pre-existing attendance history mobile document overflow contained in labeled keyboard-focusable scroll regions; native ArrowRight and desktop verified"
+  ],
+  "fixture_corrections": [
+    "Inherited synthetic academic-year fields normalized to application short form; affected baseline/candidate captures refreshed"
+  ],
+  "post_workflow_fixture_state": {
+    "child7": "Approved/enrolled; generated links revoked",
+    "child8": "Created through native intake; active1,intake_pending,teacher2,year2026-27; generated link revoked"
+  },
+  "limits": [
+    "Targeted Students/profile/shared-tab scope, not every application route",
+    "WebView channel simulated in Chromium, no physical Flutter device",
+    "Local PHP8.3; committed head must pass GitHub PHP8.1 CI"
+  ],
+  "evidence": [
+    "REPORT.md",
+    "ci.log",
+    "before.json",
+    "after.json",
+    "tabs.json",
+    "flows.json",
+    "token-intake.json",
+    "embedded.json",
+    "attendance-focused.json",
+    "tab-overflow-baseline.json",
+    "http.json",
+    "helper-smoke.json",
+    "helper-edge.json",
+    "supplemental-network-nojs.json",
+    "fixtures.json"
+  ]
+}

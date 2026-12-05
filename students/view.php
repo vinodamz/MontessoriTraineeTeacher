@@ -117,6 +117,12 @@ try {
 } catch (Throwable $e) { /* table may not yet exist — Phase 2 migration not run */ }
 
 $full = trim($s['first_name'] . ' ' . $s['last_name']);
+require_once __DIR__ . '/../includes/student_overview.php';
+$overview = student_overview_batch($user, [$s])[$id] ?? null;
+$canReport = $isAdmin || (user_has_module($user, 'montessori') && (int)$s['teacher_id'] === (int)$user['id']);
+$recentObservations = $canReport ? student_overview_observations($user, $s, 3) : null;
+$enrStatus = $s['enrollment_status'] ?? 'enrolled';
+$approvalPrimary = $enrStatus === 'intake_pending' && $isAdmin;
 
 /** Render a definition-list row only when the value is non-empty. */
 function dl_row(string $label, ?string $value, bool $isMultiline = false): void
@@ -152,39 +158,100 @@ function age_from_dob(?string $iso): string
 }
 
 $pageTitle = $full;
+$bodyClass = 'page-student-profile';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="page-head">
-    <div>
-        <?php $enrStatus = $s['enrollment_status'] ?? 'enrolled'; ?>
-        <h1 style="display:flex; align-items:center; gap:.6rem;">
-            <span class="student-avatar" style="--card: <?= e(user_color((int)$s['id'])) ?>;"><?= e(user_initials($full)) ?></span>
-            <?= e($full) ?>
-            <?php if ($enrStatus !== 'enrolled'): ?>
-                <span class="pill enr-<?= e($enrStatus) ?>"><?= e(enrollment_status_label($enrStatus)) ?></span>
-            <?php endif; ?>
-        </h1>
-        <p class="muted">
-            <span class="<?= e(grade_badge_class($s['grade'])) ?>"><?= e($s['grade']) ?></span>
-            <?php if (!empty($s['academic_year'])): ?> · <strong><?= e($s['academic_year']) ?></strong><?php endif; ?>
-            <?php if (!empty($s['teacher_name'])): ?> · Teacher: <strong><?= e($s['teacher_name']) ?></strong><?php endif; ?>
-            <?php if (!empty($s['admission_number'])): ?> · Admission #<?= e($s['admission_number']) ?><?php endif; ?>
-        </p>
+<div class="student-profile-workspace">
+<a class="student-profile-back" href="/students/index.php">← Students</a>
+<section class="student-profile-hero" aria-labelledby="student-profile-name">
+    <span class="student-profile-avatar"><?= e(user_initials($full)) ?></span>
+    <div class="student-profile-identity">
+        <h1 id="student-profile-name"><?= e($full) ?></h1>
+        <p><?= e($s['grade']) ?><?= !empty($s['section']) ? ' ' . e($s['section']) : '' ?><?php if (!empty($s['teacher_name'])): ?> · <?= e($s['teacher_name']) ?><?php endif; ?><?php if (age_from_dob($s['dob'] ?? null)): ?> · <?= e(age_from_dob($s['dob'])) ?><?php endif; ?><?php if (!empty($s['admission_number'])): ?> · <?= e($s['admission_number']) ?><?php endif; ?></p>
+        <div class="student-profile-chips">
+            <?php if (!empty($s['allergies'])): ?><span class="student-profile-chip profile-chip-warning">Allergy: <?= e(mb_strimwidth((string)$s['allergies'], 0, 90, '…')) ?></span><?php endif; ?>
+            <?php if (!empty($s['transport']) && isset(STUDENT_TRANSPORT_MODES[$s['transport']])): ?><span class="student-profile-chip"><?= e(STUDENT_TRANSPORT_MODES[$s['transport']]) ?></span><?php endif; ?>
+            <?php if (!empty($overview['attendance']['today_status'])): $todayStatus = (string)$overview['attendance']['today_status']; ?><span class="student-profile-chip profile-att-<?= e($todayStatus) ?>"><?= e(ucfirst($todayStatus)) ?> today</span><?php endif; ?>
+            <?php if ($enrStatus !== 'enrolled'): ?><span class="student-profile-chip enr-<?= e($enrStatus) ?>"><?= e(enrollment_status_label($enrStatus)) ?></span><?php endif; ?>
+            <?php if (!empty($s['academic_year'])): ?><span class="student-profile-chip"><?= e($s['academic_year']) ?></span><?php endif; ?>
+        </div>
     </div>
-    <div class="actionbar">
-        <a class="btn btn-ghost" href="/students/index.php">← Back</a>
-        <?php if ($canEdit): ?>
-            <a class="btn btn-primary" href="/students/edit.php?id=<?= (int)$s['id'] ?>">Edit</a>
-            <a class="btn" href="/students/admission_pdf.php?id=<?= (int)$s['id'] ?>" target="_blank" rel="noopener" title="Open the printable admission form">Admission form (PDF)</a>
-        <?php endif; ?>
+    <div class="student-profile-actions">
+        <?php if ($canEdit): ?><a class="btn<?= !$canReport && !$approvalPrimary ? ' btn-primary' : '' ?>" href="/students/edit.php?id=<?= $id ?>">Edit details</a><?php endif; ?>
+        <?php if ($canReport): ?><a class="btn<?= !$approvalPrimary ? ' btn-primary' : '' ?>" href="/assessment/report.php?student_id=<?= $id ?>#sharelink">Share report</a><?php endif; ?>
     </div>
+</section>
+
+<?php student_tab_strip($id, 'profile', $user); ?>
+
+<div class="student-profile-learning-grid">
+    <?php if (!empty($overview['can_view_learning'])): $learning = $overview['learning'] ?? null; ?>
+    <section class="student-overview-card student-profile-learning" aria-labelledby="student-learning-heading">
+        <div class="student-overview-heading"><h2 id="student-learning-heading">Learning this month</h2><a href="/students/learning.php?student_id=<?= $id ?>">Learning record</a></div>
+        <?php if ($learning !== null): ?>
+        <p class="student-overview-subtitle"><?= e(month_year_label((string)$learning['month'])) ?> · <?= $learning['assessed'] ? 'Assessment recorded' : 'No assessment card yet' ?></p>
+        <?php if ($learning['categories']): ?>
+        <div class="student-learning-rings">
+            <?php foreach ($learning['categories'] as $category): $rated = (int)$category['rated']; $total = (int)$category['total']; $validRatio = $total > 0 && $rated >= 0 && $rated <= $total; $percent = $validRatio ? (int)round($rated * 100 / $total) : 0; ?>
+            <div class="student-learning-area">
+                <?php if ($validRatio): ?><span class="student-learning-ring" style="--coverage:<?= $percent ?>%" aria-label="<?= e($category['name'] . ': ' . $rated . ' of ' . $total . ' configured skills rated') ?>"><span><?= $rated ?><small>/ <?= $total ?></small></span></span>
+                <?php else: ?><span class="student-learning-raw"><?= $category['average'] !== null ? e(number_format((float)$category['average'], 2)) : '—' ?></span><?php endif; ?>
+                <strong><?= e($category['name']) ?></strong>
+                <small><?= $validRatio ? 'skills rated' : ($category['average'] !== null ? 'stored average' : 'No configured skills') ?></small>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <p class="student-learning-explanation">Rings show ratings recorded out of active configured skills, not achievement scores.</p>
+        <?php else: ?><p class="student-overview-empty">No configured skills or monthly ratings to show yet.</p><?php endif; ?>
+        <?php else: ?><p class="student-overview-empty">Learning summary is not available right now.</p><?php endif; ?>
+    </section>
+    <?php endif; ?>
+
+    <?php if ($canReport): ?>
+    <section class="student-overview-card student-profile-observations" aria-labelledby="student-observations-heading">
+        <div class="student-overview-heading"><h2 id="student-observations-heading">Recent observations</h2><a href="/assessment/progress.php?student_id=<?= $id ?>">View history</a></div>
+        <?php if ($recentObservations): ?>
+        <ul class="student-observation-list">
+            <?php foreach ($recentObservations as $observation): ?>
+            <li><span class="student-observation-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5L9 20l-6 1 1-6ZM14 5l5 5"/></svg></span><div><strong><?= e($observation['skill_text']) ?></strong><span class="student-observation-level"><?= e($observation['rating_label']) ?> · <?= e($observation['category']) ?></span><?php if (trim((string)$observation['evidence']) !== ''): ?><p><?= e(mb_strimwidth((string)$observation['evidence'], 0, 190, '…')) ?></p><?php endif; ?><small><?= e(fmt_date((string)$observation['observed_on'])) ?> · <?= e($observation['author_name']) ?></small></div></li>
+            <?php endforeach; ?>
+        </ul>
+        <?php else: ?><p class="student-overview-empty"><?= $recentObservations === null ? 'Observation history is not available right now.' : 'No dated observations recorded yet.' ?></p><?php endif; ?>
+    </section>
+    <?php endif; ?>
 </div>
 
-<?php student_tab_strip((int)$s['id'], 'profile', $user); ?>
+<div class="student-profile-summary-grid">
+    <section class="student-overview-card student-profile-attendance">
+        <div class="student-overview-heading"><h2>Attendance · <?= e(date('F')) ?></h2><a href="/students/attendance_history.php?student_id=<?= $id ?>">History</a></div>
+        <?php $attendance = $overview['attendance'] ?? null; if ($attendance !== null): ?>
+            <?php if ((int)$attendance['total'] > 0): ?>
+            <p class="student-summary-value<?= (int)$attendance['recorded_days'] === 0 ? ' student-summary-empty' : '' ?>"><?php if ((int)$attendance['recorded_days'] === 0): ?>Only holidays marked<?php else: ?><?= (int)$attendance['attended'] ?> of <?= (int)$attendance['recorded_days'] ?> days<?php endif; ?></p><p class="student-overview-subtitle"><?= (int)$attendance['recorded_days'] === 0 ? (int)$attendance['holiday'] . ' holiday marks this month' : 'Present or late · recorded days excluding holidays' ?></p>
+            <div class="student-attendance-bar" aria-hidden="true"><?php foreach (['present','late','absent','excused','holiday'] as $status): if ((int)$attendance[$status] > 0): ?><span class="profile-att-<?= $status ?>" style="flex:<?= (int)$attendance[$status] ?>"></span><?php endif; endforeach; ?></div>
+            <p class="student-attendance-words"><?php $parts = []; foreach (['present','late','absent','excused','holiday'] as $status) if ((int)$attendance[$status] > 0) $parts[] = (int)$attendance[$status] . ' ' . $status; echo e(implode(' · ', $parts)); ?></p>
+            <?php else: ?><p class="student-summary-value student-summary-empty">No marks yet</p><p class="student-overview-subtitle">No attendance recorded this month.</p><?php endif; ?>
+        <?php else: ?><p class="student-overview-empty">Attendance summary is not available right now.</p><?php endif; ?>
+    </section>
+    <?php if (!empty($overview['can_view_fees'])): $fees = $overview['fees'] ?? null; ?>
+    <section class="student-overview-card student-profile-fees">
+        <div class="student-overview-heading"><h2>Fees</h2><a href="/students/fees.php?student_id=<?= $id ?>">View fees</a></div>
+        <?php if ($fees !== null): ?>
+        <p class="student-summary-value<?= $fees['status'] === 'no_invoices' ? ' student-summary-empty' : '' ?>"><?php if ($fees['status'] === 'no_invoices'): ?>No invoices<?php elseif ((float)$fees['balance'] > 0): ?>₹<?= e(number_format((float)$fees['balance'], 2)) ?><?php elseif ((float)$fees['overdue'] > 0): ?>Review overdue invoices<?php else: ?>No balance due<?php endif; ?></p>
+        <p class="student-overview-subtitle"><?php if ((float)$fees['overdue'] > 0): ?>₹<?= e(number_format((float)$fees['overdue'], 2)) ?> overdue<?php elseif ((float)$fees['balance'] > 0): ?>Outstanding balance<?php else: ?><?= (int)$fees['invoice_count'] ?> recorded <?= (int)$fees['invoice_count'] === 1 ? 'invoice' : 'invoices' ?><?php endif; ?></p>
+        <?php else: ?><p class="student-overview-empty">Fee summary is not available right now.</p><?php endif; ?>
+    </section>
+    <?php endif; ?>
+    <section class="student-overview-card student-profile-pickup">
+        <div class="student-overview-heading"><h2>Pickup contact</h2><a href="#student-emergency" data-profile-open>Details</a></div>
+        <?php if (!empty($s['pickup_person'])): ?><p class="student-pickup-name"><?= e($s['pickup_person']) ?></p><?php else: ?><p class="student-overview-empty">No pickup person recorded.</p><?php endif; ?>
+        <?php if (!empty($s['pickup_phone'])): ?><p class="student-overview-subtitle"><?= e($s['pickup_phone']) ?></p><?php endif; ?>
+        <?php if (!empty($s['emergency_contact_name'])): ?><p class="student-overview-subtitle">Emergency contact: <?= e($s['emergency_contact_name']) ?></p><?php endif; ?>
+    </section>
+</div>
 
 <?php if ($enrStatus === 'intake_pending' && $isAdmin): ?>
-<section class="card" style="border-left: 4px solid #f5b342; background: #fff8e7;">
+<section class="student-profile-intake">
     <h2 style="margin-top:0; display:flex; align-items:center; justify-content:space-between; gap:.5rem;">
         <span>Waiting for parent — form not yet approved</span>
         <form method="post" style="margin:0;"
@@ -195,7 +262,7 @@ require __DIR__ . '/../includes/header.php';
         </form>
     </h2>
     <p class="muted" style="margin:.3rem 0 0;">
-        This is a draft record created from <code>/students/intake_new.php</code>.
+        This is a draft admission record.
         Share the parent form link below with the family. Review their submission, then click <strong>Approve</strong> to add them to the student list — the added date will be stamped automatically.
         <?php if ($activeFormToken && !empty($activeFormToken['last_saved_at'])): ?>
             <br>Parent last saved: <strong><?= e(fmt_date(substr((string)$activeFormToken['last_saved_at'], 0, 10))) ?></strong>.
@@ -209,9 +276,9 @@ require __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <?php if ($isAdmin): ?>
-<section class="card">
+<details class="student-profile-details" id="student-parent-link"<?= $enrStatus === 'intake_pending' ? ' open' : '' ?>><summary>Parent form link <span>Admin tools</span></summary><div class="student-profile-detail-body">
     <h2 style="display:flex; align-items:center; justify-content:space-between; gap:.5rem;">
-        <span>Parent form link</span>
+        <span>Manage parent link</span>
         <?php if ($activeFormToken): ?>
             <form method="post" style="margin:0;" onsubmit="return confirm('Revoke this link? The parent will see \'Link not active\'.');">
                 <input type="hidden" name="_csrf"    value="<?= e(csrf_token()) ?>">
@@ -223,7 +290,7 @@ require __DIR__ . '/../includes/header.php';
             <form method="post" style="margin:0;">
                 <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
                 <input type="hidden" name="op"    value="generate_form_token">
-                <button class="btn btn-primary" type="submit">Generate link</button>
+                <button class="btn" type="submit">Generate link</button>
             </form>
         <?php endif; ?>
     </h2>
@@ -231,9 +298,9 @@ require __DIR__ . '/../includes/header.php';
         $url = parent_form_url((string)$activeFormToken['token']);
     ?>
         <p class="muted small" style="margin:0 0 .4rem;">Share this with the parent — no school login needed. They can edit child / parent details, address, emergency contact, and upload documents.</p>
-        <div style="display:flex; gap:.4rem; align-items:center; margin:.3rem 0;">
+        <div class="student-parent-link-actions">
             <input id="pf-url" type="text" readonly value="<?= e($url) ?>"
-                   style="flex:1; padding:.4rem; border:1px solid #d4c2a8; border-radius:5px; background:#f4ece0; font-family:monospace; font-size:.85rem;">
+                   class="student-parent-form-url">
             <button type="button" class="btn btn-ghost"
                     onclick="navigator.clipboard.writeText(document.getElementById('pf-url').value).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500);});">Copy</button>
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="<?= e($url) ?>">Open</a>
@@ -246,7 +313,7 @@ require __DIR__ . '/../includes/header.php';
     <?php else: ?>
         <p class="muted small">No active link. Generating one creates a unique URL the parent can use to edit this child's record without logging in. Revoke it anytime.</p>
     <?php endif; ?>
-</section>
+</div></details>
 <?php endif; ?>
 
 <?php if (in_array($enrStatus, ['withdrawn','graduated','on_break'], true)): ?>
@@ -265,8 +332,8 @@ require __DIR__ . '/../includes/header.php';
 </section>
 <?php endif; ?>
 
-<section class="card">
-    <h2>Profile</h2>
+<details class="student-profile-details" id="student-profile-details"><summary>Profile details</summary><div class="student-profile-detail-body">
+<?php if ($canEdit): ?><p><a class="btn" href="/students/admission_pdf.php?id=<?= $id ?>" target="_blank" rel="noopener">Admission form (PDF)</a></p><?php endif; ?>
     <dl class="dl-grid">
         <?php
         dl_row('Date of birth', fmt_date($s['dob']) . (age_from_dob($s['dob']) ? ' (' . age_from_dob($s['dob']) . ')' : ''));
@@ -281,10 +348,9 @@ require __DIR__ . '/../includes/header.php';
         dl_row('Notes', $s['notes'] ?? null, true);
         ?>
     </dl>
-</section>
+</div></details>
 
-<section class="card">
-    <h2>Address &amp; emergency</h2>
+<details class="student-profile-details" id="student-emergency"><summary>Address &amp; emergency</summary><div class="student-profile-detail-body">
     <dl class="dl-grid">
         <?php
         dl_row('Home address', $s['home_address'] ?? null, true);
@@ -297,10 +363,9 @@ require __DIR__ . '/../includes/header.php';
             <p class="muted">No address or emergency contact recorded.</p>
         <?php endif; ?>
     </dl>
-</section>
+</div></details>
 
-<section class="card">
-    <h2>Parents / guardians</h2>
+<details class="student-profile-details" id="student-parents"><summary>Parents / guardians <span><?= count($parents) ?> recorded</span></summary><div class="student-profile-detail-body">
     <?php if (!$parents): ?>
         <p class="muted">No parents or guardians recorded yet.<?php if ($canEdit): ?> Add them on the <a href="/students/edit.php?id=<?= (int)$s['id'] ?>">edit page</a>.<?php endif; ?></p>
     <?php else: ?>
@@ -326,11 +391,11 @@ require __DIR__ . '/../includes/header.php';
             <?php endforeach; ?>
         </ul>
     <?php endif; ?>
-</section>
+</div></details>
 
-<section class="card">
+<details class="student-profile-details" id="student-documents"><summary>Documents <span><?= (int)$docCount ?> uploaded</span></summary><div class="student-profile-detail-body">
     <div class="page-head" style="margin:0 0 .5rem;">
-        <h2 style="margin:0;">Documents <?php if ($docCount): ?><span class="pill"><?= (int)$docCount ?></span><?php endif; ?></h2>
+        <h2 style="margin:0;">Recent documents <?php if ($docCount): ?><span class="pill"><?= (int)$docCount ?></span><?php endif; ?></h2>
         <?php if ($canEdit): ?>
             <a class="btn btn-ghost" href="/students/documents.php?student_id=<?= (int)$s['id'] ?>">Manage</a>
         <?php endif; ?>
@@ -359,6 +424,18 @@ require __DIR__ . '/../includes/header.php';
             <p class="muted small"><a href="/students/documents.php?student_id=<?= (int)$s['id'] ?>">See all <?= (int)$docCount ?> documents →</a></p>
         <?php endif; ?>
     <?php endif; ?>
-</section>
+</div></details>
 
+</div>
+<script>
+(() => {
+    const openProfileSection = hash => {
+        const target = document.getElementById(hash.replace(/^#/, ''));
+        if (target && target.matches('details.student-profile-details')) target.open = true;
+    };
+    document.querySelectorAll('[data-profile-open], .student-tabs a[href*="#student-"]').forEach(link => link.addEventListener('click', () => openProfileSection(new URL(link.href, location.href).hash)));
+    window.addEventListener('hashchange', () => openProfileSection(location.hash));
+    openProfileSection(location.hash);
+})();
+</script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

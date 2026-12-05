@@ -308,272 +308,112 @@ if ($ownerParam !== null) $dueCountStmt->bindValue(':owner_param', $ownerParam, 
 $dueCountStmt->execute();
 $dueFollowupsTotal = (int)$dueCountStmt->fetchColumn();
 
+// Small read-only summaries of the same visible pipeline rows. Global
+// projections and owner-only follow-ups retain their existing query scopes.
+$followupScope = $ownerFilter === 'mine' ? 'Mine'
+    : ($ownerFilter === 'unassigned' ? 'Unassigned' : ($teamById[(int)$ownerFilter] ?? 'Team'));
+$openVisible = 0;
+$sourceMix = [];
+foreach ($rows as $row) {
+    if (in_array($row['status'], crm_open_statuses(), true)) $openVisible++;
+    $source = trim((string)($row['source'] ?? '')) ?: 'Not recorded';
+    $sourceMix[$source] = ($sourceMix[$source] ?? 0) + 1;
+}
+arsort($sourceMix);
+$childrenByFamily = [];
+if ($rows) {
+    $familyIds = array_map('intval', array_column($rows, 'id'));
+    $childStatement = db()->prepare('SELECT family_id, first_name, last_name, target_grade FROM inquiry_children WHERE family_id IN (' . implode(',', array_fill(0, count($familyIds), '?')) . ') ORDER BY id');
+    $childStatement->execute($familyIds);
+    foreach ($childStatement as $child) $childrenByFamily[(int)$child['family_id']][] = $child;
+}
+
 $pageTitle  = 'Admissions';
 $wideLayout = true;
+$bodyClass = 'page-admissions-board';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="page-head">
-    <div>
-        <h1>Admissions</h1>
-        <p class="muted"><?= count($rows) ?> inquir<?= count($rows) === 1 ? 'y' : 'ies' ?>
-            · <?= $projection['count'] ?> open in funnel</p>
+<div class="admissions-board-workspace">
+    <div class="admissions-board-heading">
+        <div><h1>Admissions</h1><p><?= count($rows) ?> <?= count($rows) === 1 ? 'family' : 'families' ?> shown · <?= e($followupScope) ?><?= $q !== '' ? ' · filtered by search' : '' ?> · raw leads are in the Lead list</p></div>
+        <div class="admissions-board-actions"><nav class="admissions-board-views" aria-label="Admissions views"><a href="/crm/index.php" aria-current="page">Board</a><a href="/crm/leads.php">Lead list</a><a href="/crm/calendar.php">Calendar</a><a href="/crm/dashboard.php">Reports</a></nav><a class="btn btn-primary" href="/crm/edit.php">+ New inquiry</a></div>
     </div>
-    <div class="actionbar">
-        <a class="btn" href="/crm/dashboard.php" title="Charts: funnel, trends, sources, lost reasons">Dashboard</a>
-        <a class="btn" href="/crm/leads.php">
-            Leads
-            <?php if ($leadCount > 0): ?>
-                <span class="pill pill-status-lead" style="margin-left:.35rem;"><?= $leadCount ?></span>
-            <?php endif; ?>
-        </a>
-        <a class="btn" href="/crm/today.php"    title="Today's calls + stagnant leads">Today</a>
-        <a class="btn" href="/crm/bot_chats.php" title="What the WhatsApp bot is telling parents">Bot chats</a>
-        <details class="more-menu">
-            <summary class="btn">More ▾</summary>
-            <div class="more-menu-list">
-                <a href="/crm/calendar.php">Calendar</a>
-                <a href="/crm/funnel.php">Funnel report</a>
-                <a href="/crm/campaigns.php">Campaigns</a>
-                <a href="/crm/tags.php">Tags</a>
-                <?php if ($user['role'] === 'admin'): ?>
-                    <a href="/crm/stages.php">Stages</a>
-                    <a href="/crm/probability_rules.php">Probability rules</a>
-                    <a href="/crm/wa_templates.php">WA templates</a>
-                    <a href="/crm/audit.php">Audit log</a>
-                    <?php if (is_readable(__DIR__ . '/../sql/odoo_dump/leads.csv')): ?>
-                        <a href="/crm/import_odoo.php">Import Odoo</a>
-                    <?php endif; ?>
-                <?php endif; ?>
+
+    <div class="admissions-board-toolbar">
+        <details class="admissions-board-filters"<?= $q !== '' ? ' open' : '' ?>>
+            <summary>Filters <span><?= e($followupScope) ?><?= $q !== '' ? ' · ' . e($q) : '' ?></span></summary>
+            <div class="crm-pipe-filter">
+                <form method="get" class="crm-pipe-search" role="search"><?php if ($hasOwnerParam): ?><input type="hidden" name="owner" value="<?= e($ownerFilter) ?>"><?php endif; ?><label for="crm-q">Search inquiries</label><input id="crm-q" type="search" name="q" value="<?= e($q) ?>" placeholder="Name, phone, child, tag, source or stage…" autocomplete="off"><button class="btn" type="submit">Search</button><?php if ($q !== ''): ?><a class="btn btn-ghost" href="/crm/index.php">Clear</a><?php endif; ?></form>
+                <?php if ($q !== ''): ?><p class="crm-pipe-hint"><?= count($rows) ?> matches for “<?= e($q) ?>”<?php if (!$hasOwnerParam): ?> · searched the whole team<?php endif; ?>. All search words must match.</p><?php endif; ?>
+                <nav class="crm-pipe-chips" aria-label="Owner filter">
+                    <?php foreach (['mine'=>'Mine','all'=>'Team','unassigned'=>'Unassigned'] as $ownerKey=>$ownerLabel): ?><a class="crm-pipe-chip<?= $ownerFilter === $ownerKey ? ' on' : '' ?>" href="<?= e($filterUrl($ownerKey)) ?>"<?= $ownerFilter === $ownerKey ? ' aria-current="true"' : '' ?>><?= e($ownerLabel) ?> <span class="pill"><?= (int)$ownerCounts[$ownerKey] ?></span></a><?php endforeach; ?>
+                </nav>
+                <form method="get" class="admissions-owner-filter"><input type="hidden" name="q" value="<?= e($q) ?>"><label for="crm-owner">Owner</label><select class="crm-pipe-owner-select" id="crm-owner" name="owner"><option value="mine"<?= $ownerFilter === 'mine' ? ' selected' : '' ?>>My inquiries</option><option value="all"<?= $ownerFilter === 'all' ? ' selected' : '' ?>>Whole team</option><option value="unassigned"<?= $ownerFilter === 'unassigned' ? ' selected' : '' ?>>Unassigned</option><?php foreach ($team as $tu): $tid=(int)$tu['id']; if($tid===$userId)continue; ?><option value="<?= $tid ?>"<?= $ownerFilter === (string)$tid ? ' selected' : '' ?>><?= e($tu['name']) ?></option><?php endforeach; ?></select><button class="btn" type="submit">Apply owner</button></form>
+                <p class="crm-pipe-hint">Owner totals cover the full pipeline before search. A search without an explicit owner searches the whole team.</p>
             </div>
         </details>
-        <a class="btn btn-primary" href="/crm/edit.php">+ New inquiry</a>
+        <details class="admissions-board-tools"><summary>More tools</summary><nav aria-label="Admissions tools"><a href="/crm/today.php">Today's calls</a><a href="/crm/bot_chats.php">Bot chats</a><a href="/crm/funnel.php">Funnel report</a><a href="/crm/campaigns.php">Campaigns</a><a href="/crm/tags.php">Tags</a><?php if ($user['role'] === 'admin'): ?><a href="/crm/stages.php">Stages</a><a href="/crm/probability_rules.php">Probability rules</a><a href="/crm/wa_templates.php">WhatsApp templates</a><a href="/crm/audit.php">Audit log</a><?php if (is_readable(__DIR__ . '/../sql/odoo_dump/leads.csv')): ?><a href="/crm/import_odoo.php">Import Odoo</a><?php endif; ?><?php endif; ?></nav></details>
     </div>
-</div>
 
-<form method="get" class="crm-pipe-filter card" role="search">
-    <div class="crm-pipe-search">
-        <label for="crm-q" class="sr-only">Search</label>
-        <input id="crm-q" type="search" name="q" value="<?= e($q) ?>"
-               placeholder="Search by name, phone, email, child, tag, source, stage…" autocomplete="off">
-        <?php if ($hasOwnerParam): ?>
-            <input type="hidden" name="owner" value="<?= e($ownerFilter) ?>">
-        <?php endif; ?>
-        <button class="btn btn-small btn-primary" type="submit">Search</button>
-        <?php if ($q !== ''): ?>
-            <a class="btn btn-small btn-ghost" href="/crm/index.php">Clear</a>
-        <?php endif; ?>
+    <div class="admissions-board-kpis" aria-label="Admissions summary">
+        <div><span>Open in this view</span><strong><?= $openVisible ?></strong><small>Owner and search filters applied</small></div>
+        <div><span>Follow-ups through <?= e(date('j M', strtotime('+7 days'))) ?></span><strong><?= $dueFollowupsTotal ?></strong><small><?= e($followupScope) ?> · includes overdue and raw leads · ignores search</small></div>
+        <a href="/crm/leads.php"><span>Raw leads</span><strong><?= $leadCount ?></strong><small>Team total · open the Lead list</small></a>
     </div>
-    <?php if ($q !== ''): ?>
-        <p class="crm-pipe-hint muted small" style="margin:0;">
-            <?= count($rows) ?> match<?= count($rows) === 1 ? '' : 'es' ?> for
-            <strong>&ldquo;<?= e($q) ?>&rdquo;</strong>
-            <?php if (!$hasOwnerParam): ?> · searched the whole team<?php endif; ?>
-            · multiple words = all must match (e.g. <em>sharma 9876</em>).
-        </p>
-    <?php endif; ?>
-    <div class="crm-pipe-chips" role="tablist" aria-label="Owner filter">
-        <a class="crm-pipe-chip <?= $ownerFilter === 'mine' ? 'on' : '' ?>" href="<?= e($filterUrl('mine')) ?>">
-            Mine <span class="pill"><?= (int)$ownerCounts['mine'] ?></span>
-        </a>
-        <a class="crm-pipe-chip <?= $ownerFilter === 'all' ? 'on' : '' ?>" href="<?= e($filterUrl('all')) ?>">
-            Team <span class="pill"><?= (int)$ownerCounts['all'] ?></span>
-        </a>
-        <a class="crm-pipe-chip <?= $ownerFilter === 'unassigned' ? 'on' : '' ?>" href="<?= e($filterUrl('unassigned')) ?>">
-            Unassigned <span class="pill"><?= (int)$ownerCounts['unassigned'] ?></span>
-        </a>
-        <select class="crm-pipe-owner-select"
-                onchange="if(this.value)location.href=this.value;"
-                aria-label="Filter by team member">
-            <option value="">Pick teammate…</option>
-            <?php foreach ($team as $tu):
-                $tid = (int)$tu['id'];
-                if ($tid === $userId) continue; // already a "Mine" chip
-            ?>
-                <option value="<?= e($filterUrl((string)$tid)) ?>"
-                        <?= $ownerFilter === (string)$tid ? 'selected' : '' ?>>
-                    <?= e($tu['name']) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-</form>
 
-<ul class="admin-tiles" role="list" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
-    <li>
-        <div class="admin-tile tile-ok">
-            <span class="tile-label">Projected revenue</span>
-            <span class="tile-value"><?= e($money($projection['weighted'])) ?>/mo</span>
-            <span class="tile-sub">Probability-weighted, open funnel</span>
-        </div>
-    </li>
-    <li>
-        <div class="admin-tile">
-            <span class="tile-label">Pipeline ceiling</span>
-            <span class="tile-value"><?= e($money($projection['pipeline'])) ?>/mo</span>
-            <span class="tile-sub">If everything converted</span>
-        </div>
-    </li>
-    <li>
-        <div class="admin-tile tile-nav">
-            <span class="tile-label">Open inquiries</span>
-            <span class="tile-value"><?= (int)$projection['count'] ?></span>
-            <span class="tile-sub">Across all open stages</span>
-        </div>
-    </li>
-    <li>
-        <div class="admin-tile <?= $dueFollowups ? 'tile-warn' : 'tile-ok' ?>">
-            <span class="tile-label">Follow-ups (7d)</span>
-            <span class="tile-value"><?= $dueFollowupsTotal ?></span>
-            <span class="tile-sub">Scheduled in next week</span>
-        </div>
-    </li>
-</ul>
-
-<?php
-// Scope label mirrors the owner chip so users know whose follow-ups they're seeing.
-$followupScope = $ownerFilter === 'mine'       ? 'Mine'
-              : ($ownerFilter === 'all'        ? 'Team'
-              : ($ownerFilter === 'unassigned' ? 'Unassigned'
-              : ($teamById[(int)$ownerFilter] ?? null)));
-?>
-<?php if ($dueFollowups): ?>
-    <div class="card">
-        <h3 style="margin-bottom:.6rem;">
-            Upcoming follow-ups
-            <?php if ($followupScope): ?>
-                <span class="muted small" style="font-weight:400;">· <?= e($followupScope) ?></span>
-            <?php endif; ?>
-        </h3>
-        <ul class="followup-list" role="list">
-            <?php foreach ($dueFollowups as $f):
-                $ownerLabel = $f['owner_id'] ? ($teamById[(int)$f['owner_id']] ?? null) : 'Unassigned';
-            ?>
-                <li>
-                    <a href="/crm/view.php?id=<?= (int)$f['family_id'] ?>"><?= e($f['primary_name']) ?></a>
-                    <span class="muted small">
-                        · <?= e(crm_touchpoint_kinds()[$f['kind']] ?? $f['kind']) ?>
-                        · <?= e(date('D, j M · H:i', strtotime($f['follow_up_at']))) ?>
-                        <?php if ($ownerLabel): ?> · <?= e($ownerLabel) ?><?php endif; ?>
-                    </span>
+    <?php if (!$rows): ?>
+    <div class="admissions-board-empty"><h2>No inquiries in this view</h2><p>Change the owner or search filter to see other families, or add a new inquiry.</p><a class="btn" href="/crm/index.php?owner=all">View team pipeline</a></div>
+    <?php else: ?>
+    <p class="admissions-board-help" id="admissions-board-help">Scroll across for every stage. Open a card's actions to change its stage or owner.</p>
+    <div class="crm-board" tabindex="0" role="region" aria-label="Admissions stages" aria-describedby="admissions-board-help" data-csrf="<?= e(csrf_token()) ?>" data-lost-reasons="<?= e(json_encode(crm_lost_reasons(), JSON_UNESCAPED_UNICODE)) ?>">
+        <?php foreach (crm_pipeline_statuses() as $code => $meta): $cards = $byStatus[$code]; ?>
+        <section class="crm-col crm-col-<?= e($code) ?>" id="col-<?= e($code) ?>" data-status="<?= e($code) ?>">
+            <header class="crm-col-head"><span class="admissions-stage-dot<?= !$meta['open'] ? ' is-closed' : '' ?>" aria-hidden="true"></span><h2><?= e($meta['label']) ?></h2><span class="pill"><?= count($cards) ?></span><a class="crm-col-add" href="/crm/edit.php?status=<?= e($code) ?>" title="Add inquiry to <?= e($meta['label']) ?>" aria-label="Add inquiry to <?= e($meta['label']) ?>">+</a></header>
+            <ul class="crm-col-list" data-status="<?= e($code) ?>" role="list">
+                <?php foreach ($cards as $r): $familyId = (int)$r['id']; $kids = $childrenByFamily[$familyId] ?? []; $fee = $r['expected_fee'] !== null ? $money((float)$r['expected_fee']) : null; $prob = (int)$r['probability']; ?>
+                <li class="crm-card-li" data-inquiry-id="<?= $familyId ?>">
+                    <article class="crm-card">
+                        <div class="crm-card-name"><a href="/crm/view.php?id=<?= $familyId ?>"><?= e($r['primary_name']) ?></a><?php if (($r['priority'] ?? 'normal') !== 'normal'): ?><span class="admissions-priority admissions-priority-<?= e($r['priority']) ?>"><?= e(crm_priority_label($r['priority'])) ?></span><?php endif; ?></div>
+                        <div class="admissions-card-children"><?php if ($kids): ?><?php foreach (array_slice($kids,0,2) as $child): ?><p><?= e(trim($child['first_name'].' '.$child['last_name']) ?: 'Child name not recorded') ?><?= trim((string)$child['target_grade']) !== '' ? ' · ' . e($child['target_grade']) : '' ?></p><?php endforeach; ?><?php if (count($kids)>2): ?><small>+<?= count($kids)-2 ?> more children</small><?php endif; ?><?php else: ?><p>No child details yet</p><?php endif; ?></div>
+                        <div class="admissions-card-next"><span class="admissions-source"><?= e(trim((string)$r['source']) ?: 'Source not recorded') ?></span><?php if ($r['next_followup']): ?><span>Follow-up <?= e(date('j M · g:ia', strtotime($r['next_followup']))) ?></span><?php endif; ?></div>
+                        <?php if ($r['status'] === 'lost' && !empty($r['lost_reason'])): ?><p class="admissions-card-lost">Lost: <?= e(crm_lost_reason_label($r['lost_reason'])) ?></p><?php endif; ?>
+                        <details class="admissions-card-actions"><summary>Actions <span><?= e($r['owner_name'] ?: 'Unassigned') ?></span></summary>
+                            <div class="admissions-card-action-body">
+                                <?php if (!empty($r['primary_phone'])): ?><div class="crm-card-phone"><?= crm_phone_actions($r['primary_phone'], $familyId, $waVarsByFam[$familyId] ?? []) ?></div><?php endif; ?>
+                                <?= crm_tag_pills($tagsByFam[$familyId] ?? []) ?>
+                                <?php if (!empty($r['campaign_name'])): ?><p class="admissions-card-detail">Campaign: <?= e($r['campaign_name']) ?></p><?php endif; ?>
+                                <p class="admissions-card-detail"><?= $fee !== null ? e($fee) . '/month expected' : 'Expected fee not recorded' ?> · <?= $prob ?>% probability</p>
+                                <div class="crm-card-move"><label>Move to stage<select class="crm-card-status-select" aria-label="Move <?= e($r['primary_name']) ?> to another stage" data-current="<?= e($code) ?>"><option value="">Choose stage…</option><?php foreach (crm_pipeline_statuses() as $sc=>$sm): ?><option value="<?= e($sc) ?>"<?= $sc===$code?' hidden':'' ?>><?= e($sm['label']) ?></option><?php endforeach; ?></select></label><label>Reassign owner<select class="crm-card-owner-select" aria-label="Reassign owner of <?= e($r['primary_name']) ?>" data-current="<?= (int)($r['owner_id']??0) ?>"><option value="">Choose owner…</option><option value="0"<?= (int)($r['owner_id']??0)===0?' hidden':'' ?>>Unassigned</option><?php foreach ($team as $tu): $tid=(int)$tu['id']; ?><option value="<?= $tid ?>"<?= $tid===(int)($r['owner_id']??0)?' hidden':'' ?>><?= e($tu['name']) ?></option><?php endforeach; ?></select></label></div>
+                                <a class="admissions-card-record" href="/crm/view.php?id=<?= $familyId ?>">Open inquiry and history →</a>
+                                <noscript><p class="admissions-card-detail">Open the inquiry to update its stage or owner.</p></noscript>
+                            </div>
+                        </details>
+                    </article>
                 </li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
-<?php endif; ?>
-
-<?php if (!$rows): ?>
-    <div class="empty">
-        <p>No inquiries yet. <a href="/crm/edit.php">Add your first inquiry</a> to kick off the funnel.</p>
-    </div>
-<?php else: ?>
-    <div class="crm-board"
-         data-csrf="<?= e(csrf_token()) ?>"
-         data-lost-reasons="<?= e(json_encode(crm_lost_reasons(), JSON_UNESCAPED_UNICODE)) ?>">
-        <?php foreach (crm_pipeline_statuses() as $code => $meta):
-            $cards = $byStatus[$code];
-            $colCount = count($cards);
-        ?>
-            <section class="crm-col crm-col-<?= e($code) ?>" id="col-<?= e($code) ?>" data-status="<?= e($code) ?>">
-                <header class="crm-col-head">
-                    <h3><?= e($meta['label']) ?></h3>
-                    <span class="pill"><?= $colCount ?></span>
-                    <a class="crm-col-add"
-                       href="/crm/edit.php?status=<?= e($code) ?>"
-                       title="Add a new inquiry directly into &quot;<?= e($meta['label']) ?>&quot;"
-                       aria-label="Add inquiry to <?= e($meta['label']) ?>">+</a>
-                </header>
-                <ul class="crm-col-list" data-status="<?= e($code) ?>" role="list">
-                    <?php foreach ($cards as $r):
-                        $fee  = $r['expected_fee'] !== null ? $money((float)$r['expected_fee']) : '—';
-                        $prob = (int)$r['probability'];
-                    ?>
-                        <li class="crm-card-li" data-inquiry-id="<?= (int)$r['id'] ?>">
-                            <article class="crm-card">
-                                <div class="crm-card-name">
-                                    <a href="/crm/view.php?id=<?= (int)$r['id'] ?>"><?= e($r['primary_name']) ?></a>
-                                    <?= crm_tag_pills($tagsByFam[(int)$r['id']] ?? []) ?>
-                                </div>
-                                <?php if (!empty($r['primary_phone'])): ?>
-                                    <div class="crm-card-phone"><?= crm_phone_actions($r['primary_phone'], (int)$r['id'], $waVarsByFam[(int)$r['id']] ?? []) ?></div>
-                                <?php endif; ?>
-                                <div class="crm-card-meta">
-                                    <?php if (($r['priority'] ?? 'normal') !== 'normal'): ?>
-                                        <span class="pill pill-prio-<?= e($r['priority']) ?>"><?= e(crm_priority_label($r['priority'])) ?></span>
-                                    <?php endif; ?>
-                                    <?php if ((int)$r['kid_count'] > 0): ?>
-                                        <span class="pill"><?= (int)$r['kid_count'] ?> kid<?= (int)$r['kid_count'] === 1 ? '' : 's' ?></span>
-                                    <?php endif; ?>
-                                    <?php if ($r['campaign_name']): ?>
-                                        <span class="muted small">· <?= e($r['campaign_name']) ?></span>
-                                    <?php elseif ($r['source']): ?>
-                                        <span class="muted small">· <?= e($r['source']) ?></span>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="crm-card-meta">
-                                    <span><?= e($fee) ?>/mo</span>
-                                    <span class="muted small">· <?= $prob ?>%</span>
-                                </div>
-                                <?php if ($r['next_followup']): ?>
-                                    <div class="crm-card-meta muted small">
-                                        ↻ <?= e(date('j M', strtotime($r['next_followup']))) ?>
-                                    </div>
-                                <?php endif; ?>
-                                <?php if ($r['status'] === 'lost' && !empty($r['lost_reason'])): ?>
-                                    <div class="crm-card-meta crm-card-lost">
-                                        <span class="pill pill-lost-reason">Lost: <?= e(crm_lost_reason_label($r['lost_reason'])) ?></span>
-                                    </div>
-                                <?php endif; ?>
-                                <div class="crm-card-meta crm-card-owner">
-                                    <span class="muted small">Owner:</span>
-                                    <strong class="small"><?= e($r['owner_name'] ?? '—') ?></strong>
-                                </div>
-                                <div class="crm-card-move">
-                                    <select class="crm-card-status-select"
-                                            aria-label="Move to another stage"
-                                            data-current="<?= e($code) ?>">
-                                        <option value="">Move to…</option>
-                                        <?php foreach (crm_pipeline_statuses() as $sc => $sm): ?>
-                                            <option value="<?= e($sc) ?>"
-                                                    <?= $sc === $code ? 'hidden' : '' ?>>
-                                                <?= e($sm['label']) ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                    <select class="crm-card-owner-select"
-                                            aria-label="Reassign owner"
-                                            data-current="<?= (int)($r['owner_id'] ?? 0) ?>">
-                                        <option value="">Reassign to…</option>
-                                        <option value="0" <?= (int)($r['owner_id'] ?? 0) === 0 ? 'hidden' : '' ?>>— Unassigned —</option>
-                                        <?php foreach ($team as $tu):
-                                            $tid = (int)$tu['id'];
-                                        ?>
-                                            <option value="<?= $tid ?>"
-                                                    <?= $tid === (int)($r['owner_id'] ?? 0) ? 'hidden' : '' ?>>
-                                                <?= e($tu['name']) ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                            </article>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-                <?php if (!$cards): ?>
-                    <p class="crm-col-empty muted small">Drop cards here.</p>
-                <?php endif; ?>
-            </section>
+                <?php endforeach; ?>
+            </ul>
+            <p class="crm-col-empty"<?= $cards ? ' hidden' : '' ?>>No inquiries in this stage.</p>
+        </section>
         <?php endforeach; ?>
     </div>
-
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
     <script src="/assets/js/crm-board.js?v=<?= e((string)@filemtime(__DIR__ . '/../assets/js/crm-board.js')) ?>"></script>
-<?php endif; ?>
+    <?php endif; ?>
 
+    <div class="admissions-board-insights">
+        <section class="admissions-insight admissions-source-mix"><h2>Where these inquiries came from</h2><p>Source mix for <?= count($rows) ?> visible pipeline <?= count($rows)===1?'family':'families' ?>.</p>
+            <?php if ($sourceMix): ?><div class="admissions-source-bar" aria-hidden="true"><?php foreach ($sourceMix as $source=>$count): ?><span style="flex:<?= $count ?>"></span><?php endforeach; ?></div><ul><?php foreach ($sourceMix as $source=>$count): ?><li><strong><?= e($source) ?></strong><span><?= $count ?> · <?= (int)round($count*100/count($rows)) ?>%</span></li><?php endforeach; ?></ul><?php else: ?><p>No source data in this view.</p><?php endif; ?>
+        </section>
+        <section class="admissions-insight admissions-projection"><h2>Monthly revenue projection</h2><p class="admissions-insight-value"><?= e($money((float)$projection['weighted'])) ?></p><p>Probability-weighted across <?= (int)$projection['count'] ?> open records with expected fees.</p><dl><div><dt>If all those records convert</dt><dd><?= e($money((float)$projection['pipeline'])) ?>/month</dd></div></dl><p class="admissions-insight-scope">Whole team, including raw leads. Owner and search filters do not apply.</p></section>
+        <section class="admissions-insight admissions-followups"><div class="admissions-insight-heading"><h2>Follow-ups due</h2><a href="/crm/today.php">Today’s calls</a></div><p><?= e($followupScope) ?> · overdue and through <?= e(date('j M',strtotime('+7 days'))) ?>. Includes raw leads; search does not apply.</p>
+            <?php if ($dueFollowups): ?><ul class="followup-list"><?php foreach ($dueFollowups as $followup): ?><li><a href="/crm/view.php?id=<?= (int)$followup['family_id'] ?>"><?= e($followup['primary_name']) ?></a><span><?= e(crm_touchpoint_kinds()[$followup['kind']]??$followup['kind']) ?> · <?= e(date('j M · g:ia',strtotime($followup['follow_up_at']))) ?><?php if ($followup['owner_id'] && isset($teamById[(int)$followup['owner_id']])): ?> · <?= e($teamById[(int)$followup['owner_id']]) ?><?php endif; ?></span></li><?php endforeach; ?></ul><?php if ($dueFollowupsTotal>count($dueFollowups)): ?><p>Showing <?= count($dueFollowups) ?> of <?= $dueFollowupsTotal ?> follow-ups.</p><?php endif; ?><?php else: ?><p>No follow-ups due in this owner view.</p><?php endif; ?>
+        </section>
+    </div>
+</div>
 <?php if ($waTemplates): ?>
 <script id="wa-templates" type="application/json"><?= json_encode($waTemplates, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 <script src="/assets/js/crm-wa-templates.js?v=<?= e((string)@filemtime(__DIR__ . '/../assets/js/crm-wa-templates.js')) ?>"></script>
 <?php endif; ?>
 <script src="/assets/js/crm-phone-log.js?v=<?= e((string)@filemtime(__DIR__ . '/../assets/js/crm-phone-log.js')) ?>"></script>
-
 <?php require __DIR__ . '/../includes/footer.php'; ?>

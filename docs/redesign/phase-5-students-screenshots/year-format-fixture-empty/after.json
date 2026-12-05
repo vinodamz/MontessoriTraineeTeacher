@@ -1,0 +1,582 @@
+[
+  {
+    "role": "admin",
+    "page": "roster",
+    "path": "/students/index.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/index.php (200)",
+    "state": {
+      "path": "/students/index.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Students",
+      "text": "Students\n\n0 matching children \u00b7 2026-27\n\n+ Add child\nMore\n\u2304\nSearch children by name or admission number\nSearch\nMore filters\nAll\n0\nDaycare\n0\nPlaygroup\n0\nNursery\n0\nLKG\n0\nUKG\n0\n\nGrade counts use your other filters.\n\nNo children match these filters\n\nTry another grade or clear your filters to see more children.\n\nReset filters Add a child",
+      "tabs": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-admin-roster-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "roster",
+    "path": "/students/index.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/index.php (200)",
+    "state": {
+      "path": "/students/index.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Students",
+      "text": "Students\n\n0 matching children \u00b7 2026-27\n\nImport\nExport\n+ Add child\nMore\n\u2304\nSearch children by name or admission number\nSearch\nMore filters\nAll\n0\nDaycare\n0\nPlaygroup\n0\nNursery\n0\nLKG\n0\nUKG\n0\n\nGrade counts use your other filters.\n\nNo children match these filters\n\nTry another grade or clear your filters to see more children.\n\nReset filters Add a child",
+      "tabs": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-admin-roster-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "profile",
+    "path": "/students/view.php?id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/view.php?id=1 (200)",
+    "state": {
+      "path": "/students/view.php?id=1",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Asha Demo",
+      "text": "\u2190 Students\nAD\nAsha Demo\n\nNursery A \u00b7 QA Teacher \u00b7 4y 9m \u00b7 QA-1\n\nExcused today\n2026-2027\nEdit details\nShare report\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nLearning this month\nLearning record\n\nDec 2026 \u00b7 Assessment recorded\n\n0\n/ 11\nENGLISH\nskills rated\n0\n/ 8\nEVS\nskills rated\n0\n/ 7\nMATHEMATICS\nskills rated\n1\n/ 1\nQA Active\nskills rated\n1\n/ 5\nSENSORIAL\nskills rated\n\nRings show ratings recorded out of active configured skills, not achievement scores.\n\nRecent observations\nView history\nIdentifying objects\nProgressing \u00b7 SENSORIAL\n\nQA P5 OWN OBSERVATION 731\n\n5 Dec 2026 \u00b7 QA Teacher\nNaming parts of the body and activities done with them\nEmerging \u00b7 EVS\n5 Dec 2026 \u00b7 QA Teacher\nNaming of common things and talking about pictures\nProgressing \u00b7 ENGLISH\n\nQA Phase4 observation evidence\n\n5 Dec 2026 \u00b7 QA Teacher\nATTENDANCE \u00b7 DECEMBER\nHistory\n\n0 of 1 days\n\nPresent or late \u00b7 recorded days excluding holidays\n\n1 excused\n\nFEES\nView fees\n\n\u20b9731.25\n\nOutstanding balance\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nParent form link Admin tools\nProfile details\nAddress & emergency\nParents / guardians 2 recorded\nDocuments 0 uploaded",
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": "page"
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/view.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-admin-profile-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "profile",
+    "path": "/students/view.php?id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/view.php?id=1 (200)",
+    "state": {
+      "path": "/students/view.php?id=1",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Asha Demo",
+      "text": "\u2190 Students\nAD\nAsha Demo\n\nNursery A \u00b7 QA Teacher \u00b7 4y 9m \u00b7 QA-1\n\nExcused today\n2026-2027\nEdit details\nShare report\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nLearning this month\nLearning record\n\nDec 2026 \u00b7 Assessment recorded\n\n0\n/ 11\nENGLISH\nskills rated\n0\n/ 8\nEVS\nskills rated\n0\n/ 7\nMATHEMATICS\nskills rated\n1\n/ 1\nQA Active\nskills rated\n1\n/ 5\nSENSORIAL\nskills rated\n\nRings show ratings recorded out of active configured skills, not achievement scores.\n\nRecent observations\nView history\nIdentifying objects\nProgressing \u00b7 SENSORIAL\n\nQA P5 OWN OBSERVATION 731\n\n5 Dec 2026 \u00b7 QA Teacher\nNaming parts of the body and activities done with them\nEmerging \u00b7 EVS\n5 Dec 2026 \u00b7 QA Teacher\nNaming of common things and talking about pictures\nProgressing \u00b7 ENGLISH\n\nQA Phase4 observation evidence\n\n5 Dec 2026 \u00b7 QA Teacher\nATTENDANCE \u00b7 DECEMBER\nHistory\n\n0 of 1 days\n\nPresent or late \u00b7 recorded days excluding holidays\n\n1 excused\n\nFEES\nView fees\n\n\u20b9731.25\n\nOutstanding balance\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nParent form link Admin tools\nProfile details\nAddress & emergency\nParents / guardians 2 recorded\nDocuments 0 uploaded",
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": "page"
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/view.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-admin-profile-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "dashboard",
+    "path": "/students/dashboard.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/dashboard.php (200)",
+    "state": {
+      "path": "/students/dashboard.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Students dashboard",
+      "text": "Students dashboard\n\nThe school at a glance \u2014 every number links to where you act on it.\n\n\u2190 Roster\nMark attendance\nENROLLED NOW\n5\nDaycare 1 \u00b7 Playgroup 0 \u00b7 Nursery 4 \u00b7 LKG 0 \u00b7 UKG 0\nATTENDANCE TODAY\n67%\n2 of 3 marked present\nWAITING FOR PARENT\n1\nopen intakes \u2192\nBIRTHDAYS THIS MONTH\n0\nDecember\nChildren per class \u00b7 click a bar to open that class\nWhy children leave\nAttendance rate \u2014 last 30 school days\nNew joiners per month\n3m\n6m\n12m",
+      "tabs": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-grades",
+          "width": 129,
+          "height": 200,
+          "chart": true
+        },
+        {
+          "id": "chart-withdrawals",
+          "width": 129,
+          "height": 200,
+          "chart": true
+        },
+        {
+          "id": "chart-attendance",
+          "width": 304,
+          "height": 200,
+          "chart": true
+        },
+        {
+          "id": "chart-joiners",
+          "width": 304,
+          "height": 200,
+          "chart": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-admin-dashboard-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "dashboard",
+    "path": "/students/dashboard.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/dashboard.php (200)",
+    "state": {
+      "path": "/students/dashboard.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Students dashboard",
+      "text": "Students dashboard\n\nThe school at a glance \u2014 every number links to where you act on it.\n\n\u2190 Roster\nMark attendance\nENROLLED NOW\n5\nDaycare 1 \u00b7 Playgroup 0 \u00b7 Nursery 4 \u00b7 LKG 0 \u00b7 UKG 0\nATTENDANCE TODAY\n67%\n2 of 3 marked present\nWAITING FOR PARENT\n1\nopen intakes \u2192\nBIRTHDAYS THIS MONTH\n0\nDecember\nChildren per class \u00b7 click a bar to open that class\nWhy children leave\nAttendance rate \u2014 last 30 school days\nNew joiners per month\n3m\n6m\n12m",
+      "tabs": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-grades",
+          "width": 481,
+          "height": 240,
+          "chart": true
+        },
+        {
+          "id": "chart-withdrawals",
+          "width": 481,
+          "height": 240,
+          "chart": true
+        },
+        {
+          "id": "chart-attendance",
+          "width": 1020,
+          "height": 240,
+          "chart": true
+        },
+        {
+          "id": "chart-joiners",
+          "width": 1020,
+          "height": 240,
+          "chart": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-admin-dashboard-1366.png"
+  },
+  {
+    "role": "teacher",
+    "page": "roster",
+    "path": "/students/index.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/index.php (200)",
+    "state": {
+      "path": "/students/index.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Students",
+      "text": "Students\n\n0 matching children \u00b7 2026-27\n\n+ Add child\nMore\n\u2304\nSearch children by name or admission number\nSearch\nMore filters\nAll\n0\nDaycare\n0\nPlaygroup\n0\nNursery\n0\nLKG\n0\nUKG\n0\n\nGrade counts use your other filters.\n\nNo children match these filters\n\nTry another grade or clear your filters to see more children.\n\nReset filters Add a child",
+      "tabs": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-teacher-roster-390.png"
+  },
+  {
+    "role": "teacher",
+    "page": "roster",
+    "path": "/students/index.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/index.php (200)",
+    "state": {
+      "path": "/students/index.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Students",
+      "text": "Students\n\n0 matching children \u00b7 2026-27\n\nImport\nExport\n+ Add child\nMore\n\u2304\nSearch children by name or admission number\nSearch\nMore filters\nAll\n0\nDaycare\n0\nPlaygroup\n0\nNursery\n0\nLKG\n0\nUKG\n0\n\nGrade counts use your other filters.\n\nNo children match these filters\n\nTry another grade or clear your filters to see more children.\n\nReset filters Add a child",
+      "tabs": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-teacher-roster-1366.png"
+  },
+  {
+    "role": "teacher",
+    "page": "profile",
+    "path": "/students/view.php?id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/view.php?id=1 (200)",
+    "state": {
+      "path": "/students/view.php?id=1",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Asha Demo",
+      "text": "\u2190 Students\nAD\nAsha Demo\n\nNursery A \u00b7 QA Teacher \u00b7 4y 9m \u00b7 QA-1\n\nExcused today\n2026-2027\nEdit details\nShare report\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nLearning this month\nLearning record\n\nDec 2026 \u00b7 Assessment recorded\n\n0\n/ 11\nENGLISH\nskills rated\n0\n/ 8\nEVS\nskills rated\n0\n/ 7\nMATHEMATICS\nskills rated\n1\n/ 1\nQA Active\nskills rated\n1\n/ 5\nSENSORIAL\nskills rated\n\nRings show ratings recorded out of active configured skills, not achievement scores.\n\nRecent observations\nView history\nIdentifying objects\nProgressing \u00b7 SENSORIAL\n\nQA P5 OWN OBSERVATION 731\n\n5 Dec 2026 \u00b7 QA Teacher\nNaming parts of the body and activities done with them\nEmerging \u00b7 EVS\n5 Dec 2026 \u00b7 QA Teacher\nNaming of common things and talking about pictures\nProgressing \u00b7 ENGLISH\n\nQA Phase4 observation evidence\n\n5 Dec 2026 \u00b7 QA Teacher\nATTENDANCE \u00b7 DECEMBER\nHistory\n\n0 of 1 days\n\nPresent or late \u00b7 recorded days excluding holidays\n\n1 excused\n\nFEES\nView fees\n\n\u20b9731.25\n\nOutstanding balance\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nProfile details\nAddress & emergency\nParents / guardians 2 recorded\nDocuments 0 uploaded",
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": "page"
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/view.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-teacher-profile-390.png"
+  },
+  {
+    "role": "teacher",
+    "page": "profile",
+    "path": "/students/view.php?id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/view.php?id=1 (200)",
+    "state": {
+      "path": "/students/view.php?id=1",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Asha Demo",
+      "text": "\u2190 Students\nAD\nAsha Demo\n\nNursery A \u00b7 QA Teacher \u00b7 4y 9m \u00b7 QA-1\n\nExcused today\n2026-2027\nEdit details\nShare report\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nLearning this month\nLearning record\n\nDec 2026 \u00b7 Assessment recorded\n\n0\n/ 11\nENGLISH\nskills rated\n0\n/ 8\nEVS\nskills rated\n0\n/ 7\nMATHEMATICS\nskills rated\n1\n/ 1\nQA Active\nskills rated\n1\n/ 5\nSENSORIAL\nskills rated\n\nRings show ratings recorded out of active configured skills, not achievement scores.\n\nRecent observations\nView history\nIdentifying objects\nProgressing \u00b7 SENSORIAL\n\nQA P5 OWN OBSERVATION 731\n\n5 Dec 2026 \u00b7 QA Teacher\nNaming parts of the body and activities done with them\nEmerging \u00b7 EVS\n5 Dec 2026 \u00b7 QA Teacher\nNaming of common things and talking about pictures\nProgressing \u00b7 ENGLISH\n\nQA Phase4 observation evidence\n\n5 Dec 2026 \u00b7 QA Teacher\nATTENDANCE \u00b7 DECEMBER\nHistory\n\n0 of 1 days\n\nPresent or late \u00b7 recorded days excluding holidays\n\n1 excused\n\nFEES\nView fees\n\n\u20b9731.25\n\nOutstanding balance\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nProfile details\nAddress & emergency\nParents / guardians 2 recorded\nDocuments 0 uploaded",
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": "page"
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/view.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-teacher-profile-1366.png"
+  },
+  {
+    "role": "teacher",
+    "page": "foreign-profile",
+    "path": "/students/view.php?id=4",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/view.php?id=4 (200)",
+    "state": {
+      "path": "/students/view.php?id=4",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Lina Restricted",
+      "text": "\u2190 Students\nLR\nLina Restricted\n\nNursery B \u00b7 QA Restricted \u00b7 QA-RESTRICTED\n\n2026-2027\nEdit details\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nLearning this month\nLearning record\n\nDec 2026 \u00b7 Assessment recorded\n\n0\n/ 11\nENGLISH\nskills rated\n0\n/ 8\nEVS\nskills rated\n0\n/ 7\nMATHEMATICS\nskills rated\n1\n/ 5\nSENSORIAL\nskills rated\n\nRings show ratings recorded out of active configured skills, not achievement scores.\n\nATTENDANCE \u00b7 DECEMBER\nHistory\n\nNo marks yet\n\nNo attendance recorded this month.\n\nFEES\nView fees\n\n\u20b9842.50\n\nOutstanding balance\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nProfile details\nAddress & emergency\nParents / guardians 1 recorded\nDocuments 0 uploaded",
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=4",
+          "active": "page"
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=4#student-parents",
+          "active": null
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/view.php?id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-teacher-foreign-profile-390.png"
+  },
+  {
+    "role": "teacher",
+    "page": "foreign-profile",
+    "path": "/students/view.php?id=4",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/view.php?id=4 (200)",
+    "state": {
+      "path": "/students/view.php?id=4",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Lina Restricted",
+      "text": "\u2190 Students\nLR\nLina Restricted\n\nNursery B \u00b7 QA Restricted \u00b7 QA-RESTRICTED\n\n2026-2027\nEdit details\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nLearning this month\nLearning record\n\nDec 2026 \u00b7 Assessment recorded\n\n0\n/ 11\nENGLISH\nskills rated\n0\n/ 8\nEVS\nskills rated\n0\n/ 7\nMATHEMATICS\nskills rated\n1\n/ 5\nSENSORIAL\nskills rated\n\nRings show ratings recorded out of active configured skills, not achievement scores.\n\nATTENDANCE \u00b7 DECEMBER\nHistory\n\nNo marks yet\n\nNo attendance recorded this month.\n\nFEES\nView fees\n\n\u20b9842.50\n\nOutstanding balance\n\nPICKUP CONTACT\nDetails\n\nNo pickup person recorded.\n\nProfile details\nAddress & emergency\nParents / guardians 1 recorded\nDocuments 0 uploaded",
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=4",
+          "active": "page"
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=4#student-parents",
+          "active": null
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/view.php?id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-teacher-foreign-profile-1366.png"
+  },
+  {
+    "role": "teacher",
+    "page": "dashboard",
+    "path": "/students/dashboard.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/dashboard.php (200)",
+    "state": {
+      "path": "/students/dashboard.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Students dashboard",
+      "text": "Students dashboard\n\nThe school at a glance \u2014 every number links to where you act on it.\n\n\u2190 Roster\nMark attendance\nENROLLED NOW\n5\nDaycare 1 \u00b7 Playgroup 0 \u00b7 Nursery 4 \u00b7 LKG 0 \u00b7 UKG 0\nATTENDANCE TODAY\n67%\n2 of 3 marked present\nWAITING FOR PARENT\n1\nopen intakes \u2192\nBIRTHDAYS THIS MONTH\n0\nDecember\nChildren per class \u00b7 click a bar to open that class\nWhy children leave\nAttendance rate \u2014 last 30 school days\nNew joiners per month\n3m\n6m\n12m",
+      "tabs": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-grades",
+          "width": 129,
+          "height": 200,
+          "chart": true
+        },
+        {
+          "id": "chart-withdrawals",
+          "width": 129,
+          "height": 200,
+          "chart": true
+        },
+        {
+          "id": "chart-attendance",
+          "width": 304,
+          "height": 200,
+          "chart": true
+        },
+        {
+          "id": "chart-joiners",
+          "width": 304,
+          "height": 200,
+          "chart": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-teacher-dashboard-390.png"
+  },
+  {
+    "role": "teacher",
+    "page": "dashboard",
+    "path": "/students/dashboard.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/dashboard.php (200)",
+    "state": {
+      "path": "/students/dashboard.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Students dashboard",
+      "text": "Students dashboard\n\nThe school at a glance \u2014 every number links to where you act on it.\n\n\u2190 Roster\nMark attendance\nENROLLED NOW\n5\nDaycare 1 \u00b7 Playgroup 0 \u00b7 Nursery 4 \u00b7 LKG 0 \u00b7 UKG 0\nATTENDANCE TODAY\n67%\n2 of 3 marked present\nWAITING FOR PARENT\n1\nopen intakes \u2192\nBIRTHDAYS THIS MONTH\n0\nDecember\nChildren per class \u00b7 click a bar to open that class\nWhy children leave\nAttendance rate \u2014 last 30 school days\nNew joiners per month\n3m\n6m\n12m",
+      "tabs": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-grades",
+          "width": 481,
+          "height": 240,
+          "chart": true
+        },
+        {
+          "id": "chart-withdrawals",
+          "width": 481,
+          "height": 240,
+          "chart": true
+        },
+        {
+          "id": "chart-attendance",
+          "width": 1020,
+          "height": 240,
+          "chart": true
+        },
+        {
+          "id": "chart-joiners",
+          "width": 1020,
+          "height": 240,
+          "chart": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/after-teacher-dashboard-1366.png"
+  }
+]

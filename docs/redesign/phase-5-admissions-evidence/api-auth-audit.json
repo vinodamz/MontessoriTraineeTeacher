@@ -1,0 +1,130 @@
+[
+  {
+    "route": "attention.php",
+    "method": "GET",
+    "mode": "anonymous",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "attention.php",
+    "method": "GET",
+    "mode": "admin-session",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "attention.php",
+    "method": "GET",
+    "mode": "wrong-secret",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "dedupe.php",
+    "method": "GET",
+    "mode": "anonymous",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "dedupe.php",
+    "method": "GET",
+    "mode": "admin-session",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "dedupe.php",
+    "method": "GET",
+    "mode": "wrong-secret",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "dedupe_all.php",
+    "method": "GET",
+    "mode": "anonymous",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "dedupe_all.php",
+    "method": "GET",
+    "mode": "admin-session",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "dedupe_all.php",
+    "method": "GET",
+    "mode": "wrong-secret",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "lead_summary.php",
+    "method": "GET",
+    "mode": "anonymous",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "lead_summary.php",
+    "method": "GET",
+    "mode": "admin-session",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "lead_summary.php",
+    "method": "GET",
+    "mode": "wrong-secret",
+    "status": 401,
+    "pass": true
+  },
+  {
+    "route": "attention.php",
+    "method": "GET",
+    "mode": "ephemeral-local-valid-secret",
+    "status": 200,
+    "pass": true,
+    "shape_keys": [
+      "gone_quiet",
+      "ok",
+      "post_visit"
+    ]
+  },
+  {
+    "route": "dedupe_all.php",
+    "method": "GET",
+    "mode": "ephemeral-local-valid-secret",
+    "status": 200,
+    "pass": true,
+    "dry_run_mode": "dry-run"
+  },
+  {
+    "route": "dedupe.php",
+    "method": "GET",
+    "mode": "ephemeral-local-valid-secret",
+    "status": 400,
+    "pass": true,
+    "validation_error": "phone and keep (lead id) required"
+  },
+  {
+    "route": "lead_summary.php",
+    "method": "GET",
+    "mode": "ephemeral-local-valid-secret",
+    "status": 400,
+    "pass": true,
+    "validation_error": "phone and summary required"
+  },
+  {
+    "test": "CRM data/audit checksums unchanged by safe probes",
+    "pass": true
+  },
+  {
+    "test": "Temporary local API setting restored exactly",
+    "pass": true
+  }
+]

@@ -1,0 +1,626 @@
+[
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      2,
+      3,
+      4,
+      10,
+      17
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/index.php",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      5,
+      7,
+      9,
+      16
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/crm/index.php",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      8,
+      12
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?owner=all",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?owner=unassigned",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      6,
+      11
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?owner=13",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      5,
+      7,
+      9,
+      16
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?q=Support",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      5,
+      7,
+      9,
+      16
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?owner=mine&q=Support",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?q=QA+Admissions+Referral",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      3,
+      5,
+      6,
+      8,
+      12,
+      17
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?q=NobodyMatchesQA",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?campaign=5",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      13,
+      15
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?priority=urgent",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      13
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?owner=13",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      14
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?q=Support",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      14
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?status=new",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?status=lost",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      12
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?status=all&owner=13",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      5,
+      7,
+      9,
+      14,
+      16
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?q=NobodyMatchesQA",
+    "port": 3001,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      2,
+      3,
+      4,
+      10,
+      17
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      5,
+      7,
+      9,
+      16
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      8,
+      12
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?owner=all",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?owner=unassigned",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      6,
+      11
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?owner=13",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      5,
+      7,
+      9,
+      16
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?q=Support",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      5,
+      7,
+      9,
+      16
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?owner=mine&q=Support",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?q=QA+Admissions+Referral",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      3,
+      5,
+      6,
+      8,
+      12,
+      17
+    ]
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php?q=NobodyMatchesQA",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?campaign=5",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      13,
+      15
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?priority=urgent",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      13
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?owner=13",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      14
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?q=Support",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      14
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?status=new",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?status=lost",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      12
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?status=all&owner=13",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      5,
+      7,
+      9,
+      14,
+      16
+    ]
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/leads.php?q=NobodyMatchesQA",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "denied_teacher",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "denied_teacher",
+    "path": "/crm/leads.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "denied_teacher",
+    "path": "/crm/dashboard.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "denied_teacher",
+    "path": "/crm/view.php?id=2",
+    "port": 3000,
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "denied_support",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "denied_support",
+    "path": "/crm/leads.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "denied_support",
+    "path": "/crm/dashboard.php",
+    "port": 3000,
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "denied_support",
+    "path": "/crm/view.php?id=2",
+    "port": 3000,
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/view.php?id=8",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/view.php?id=8",
+    "port": 3000,
+    "method": "GET",
+    "status": 200,
+    "pass": true
+  },
+  {
+    "role": "denied_teacher",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "POST",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "denied_support",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "POST",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "POST",
+    "status": 400,
+    "pass": true
+  },
+  {
+    "role": "crm_support",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "POST",
+    "status": 400,
+    "pass": true
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "POST",
+    "status": 400,
+    "pass": true
+  },
+  {
+    "role": "crm_teacher",
+    "path": "/crm/index.php",
+    "port": 3000,
+    "method": "POST",
+    "status": 400,
+    "pass": true
+  },
+  {
+    "test": "Rejected writes leave family and audit checksums unchanged",
+    "pass": true
+  }
+]

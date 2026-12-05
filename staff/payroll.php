@@ -48,77 +48,110 @@ foreach ($roster as $s) {
 }
 
 $periodLabel = date('F Y', strtotime(sprintf('%04d-%02d-01', $year, $month)));
+$missingPayCount = count(array_filter($rows, static fn(array $row): bool => !$row['has_pay']));
+$draftCount = count($rows) - (int)$totals['issued'] - $missingPayCount;
 $pageTitle   = 'Payroll — ' . $periodLabel;
 $wideLayout  = true;
+$bodyClass = 'page-staff-payroll';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="page-head">
-    <div>
-        <h1>Payroll</h1>
-        <p class="muted"><a href="/staff/index.php">← Staff</a> · <?= e($periodLabel) ?> · <?= (int)$totals['issued'] ?>/<?= count($rows) ?> issued</p>
+<div class="staff-payroll">
+    <div class="staff-payroll-heading">
+        <div>
+            <h1>Payroll</h1>
+            <p><?= e($periodLabel) ?> · <?= count($rows) ?> active staff <?= count($rows) === 1 ? 'member' : 'members' ?></p>
+        </div>
+        <a class="btn" href="/staff/index.php">← Staff</a>
     </div>
-</div>
 
-<form method="get" class="card" style="display:flex; gap:.6rem; align-items:flex-end; flex-wrap:wrap;">
-    <div class="field" style="margin:0;">
-        <label for="month">Month</label>
-        <select id="month" name="month">
-            <?php for ($m = 1; $m <= 12; $m++): ?>
-                <option value="<?= $m ?>" <?= $m === $month ? 'selected' : '' ?>><?= e(date('F', mktime(0,0,0,$m,1))) ?></option>
-            <?php endfor; ?>
-        </select>
-    </div>
-    <div class="field" style="margin:0;">
-        <label for="year">Year</label>
-        <select id="year" name="year">
-            <?php for ($y = (int)date('Y'); $y >= (int)date('Y') - 3; $y--): ?>
-                <option value="<?= $y ?>" <?= $y === $year ? 'selected' : '' ?>><?= $y ?></option>
-            <?php endfor; ?>
-        </select>
-    </div>
-    <button class="btn btn-primary" type="submit">View</button>
-</form>
+    <form method="get" class="staff-payroll-period" aria-label="Payroll period">
+        <div class="field">
+            <label for="month">Month</label>
+            <select id="month" name="month">
+                <?php for ($m = 1; $m <= 12; $m++): ?>
+                    <option value="<?= $m ?>" <?= $m === $month ? 'selected' : '' ?>><?= e(date('F', mktime(0,0,0,$m,1))) ?></option>
+                <?php endfor; ?>
+            </select>
+        </div>
+        <div class="field">
+            <label for="year">Year</label>
+            <select id="year" name="year">
+                <?php for ($y = (int)date('Y'); $y >= (int)date('Y') - 3; $y--): ?>
+                    <option value="<?= $y ?>" <?= $y === $year ? 'selected' : '' ?>><?= $y ?></option>
+                <?php endfor; ?>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">View month</button>
+        <p>Review each draft before issuing its payslip.</p>
+    </form>
 
-<div class="card">
-    <table class="admin-table">
-        <thead>
-            <tr><th>Staff</th><th>Gross</th><th>LOP</th><th>Deductions</th><th>Net</th><th>Status</th><th></th></tr>
-        </thead>
-        <tbody>
-            <?php foreach ($rows as $r): ?>
-                <tr>
-                    <td><a href="/staff/view.php?id=<?= $r['id'] ?>"><?= e($r['name']) ?></a></td>
-                    <?php if (!$r['has_pay']): ?>
-                        <td colspan="4" class="muted">No pay structure — <a href="/staff/pay.php?id=<?= $r['id'] ?>">set one</a></td>
-                    <?php else: ?>
-                        <td><?= e(staff_money($r['gross'])) ?></td>
-                        <td><?= $r['lop'] > 0 ? e(staff_money($r['lop'])) : '<span class="muted">—</span>' ?></td>
-                        <td><?= e(staff_money($r['ded'])) ?></td>
-                        <td><strong><?= e(staff_money($r['net'])) ?></strong></td>
-                    <?php endif; ?>
-                    <td>
-                        <?php if ($r['issued']): ?>
-                            <span class="pill pill-ok">Issued</span>
-                        <?php elseif ($r['has_pay']): ?>
-                            <span class="pill pill-warn">Draft</span>
-                        <?php endif; ?>
-                    </td>
-                    <td><a class="btn btn-ghost" href="/staff/payslip.php?id=<?= $r['id'] ?>&year=<?= $year ?>&month=<?= $month ?>"><?= $r['issued'] ? 'View' : 'Review & issue' ?></a></td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-        <tfoot>
-            <tr class="total">
-                <td><strong>Total</strong></td>
-                <td><?= e(staff_money($totals['gross'])) ?></td>
-                <td><?= e(staff_money($totals['lop'])) ?></td>
-                <td><?= e(staff_money($totals['ded'])) ?></td>
-                <td><strong><?= e(staff_money($totals['net'])) ?></strong></td>
-                <td colspan="2"></td>
-            </tr>
-        </tfoot>
-    </table>
+    <div class="staff-payroll-summary" aria-label="Payroll summary">
+        <section class="staff-payroll-net">
+            <h2>Net pay · <?= e($periodLabel) ?></h2>
+            <strong><?= e(staff_money($totals['net'])) ?></strong>
+            <p>Combined issued payslips and current drafts. Staff without a pay structure are excluded from this amount.</p>
+        </section>
+        <dl class="staff-payroll-counts">
+            <div><dt>Issued</dt><dd><strong><?= (int)$totals['issued'] ?></strong><span>Saved payslips</span></dd></div>
+            <div><dt>Draft</dt><dd><strong><?= $draftCount ?></strong><span>Not yet issued</span></dd></div>
+            <div><dt>No pay structure</dt><dd><strong><?= $missingPayCount ?></strong><span>Pay needs setting</span></dd></div>
+        </dl>
+    </div>
+
+    <section class="staff-payroll-register" aria-labelledby="staff-payroll-register-title">
+        <div class="staff-payroll-register-heading">
+            <h2 id="staff-payroll-register-title">Payslips</h2>
+            <p>Loss of pay and fixed deductions are shown separately.</p>
+        </div>
+        <?php if (!$rows): ?>
+        <div class="staff-payroll-empty"><h3>No active staff</h3><p>There are no active staff members in this payroll roster.</p><a class="btn" href="/staff/index.php">View staff</a></div>
+        <?php else: ?>
+        <div class="staff-payroll-table-wrap">
+            <table class="staff-payroll-table">
+                <caption class="sr-only">Payroll for <?= e($periodLabel) ?>, including issued payslips, drafts and missing pay structures</caption>
+                <thead>
+                    <tr><th scope="col">Staff</th><th scope="col">Gross</th><th scope="col">Loss of pay</th><th scope="col">Deductions</th><th scope="col">Net pay</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($rows as $r): ?>
+                        <tr data-staff-id="<?= $r['id'] ?>">
+                            <th scope="row" class="staff-payroll-person"><a href="/staff/view.php?id=<?= $r['id'] ?>"><?= e($r['name']) ?></a></th>
+                            <?php if (!$r['has_pay']): ?>
+                                <td colspan="4" class="staff-payroll-missing"><span>No pay structure for this period.</span><a class="btn" href="/staff/pay.php?id=<?= $r['id'] ?>">Set pay</a></td>
+                            <?php else: ?>
+                                <td data-label="Gross"><?= e(staff_money($r['gross'])) ?></td>
+                                <td data-label="Loss of pay"><?= e(staff_money($r['lop'])) ?></td>
+                                <td data-label="Deductions"><?= e(staff_money($r['ded'])) ?></td>
+                                <td data-label="Net pay" class="staff-payroll-row-net"><strong><?= e(staff_money($r['net'])) ?></strong></td>
+                            <?php endif; ?>
+                            <td class="staff-payroll-status">
+                                <?php if ($r['issued']): ?>
+                                    <span class="staff-payroll-badge is-issued">Issued</span>
+                                <?php elseif ($r['has_pay']): ?>
+                                    <span class="staff-payroll-badge is-draft">Draft</span>
+                                <?php else: ?>
+                                    <span class="staff-payroll-badge is-missing">No pay structure</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="staff-payroll-action"><a class="btn" href="/staff/payslip.php?id=<?= $r['id'] ?>&amp;year=<?= $year ?>&amp;month=<?= $month ?>" aria-label="<?= e(($r['issued'] ? 'View payslip for ' : 'Review payslip for ') . $r['name']) ?>"><?= $r['issued'] ? 'View payslip' : ($r['has_pay'] ? 'Review &amp; issue' : 'Review payslip') ?></a></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row">Total</th>
+                        <td data-label="Gross"><?= e(staff_money($totals['gross'])) ?></td>
+                        <td data-label="Loss of pay"><?= e(staff_money($totals['lop'])) ?></td>
+                        <td data-label="Deductions"><?= e(staff_money($totals['ded'])) ?></td>
+                        <td data-label="Net pay"><strong><?= e(staff_money($totals['net'])) ?></strong></td>
+                        <td colspan="2" class="staff-payroll-total-note">Issued + draft</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <?php endif; ?>
+    </section>
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

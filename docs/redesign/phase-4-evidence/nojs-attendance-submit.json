@@ -1,0 +1,9 @@
+{
+  "name": "attendance",
+  "pass": true,
+  "javaScriptEnabled": false,
+  "nativePost": true,
+  "fieldCount": 6,
+  "unchangedRoundTrip": true,
+  "success": "Attendance saved for"
+}

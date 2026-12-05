@@ -1,0 +1,42 @@
+[
+  {
+    "test": "Unassigned assessment-only home renders",
+    "pass": true
+  },
+  {
+    "test": "Restricted home has no class cover chooser",
+    "pass": true
+  },
+  {
+    "test": "Forged teacher/grade does not expose other class",
+    "pass": true
+  },
+  {
+    "test": "Forged foreign attendance rejected with403",
+    "pass": true
+  },
+  {
+    "test": "Forbidden attendance left stored row unchanged",
+    "pass": true
+  },
+  {
+    "test": "Support home renders without classroom module",
+    "pass": true
+  },
+  {
+    "test": "Foreign duty mutation rejected with feedback",
+    "pass": true
+  },
+  {
+    "test": "Foreign duty remained unchanged",
+    "pass": true
+  },
+  {
+    "test": "Missing CSRF checkin rejected",
+    "pass": true
+  },
+  {
+    "test": "Invalid checkin created no row",
+    "pass": true
+  }
+]

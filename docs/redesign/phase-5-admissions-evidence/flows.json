@@ -1,0 +1,918 @@
+[
+  {
+    "check": "teacher default Mine",
+    "passed": true,
+    "state": [
+      2,
+      3,
+      4,
+      10,
+      17
+    ]
+  },
+  {
+    "check": "native owner Unassigned",
+    "passed": true,
+    "state": [
+      6,
+      11
+    ]
+  },
+  {
+    "check": "native team owner picker",
+    "passed": true,
+    "state": [
+      5,
+      7,
+      9,
+      16
+    ]
+  },
+  {
+    "check": "implicit-owner search expands whole team",
+    "passed": true,
+    "state": {
+      "ids": [
+        5
+      ],
+      "url": "http://127.0.0.1:3000/crm/index.php?q=Support+Tour"
+    }
+  },
+  {
+    "check": "explicit Mine search remains scoped and empty",
+    "passed": true,
+    "state": {
+      "ids": [],
+      "url": "http://127.0.0.1:3000/crm/index.php?owner=mine&q=Support+Tour"
+    }
+  },
+  {
+    "check": "native campaign filter",
+    "passed": true,
+    "state": {
+      "ids": [
+        13,
+        15
+      ],
+      "url": "http://127.0.0.1:3000/crm/leads.php?q=&campaign=5&priority=&owner=0&status=lead"
+    }
+  },
+  {
+    "check": "combined campaign owner priority filters",
+    "passed": true,
+    "state": [
+      13
+    ]
+  },
+  {
+    "check": "lead empty result",
+    "passed": true,
+    "state": "No leads match these filters\n\nTry another stage or clear your filters. You can also add a lead or import a batch.\n\nReset filters"
+  },
+  {
+    "check": "lead reset",
+    "passed": true,
+    "state": [
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "check": "Lost dialog keyboard trap Escape focus restoration",
+    "passed": true,
+    "state": {
+      "errors": [],
+      "focus": "<select class=\"crm-card-status-select\" aria-label=\"Move QA Admissions New Family to another stage\" data-current=\"new\"><option value=\"\">Choose stage\u2026</option><option value=\"new\" hidden=\"\">New inquiry</option><option value=\"intro_sent\">Intro sent</option><option value=\"details_shared\">Details shared</option><option value=\"call_requested\">Call requested</option><option value=\"tour_scheduled\">Tour scheduled</option><option value=\"school_visited\">School visited</option><option value=\"application_submitted\">Application submitted</option><option value=\"offered\">Offered</option><option value=\"enrolled\">Enrolled</option><option value=\"waitlisted\">Waitlisted</option><option value=\"future_intake\">Future intake</option><option value=\"lost\">Lost</option></select>"
+    }
+  },
+  {
+    "check": "Lost repeated Cancel then Escape cleanup",
+    "passed": true,
+    "state": {
+      "errors": [],
+      "dialogs": 0,
+      "stage": "new",
+      "focus": "<select class=\"crm-card-status-select\" aria-label=\"Move QA Admissions New Family to another stage\" data-current=\"new\"><option value=\"\">Choose stage\u2026</option><option value=\"new\" hidden=\"\">New inquiry</option><option value=\"intro_sent\">Intro sent</option><option value=\"details_shared\">Details shared</option><option value=\"call_requested\">Call requested</option><option value=\"tour_scheduled\">Tour scheduled</option><option value=\"school_visited\">School visited</option><option value=\"application_submitted\">Application submitted</option><option value=\"offered\">Offered</option><option value=\"enrolled\">Enrolled</option><option value=\"waitlisted\">Waitlisted</option><option value=\"future_intake\">Future intake</option><option value=\"lost\">Lost</option></select>"
+    }
+  },
+  {
+    "check": "stage picker immediate and reloaded counts",
+    "passed": true,
+    "state": {
+      "before": {
+        "new": {
+          "shown": 2,
+          "actual": 2,
+          "ids": [
+            2,
+            3
+          ]
+        },
+        "intro_sent": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            4
+          ]
+        },
+        "details_shared": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "call_requested": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            17
+          ]
+        },
+        "tour_scheduled": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "school_visited": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "application_submitted": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "offered": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "enrolled": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "waitlisted": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            10
+          ]
+        },
+        "future_intake": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "lost": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        }
+      },
+      "immediate": {
+        "new": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            3
+          ]
+        },
+        "intro_sent": {
+          "shown": 2,
+          "actual": 2,
+          "ids": [
+            4,
+            2
+          ]
+        },
+        "details_shared": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "call_requested": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            17
+          ]
+        },
+        "tour_scheduled": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "school_visited": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "application_submitted": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "offered": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "enrolled": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "waitlisted": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            10
+          ]
+        },
+        "future_intake": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "lost": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        }
+      },
+      "reloaded": {
+        "new": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            3
+          ]
+        },
+        "intro_sent": {
+          "shown": 2,
+          "actual": 2,
+          "ids": [
+            2,
+            4
+          ]
+        },
+        "details_shared": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "call_requested": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            17
+          ]
+        },
+        "tour_scheduled": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "school_visited": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "application_submitted": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "offered": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "enrolled": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "waitlisted": {
+          "shown": 1,
+          "actual": 1,
+          "ids": [
+            10
+          ]
+        },
+        "future_intake": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        },
+        "lost": {
+          "shown": 0,
+          "actual": 0,
+          "ids": []
+        }
+      },
+      "url": "http://127.0.0.1:3000/crm/index.php"
+    }
+  },
+  {
+    "check": "valid Lost reason persists",
+    "passed": true,
+    "state": {
+      "card": "QA Admissions New Family\nHigh\n\nQA Child Picker \u00b7 Nursery\n\nWebsite\n\nLost: Distance / location\n\nActions QA Admissions Teacher",
+      "stage": "lost"
+    }
+  },
+  {
+    "check": "native owner reassignment removes from Mine",
+    "passed": true,
+    "state": [
+      2,
+      3,
+      10,
+      17
+    ]
+  },
+  {
+    "check": "reassigned inquiry appears in target owner view",
+    "passed": true,
+    "state": [
+      4,
+      5,
+      7,
+      9,
+      16
+    ]
+  },
+  {
+    "check": "reassigned owner support Mine persistence",
+    "passed": true,
+    "state": [
+      4,
+      16,
+      5,
+      7,
+      9
+    ]
+  },
+  {
+    "check": "native cold-lead creation redirects to saved detail",
+    "passed": true,
+    "state": {
+      "url": "/crm/view.php?id=18",
+      "text": "Lead captured. Log a touchpoint, then hit \"Add to pipeline\" to promote them.\nQA Admissions UI Lead\n\n\u2190 Pipeline \u00b7 Leads \u00b7 QA Admissions Website \u00b7 owner: QA Admissions Teacher\n\nAdd to pipeline \u2192\nEdit\nFee Guide\nMark visit done\nDelete\nThis is still a lead \u2014 it isn't on the pipeline board yet. Log at least one touchpoint, then hit Add to pipeline \u2192 above to promote them to New inquiry.\nContact\nPhone\n\u2014\nEmail\n\u2014\nExpected fee\n\u2014\nExpected start\n\u2014\nProbability\n10%\n\nSynthetic local browser workflow. No contact details.\n\nTags\nNEARBY\nFEE AGREED\nVISIT CONFIRMED\nSPEECH DELAY\nSIBLING\nNOT INTERESTED\nCALLBACK LATER\nSave tags\nMove stage\nStatus\nLeads\nNew inquiry\nIntro sent\nDetails shared\nCall requested\nTour scheduled\nSchool visited\nApplication submitted\nOffered\nEnrolled\nWaitlisted\nFuture intake\nLost\nLost reason\n\u2014 pick a reason \u2014\nCost / fees too high\nDistance / location\nChose another school\nStopped responding\nTiming \u2014 not this year\nNot the right fit\nDuplicate / spam\nOther reason\nProbability %\nSave\n\nTip: when the family is ready, use the Admission card below to send them the admission form link.\n\nChildren\n\nNone added yet. Add one.\n\nParents\n\nNone added yet.\n\nTouchpoints\nKind\nPhone call\nEmail\nSMS / WhatsApp\nMeeting\nTour\nNote\nOther\nWhen\nFollow-up by (optional)\nWhat happened\nLog\n\nNo touchpoints logged yet."
+    }
+  },
+  {
+    "check": "saved cold lead appears in Leads search",
+    "passed": true,
+    "state": [
+      {
+        "id": 18,
+        "text": "QA Admissions UI Lead\nNo contact details\nQA Admissions Website\nWebsite\nNormal\nQA Admissions Teacher\nLeads\n5 Dec 2026\nOpen"
+      }
+    ]
+  },
+  {
+    "check": "local chart version four instances and three-month filter",
+    "passed": true,
+    "state": {
+      "url": "/crm/dashboard.php?months=3",
+      "version": "4.4.3",
+      "scripts": [
+        "http://127.0.0.1:3000/assets/vendor/chart.js-4.4.3/chart.umd.min.js"
+      ],
+      "charts": [
+        {
+          "id": "chart-funnel",
+          "width": 304,
+          "height": 260,
+          "labels": [
+            "New inquiry",
+            "Intro sent",
+            "Details shared",
+            "Call requested",
+            "Tour scheduled",
+            "School visited",
+            "Application submitted",
+            "Offered",
+            "Enrolled",
+            "Waitlisted",
+            "Future intake",
+            "Lost"
+          ],
+          "instance": true
+        },
+        {
+          "id": "chart-trend",
+          "width": 304,
+          "height": 200,
+          "labels": [
+            "Oct 26",
+            "Nov 26",
+            "Dec 26"
+          ],
+          "instance": true
+        },
+        {
+          "id": "chart-sources",
+          "width": 129,
+          "height": 200,
+          "labels": [
+            "QA Admissions Website",
+            "QA Admissions Referral",
+            "Local QA"
+          ],
+          "instance": true
+        },
+        {
+          "id": "chart-lost",
+          "width": 129,
+          "height": 200,
+          "labels": [
+            "Timing \u2014 not this year",
+            "Distance / location"
+          ],
+          "instance": true
+        }
+      ]
+    }
+  },
+  {
+    "check": "native dashboard six-month link",
+    "passed": true,
+    "state": {
+      "url": "/crm/dashboard.php?months=6",
+      "months": 6
+    }
+  },
+  {
+    "check": "final Leads buttons and stages fit at both widths",
+    "passed": true,
+    "state": [
+      {
+        "role": "admin",
+        "width": 390,
+        "state": {
+          "width": 390,
+          "scrollWidth": 390,
+          "open": [
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 417.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 744.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 1071.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 1398.09375,
+                  "height": 15
+                }
+              ]
+            }
+          ],
+          "stage": [
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            }
+          ]
+        },
+        "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-leads-390.png"
+      },
+      {
+        "role": "admin",
+        "width": 1366,
+        "state": {
+          "width": 1366,
+          "scrollWidth": 1366,
+          "open": [
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 306.09375,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 387.484375,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 468.875,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 550.265625,
+                  "height": 16
+                }
+              ]
+            }
+          ],
+          "stage": [
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            }
+          ]
+        },
+        "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-leads-1366.png"
+      },
+      {
+        "role": "crm-teacher",
+        "width": 390,
+        "state": {
+          "width": 390,
+          "scrollWidth": 390,
+          "open": [
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 417.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 744.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 1071.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 1398.09375,
+                  "height": 15
+                }
+              ]
+            }
+          ],
+          "stage": [
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            }
+          ]
+        },
+        "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-leads-390.png"
+      },
+      {
+        "role": "crm-teacher",
+        "width": 1366,
+        "state": {
+          "width": 1366,
+          "scrollWidth": 1366,
+          "open": [
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 306.09375,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 387.484375,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 468.875,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 550.265625,
+                  "height": 16
+                }
+              ]
+            }
+          ],
+          "stage": [
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            }
+          ]
+        },
+        "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-leads-1366.png"
+      },
+      {
+        "role": "crm-support",
+        "width": 390,
+        "state": {
+          "width": 390,
+          "scrollWidth": 390,
+          "open": [
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 417.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 744.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 1071.09375,
+                  "height": 15
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 64,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 1398.09375,
+                  "height": 15
+                }
+              ]
+            }
+          ],
+          "stage": [
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "normal",
+              "height": 26
+            }
+          ]
+        },
+        "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-leads-390.png"
+      },
+      {
+        "role": "crm-support",
+        "width": 1366,
+        "state": {
+          "width": 1366,
+          "scrollWidth": 1366,
+          "open": [
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 306.09375,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 387.484375,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 468.875,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "whiteSpace": "nowrap",
+              "width": 73.71875,
+              "height": 44,
+              "rects": [
+                {
+                  "y": 550.265625,
+                  "height": 16
+                }
+              ]
+            }
+          ],
+          "stage": [
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            },
+            {
+              "text": "Leads",
+              "whiteSpace": "nowrap",
+              "height": 26
+            }
+          ]
+        },
+        "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-leads-1366.png"
+      }
+    ]
+  }
+]

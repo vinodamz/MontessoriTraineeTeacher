@@ -1,0 +1,248 @@
+[
+  {
+    "version": "after",
+    "state": {
+      "width": 390,
+      "scrollWidth": 571,
+      "oversized": [
+        {
+          "tag": "A",
+          "cls": "",
+          "width": 91.453125,
+          "right": 430.21875
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "width": 68.015625,
+          "right": 502.234375
+        },
+        {
+          "tag": "TABLE",
+          "cls": "att-summary",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "width": 89.453125,
+          "right": 434.15625
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "width": 86.390625,
+          "right": 520.546875
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "width": 50.046875,
+          "right": 570.59375
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "TD",
+          "cls": "",
+          "width": 89.453125,
+          "right": 434.15625
+        },
+        {
+          "tag": "TD",
+          "cls": "",
+          "width": 86.390625,
+          "right": 520.546875
+        },
+        {
+          "tag": "TD",
+          "cls": "",
+          "width": 50.046875,
+          "right": 570.59375
+        },
+        {
+          "tag": "TABLE",
+          "cls": "att-summary",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "width": 68.578125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TD",
+          "cls": "",
+          "width": 68.578125,
+          "right": 459.3125
+        }
+      ]
+    }
+  },
+  {
+    "version": "before",
+    "state": {
+      "width": 390,
+      "scrollWidth": 571,
+      "oversized": [
+        {
+          "tag": "TABLE",
+          "cls": "att-summary",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "width": 89.453125,
+          "right": 434.15625
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "width": 86.390625,
+          "right": 520.546875
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "width": 50.046875,
+          "right": 570.59375
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "width": 527.59375,
+          "right": 570.59375
+        },
+        {
+          "tag": "TD",
+          "cls": "",
+          "width": 89.453125,
+          "right": 434.15625
+        },
+        {
+          "tag": "TD",
+          "cls": "",
+          "width": 86.390625,
+          "right": 520.546875
+        },
+        {
+          "tag": "TD",
+          "cls": "",
+          "width": 50.046875,
+          "right": 570.59375
+        },
+        {
+          "tag": "TABLE",
+          "cls": "att-summary",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "width": 68.578125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "width": 416.3125,
+          "right": 459.3125
+        },
+        {
+          "tag": "TD",
+          "cls": "",
+          "width": 68.578125,
+          "right": 459.3125
+        }
+      ]
+    }
+  }
+]

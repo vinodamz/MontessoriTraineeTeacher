@@ -1,0 +1,261 @@
+[
+  {
+    "test": "anonymous JSON authentication",
+    "role": "anonymous",
+    "status": 401,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "POST rejected",
+    "role": "admin",
+    "status": 405,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "empty query",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "one character query",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "no matches",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "array query rejected",
+    "role": "admin",
+    "status": 400,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "invalid UTF8 rejected",
+    "role": "admin",
+    "status": 400,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "query limit accepted",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "query too long rejected",
+    "role": "admin",
+    "status": 400,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "literal percent wildcard",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "literal underscore wildcard",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "family",
+        "label": "QA <img src=x onerror=\"window.__qaInjection=true\">",
+        "detail": "Guardian \u00b7 Asha Demo",
+        "url": "/students/view.php?id=1"
+      }
+    ]
+  },
+  {
+    "test": "SQL injection remains text",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "Unicode no matches valid JSON",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "admin child match",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "child",
+        "label": "Asha Demo",
+        "detail": "Nursery",
+        "url": "/students/view.php?id=1"
+      }
+    ]
+  },
+  {
+    "test": "teacher students module can find other class",
+    "role": "teacher",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "child",
+        "label": "Lina Restricted",
+        "detail": "Nursery",
+        "url": "/students/view.php?id=4"
+      }
+    ]
+  },
+  {
+    "test": "restricted teacher own child",
+    "role": "restricted",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "child",
+        "label": "Lina Restricted",
+        "detail": "Nursery",
+        "url": "/students/view.php?id=4"
+      }
+    ]
+  },
+  {
+    "test": "restricted teacher other child denied",
+    "role": "restricted",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "restricted teacher other family denied",
+    "role": "restricted",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "restricted teacher own family",
+    "role": "restricted",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "family",
+        "label": "QA Restricted Guardian",
+        "detail": "Guardian \u00b7 Lina Restricted",
+        "url": "/students/view.php?id=4"
+      }
+    ]
+  },
+  {
+    "test": "admin foreign family match exists",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "family",
+        "label": "QA Guardian 1",
+        "detail": "Guardian \u00b7 Asha Demo",
+        "url": "/students/view.php?id=1"
+      }
+    ]
+  },
+  {
+    "test": "support lacks searchable modules",
+    "role": "support",
+    "status": 403,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "staff self permitted",
+    "role": "staff",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "staff",
+        "label": "QA Staff",
+        "detail": "Non-teaching staff",
+        "url": "/staff/view.php?id=5"
+      }
+    ]
+  },
+  {
+    "test": "staff other colleague denied",
+    "role": "staff",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "staff admin denied",
+    "role": "staff",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "staff child denied",
+    "role": "staff",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "teacher no staff module",
+    "role": "teacher",
+    "status": 200,
+    "pass": true,
+    "results": []
+  },
+  {
+    "test": "admin staff match",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "staff",
+        "label": "QA Staff",
+        "detail": "Non-teaching staff",
+        "url": "/staff/view.php?id=5"
+      }
+    ]
+  },
+  {
+    "test": "malicious label returned as JSON string",
+    "role": "admin",
+    "status": 200,
+    "pass": true,
+    "results": [
+      {
+        "type": "family",
+        "label": "QA <img src=x onerror=\"window.__qaInjection=true\">",
+        "detail": "Guardian \u00b7 Asha Demo",
+        "url": "/students/view.php?id=1"
+      }
+    ]
+  }
+]

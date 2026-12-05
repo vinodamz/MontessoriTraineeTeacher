@@ -1,0 +1,22 @@
+Sanitized local validation summary
+Result: PASS (suite exit status 0)
+Runtime: PHP 8.3, MariaDB, SQLite, Node.js
+
+PASS  python3 .github/scripts/test_deployment.py (14 tests)
+PASS  php -l on every tracked PHP source file
+PASS  php tests/api_cors_test.php
+PASS  php tests/app_workspace_test.php
+PASS  php tests/class_attendance_test.php
+PASS  php tests/bot_flag_test.php
+PASS  php tests/search_test.php
+PASS  php tests/search_test.php --local-db
+PASS  php tests/assessment_rating_test.php (isolated test database)
+PASS  php tests/workspace_e2e_test.php (108 HTTP assertions: 44 + 8 + 56)
+PASS  node tests/materials_autosave_test.cjs
+PASS  php tests/student_overview_test.php (43 SQLite assertions)
+PASS  php tests/student_overview_test.php --local-db (43 MariaDB assertions)
+PASS  node --check assets/js/crm-board.js
+
+This summary omits detailed fixture payloads. The original local output is
+retained in the private scratch workspace. No application source changed
+when preparing this sanitized evidence summary.

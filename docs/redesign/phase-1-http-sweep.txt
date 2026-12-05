@@ -1,0 +1,16 @@
+before 115 requests; 108 HTTP 200; 0 PHP diagnostic pages
+{"version": "before", "route": "/crm/view.php", "status": 404, "final_path": "/crm/view.php", "has_main": false, "php_errors": []}
+{"version": "before", "route": "/feedback/view.php", "status": 404, "final_path": "/feedback/view.php", "has_main": false, "php_errors": []}
+{"version": "before", "route": "/logbook/view.php", "status": 404, "final_path": "/logbook/view.php", "has_main": false, "php_errors": []}
+{"version": "before", "route": "/plans/view.php", "status": 404, "final_path": "/plans/view.php", "has_main": false, "php_errors": []}
+{"version": "before", "route": "/recruitment/evaluate.php", "status": 400, "final_path": "/recruitment/evaluate.php", "has_main": false, "php_errors": []}
+{"version": "before", "route": "/recruitment/interview_new.php", "status": 400, "final_path": "/recruitment/interview_new.php", "has_main": false, "php_errors": []}
+{"version": "before", "route": "/recruitment/view.php", "status": 404, "final_path": "/recruitment/view.php", "has_main": false, "php_errors": []}
+after 115 requests; 108 HTTP 200; 0 PHP diagnostic pages
+{"version": "after", "route": "/crm/view.php", "status": 404, "final_path": "/crm/view.php", "has_main": false, "php_errors": []}
+{"version": "after", "route": "/feedback/view.php", "status": 404, "final_path": "/feedback/view.php", "has_main": false, "php_errors": []}
+{"version": "after", "route": "/logbook/view.php", "status": 404, "final_path": "/logbook/view.php", "has_main": false, "php_errors": []}
+{"version": "after", "route": "/plans/view.php", "status": 404, "final_path": "/plans/view.php", "has_main": false, "php_errors": []}
+{"version": "after", "route": "/recruitment/evaluate.php", "status": 400, "final_path": "/recruitment/evaluate.php", "has_main": false, "php_errors": []}
+{"version": "after", "route": "/recruitment/interview_new.php", "status": 400, "final_path": "/recruitment/interview_new.php", "has_main": false, "php_errors": []}
+{"version": "after", "route": "/recruitment/view.php", "status": 404, "final_path": "/recruitment/view.php", "has_main": false, "php_errors": []}

@@ -1,0 +1,98 @@
+{
+  "phase": "Phase 5 Money",
+  "status": "passed",
+  "scope": [
+    "money.php",
+    "fees/index.php",
+    "expenses/index.php"
+  ],
+  "baseline_commit": "1b489501",
+  "candidate_branch": "codex/calm-classroom-phase-5-money",
+  "publication": "Sanitized commands, counts, outcomes and limits only; detailed financial payloads, logs and screenshots remain private.",
+  "browser": {
+    "viewports": [
+      390,
+      1366
+    ],
+    "baseline": {
+      "total": 54,
+      "allowed": 26,
+      "expected_denied": 28
+    },
+    "candidate": {
+      "total": 54,
+      "allowed": 26,
+      "expected_denied": 28
+    },
+    "embedded": {
+      "total": 16,
+      "passed": 16
+    },
+    "native_workflows": {
+      "gstack_total": 21,
+      "gstack_passed": 21,
+      "supplemental_calculator_popup": 1,
+      "total_passed": 22
+    },
+    "new_document_overflows": 0,
+    "php_diagnostics": 0,
+    "unexpected_console_errors": 0,
+    "baseline_expenses_phone_overflows_resolved": 3
+  },
+  "http_permission_filter_negative_action_checks": {
+    "total": 74,
+    "passed": 74
+  },
+  "readonly_money_checks": {
+    "total": 8,
+    "passed": 8,
+    "protected_tables": 8
+  },
+  "financial_data_checks": {
+    "total": 46,
+    "passed": 46,
+    "independent_per_invoice_decimal_dues": "passed",
+    "bounded_six_month_series": "passed",
+    "partial_query_failure_unavailable_values": "passed",
+    "new_history_administrator_only": "passed",
+    "no_new_payroll_details": "passed"
+  },
+  "no_javascript_checks": {
+    "total": 8,
+    "passed": 8
+  },
+  "source_contract_checks": {
+    "total": 6,
+    "passed": 6
+  },
+  "baseline_dues_defect": {
+    "reproduced": true,
+    "database_error_code": 1247,
+    "equivalent_sort_expression_fix": "verified_against_independent_calculation"
+  },
+  "regression_suite": {
+    "all_configured_commands": "passed",
+    "deployment_assertions": 14,
+    "assessment_unit_assertions": 17,
+    "assessment_database_assertions": 52,
+    "workspace_http_assertions": 108,
+    "workspace_javascript_bridge": "passed",
+    "student_overview_sqlite_assertions": 43,
+    "student_overview_mariadb_assertions": 43,
+    "materials_autosave_regression": "passed",
+    "additional_native_mariadb_search": "passed"
+  },
+  "limits": [
+    "Legacy permitted Money expense aggregates remain school-wide; nonadministrator expense lists remain own-only.",
+    "Legacy top-level totals include future-dated records from the current month start onward; new history uses six bounded calendar months.",
+    "Expense totals include all statuses and are recorded amounts, not cash paid.",
+    "Embedded checks use Chromium simulation rather than physical devices.",
+    "Receipt/OCR uploads and external sharing destinations are outside the scoped verification.",
+    "Local PHP 8.3/MariaDB checks pass; exact-head remote PHP 8.1 CI remains a separate gate."
+  ],
+  "supplemental_calculator_popup_workflow": {
+    "total": 1,
+    "passed": 1,
+    "configured_rates_and_annual_calculation": "passed"
+  }
+}

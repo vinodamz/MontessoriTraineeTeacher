@@ -1,0 +1,234 @@
+[
+  {
+    "role": "teacher",
+    "path": "/students/attendance.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "role": "teacher",
+    "path": "/students/attendance.php?scope=all",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "role": "teacher",
+    "path": "/students/attendance.php?grade=Nursery",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "role": "restricted",
+    "path": "/students/attendance.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      4
+    ]
+  },
+  {
+    "role": "restricted",
+    "path": "/students/attendance.php?scope=all&grade=Nursery",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      4
+    ]
+  },
+  {
+    "role": "cover",
+    "path": "/students/attendance.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "cover",
+    "path": "/students/attendance.php?grade=Nursery",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "role": "unassigned",
+    "path": "/students/attendance.php?scope=all",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": []
+  },
+  {
+    "role": "admin",
+    "path": "/students/attendance.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "role": "support",
+    "path": "/students/attendance.php",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "support",
+    "path": "/assessment/observe.php",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "support",
+    "path": "/materials/daily.php",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "support",
+    "path": "/transport/trip.php?id=1",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "teacher",
+    "path": "/transport/trip.php?id=1",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "driver",
+    "path": "/students/attendance.php",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "driver",
+    "path": "/assessment/observe.php",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "driver",
+    "path": "/materials/daily.php",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "restricted",
+    "path": "/assessment/observe.php?student_id=1",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "restricted",
+    "path": "/assessment/observe.php?student_id=4",
+    "method": "GET",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "role": "teacher",
+    "path": "/assessment/observe.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "chooserIds": [
+      1
+    ]
+  },
+  {
+    "role": "admin",
+    "path": "/assessment/observe.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "chooserIds": [
+      1
+    ]
+  },
+  {
+    "role": "cover",
+    "path": "/assessment/observe.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "chooserIds": []
+  },
+  {
+    "role": "restricted",
+    "path": "/assessment/observe.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "chooserIds": []
+  },
+  {
+    "role": "unassigned",
+    "path": "/assessment/observe.php",
+    "method": "GET",
+    "status": 200,
+    "pass": true,
+    "chooserIds": []
+  },
+  {
+    "role": "admin",
+    "path": "/assessment/observe.php?student_id=999999",
+    "method": "GET",
+    "status": 404,
+    "pass": true
+  },
+  {
+    "role": "restricted",
+    "path": "/students/attendance.php",
+    "method": "POST",
+    "status": 403,
+    "pass": true
+  },
+  {
+    "name": "Denied mixed-class attendance batch changes no rows",
+    "pass": true
+  }
+]

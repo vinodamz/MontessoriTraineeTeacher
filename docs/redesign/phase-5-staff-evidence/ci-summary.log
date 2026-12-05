@@ -1,0 +1,19 @@
+Staff redesign local validation summary
+
+PASS python3 .github/scripts/test_deployment.py — 14 assertions
+PASS php -l — all PHP files checked
+PASS php tests/api_cors_test.php
+PASS php tests/app_workspace_test.php
+PASS php tests/class_attendance_test.php
+PASS php tests/bot_flag_test.php
+PASS php tests/search_test.php — SQLite
+PASS php tests/search_test.php --local-db — MariaDB native prepares
+PASS php tests/assessment_rating_test.php — 17 unit and 52 dedicated-database assertions
+PASS php tests/workspace_e2e_test.php — 108 HTTP assertions and JavaScript bridge checks
+PASS node tests/materials_autosave_test.cjs
+PASS php tests/student_overview_test.php — 43 SQLite assertions
+PASS php tests/student_overview_test.php --local-db — 43 MariaDB assertions
+
+All configured commands completed successfully.
+Local runtime: PHP 8.3 and MariaDB. Remote exact-head PHP 8.1 CI remains a separate gate.
+Detailed command output is retained privately and is not included in this summary.

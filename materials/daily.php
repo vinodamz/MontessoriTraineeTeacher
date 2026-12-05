@@ -185,54 +185,36 @@ if (duty_tables_ready()) {
     }
 }
 
+$bodyClass = 'page-materials-check';
 $pageTitle = 'Daily material check — ' . mm_daily_date_label($today);
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<style>
-.mmd2-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem; margin-bottom: 1rem; }
-.mmd2-tile  { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: .6rem .8rem; }
-.mmd2-tile .v { font-size: 1.4rem; font-weight: 700; display: block; }
-.mmd2-tile .l { color: #777; font-size: .78rem; }
-.mm-list  { display: flex; flex-direction: column; }
-.mm-item  { padding: .6rem .2rem; border-bottom: 1px solid #eee; }
-.mm-item:last-child { border-bottom: 0; }
-.mm-top   { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: .35rem; }
-.mm-thumb { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 8px; overflow: hidden;
-            border: 1px solid #ddd; display: flex; align-items: center; justify-content: center;
-            background: #f4f4f0; text-decoration: none; }
-.mm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.mm-name  { flex: 1 1 12rem; }
-.mm-status { display: inline-flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
-.mm-controls { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
-.mm-controls .mm-cond { flex: 1 1 11rem; max-width: 16rem; }
-.mm-controls .mm-note { flex: 2 1 14rem; }
-.mm-upmsg:empty { display: none; }
-.mm-upbar { display: block; max-width: 20rem; height: 8px; border-radius: 5px; background: #eee; overflow: hidden; margin-top: .25rem; }
-.mm-upbar i { display: block; height: 100%; background: #2d6ba0; }
-.mm-pending { position: relative; width: 44px; height: 44px; border-radius: 8px; overflow: hidden;
-              border: 2px solid #e0a020; display: inline-flex; align-items: center; justify-content: center;
-              background: #fff8e6; font-size: 1.1rem; }
-.mm-pending img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
-@media (pointer: coarse), (max-width: 640px) {
-    .mm-controls .mm-cond, .mm-controls .mm-note { min-height: 44px; font-size: 1rem; }
-    .mm-snap { min-height: 44px; min-width: 48px; }
-    .mm-item { padding: .75rem .1rem; }
-}
-</style>
+<div class="material-daily">
 
-<div class="page-head">
+<div class="page-head mm-page-head">
+    <a class="mm-back" href="/today.php" aria-label="Back to Today"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
     <div>
-        <h1>Daily material check</h1>
-        <p class="muted">
-            <strong><?= e(mm_daily_date_label($today)) ?></strong> ·
-            <span id="mmProgress"><?= (int)$summary['checked'] ?>/<?= (int)$summary['total_active'] ?> checked today</span>
-            · blank again tomorrow
-        </p>
+        <h1>Materials check</h1>
+        <p class="muted"><time datetime="<?= e($today) ?>"><?= e(date('D, j M')) ?></time> · <span id="mmProgress"><?= (int)$summary['checked'] ?>/<?= (int)$summary['total_active'] ?> checked today</span></p>
     </div>
-    <div class="head-actions">
+</div>
+<details class="mm-tools" id="mmTools">
+    <summary><span><strong>Shelf, search and tools</strong><span class="mm-filter-summary"><?= e($loc !== '' ? $loc : 'All shelves') ?><?= $q !== '' ? ' · Search: ' . e($q) : '' ?></span></span><span aria-hidden="true">⌄</span></summary>
+<form class="filters no-print" method="get" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem;">
+    <input type="search" name="q" aria-label="Search materials" placeholder="Search material…" value="<?= e($q) ?>">
+    <select name="loc" aria-label="Shelf">
+        <option value="">All shelves</option>
+        <?php foreach ($locations as $l): ?>
+            <option value="<?= e($l) ?>" <?= $l === $loc ? 'selected' : '' ?>><?= e($l) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <button class="btn">Filter</button>
+    <a class="btn btn-ghost" href="daily.php">Reset</a>
+</form>
+    <nav class="head-actions" aria-label="Materials tools">
         <?php if ($isAdmin): ?>
-            <a class="btn btn-primary" href="/duties/admin.php?view=edit&amp;preset=materials_check">Assign someone</a>
+            <a class="btn" href="/duties/admin.php?view=edit&amp;preset=materials_check">Assign someone</a>
         <?php endif; ?>
         <?php if ($canMonthly): ?>
             <a class="btn btn-ghost" href="daily_history.php">Audit history</a>
@@ -240,9 +222,8 @@ require __DIR__ . '/../includes/header.php';
             <a class="btn btn-ghost" href="index.php">Monthly board</a>
         <?php endif; ?>
         <a class="btn btn-ghost" href="/duties/index.php">My duties</a>
-    </div>
-</div>
-
+    </nav>
+<details class="mm-overview"><summary>Overview and assignments</summary>
 <?php if ($isAdmin): ?>
 <div class="card" style="margin-bottom:1rem;">
     <?php if ($assigned): ?>
@@ -271,21 +252,18 @@ require __DIR__ . '/../includes/header.php';
     <div class="mmd2-tile"><span class="v"><?= (int)$summary['notes_count'] ?></span><span class="l">Notes logged</span></div>
 </div>
 
-<form class="filters no-print" method="get" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem;">
-    <input type="search" name="q" placeholder="Search material…" value="<?= e($q) ?>">
-    <select name="loc">
-        <option value="">All shelves</option>
-        <?php foreach ($locations as $l): ?>
-            <option value="<?= e($l) ?>" <?= $l === $loc ? 'selected' : '' ?>><?= e($l) ?></option>
-        <?php endforeach; ?>
-    </select>
-    <button class="btn">Filter</button>
-    <a class="btn btn-ghost" href="daily.php">Reset</a>
-</form>
+</details>
+</details>
 
 <?php if (!$materials): ?>
     <div class="empty"><p>No materials match. <a href="daily.php">Clear filters</a>.</p></div>
 <?php else: ?>
+
+<div class="mm-walk-toolbar" id="mmWalkToolbar" hidden>
+    <div><strong id="mmWalkPosition">One material at a time</strong><span id="mmWalkProgressText" class="muted small"></span></div>
+    <button class="btn" type="button" id="mmWalkToggle">Show full sheet</button>
+    <progress id="mmWalkProgress" value="0" max="1" aria-label="Materials checked in this view"></progress>
+</div>
 
 <form method="post" id="bulkForm" autocomplete="off">
     <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
@@ -295,7 +273,7 @@ require __DIR__ . '/../includes/header.php';
         $shelfMarked = 0;
         foreach ($items as $it) if ($it['condition_code'] !== null) $shelfMarked++;
     ?>
-    <section class="card" style="margin-bottom:1rem;">
+    <section class="card mm-shelf" style="margin-bottom:1rem;">
         <div class="card-head" style="display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap;">
             <h2 style="margin:0;"><?= e($location) ?>
                 <span class="muted small">· <?= $shelfMarked ?>/<?= count($items) ?> checked</span></h2>
@@ -315,7 +293,7 @@ require __DIR__ . '/../includes/header.php';
                 $photo = $latest[$mid]['photo'] ?? null;
                 $video = $latest[$mid]['video'] ?? null;
             ?>
-            <div class="mm-item" id="m<?= $mid ?>" data-id="<?= $mid ?>" data-saved="<?= e((string)$m['condition_code']) ?>">
+            <div class="mm-item" id="m<?= $mid ?>" data-id="<?= $mid ?>" data-saved="<?= e((string)$m['condition_code']) ?>" data-location="<?= e($location) ?>">
                 <div class="mm-top">
                     <?php if ($photo): ?>
                         <a class="mm-thumb" href="/materials/media.php?id=<?= (int)$photo['id'] ?>&amp;daily=1" target="_blank" rel="noopener">
@@ -324,7 +302,7 @@ require __DIR__ . '/../includes/header.php';
                     <?php elseif ($video): ?>
                         <span class="mm-thumb" title="Video attached">🎥</span>
                     <?php endif; ?>
-                    <strong class="mm-name"><?= e($m['name']) ?></strong>
+                    <strong class="mm-name" tabindex="-1"><?= e($m['name']) ?></strong>
                     <span class="pill small mm-media-pill" <?= $nMedia > 0 ? '' : 'hidden' ?>>📎 <span class="mm-media-n"><?= $nMedia ?></span></span>
                     <span class="mm-status muted small">
                         <?php if ($marked): ?>
@@ -335,21 +313,24 @@ require __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                     </span>
                 </div>
+                <div class="mm-quick-conditions" hidden>
+                    <?php foreach (['good', 'minor', 'broken', 'missing'] as $quickCode): ?><button type="button" class="btn mm-condition-choice mm-condition-<?= e(mm_condition_tone($quickCode)) ?>" data-mm-condition="<?= e($quickCode) ?>" aria-pressed="<?= $m['condition_code'] === $quickCode ? 'true' : 'false' ?>"><?= e(mm_condition_label($quickCode)) ?></button><?php endforeach; ?>
+                </div>
                 <div class="mm-controls">
-                    <select name="cond[<?= $mid ?>]" class="mm-cond">
+                    <select name="cond[<?= $mid ?>]" class="mm-cond" aria-label="Condition of <?= e($m['name']) ?>">
                         <option value="">— condition —</option>
                         <?php foreach (mm_conditions() as $code => $meta): ?>
                             <option value="<?= e($code) ?>" <?= $m['condition_code'] === $code ? 'selected' : '' ?>><?= e($meta['label']) ?></option>
                         <?php endforeach; ?>
                     </select>
                     <input type="text" class="mm-note" name="notes[<?= $mid ?>]" maxlength="500"
-                           placeholder="Comment (optional)" value="<?= e((string)($m['notes'] ?? '')) ?>">
-                    <button type="button" class="btn btn-ghost mm-snap" data-kind="photo" title="Take a photo">📷</button>
-                    <button type="button" class="btn btn-ghost mm-snap" data-kind="video" title="Record a video">🎥</button>
+                           aria-label="Note for <?= e($m['name']) ?>" placeholder="Add a note (optional)" value="<?= e((string)($m['notes'] ?? '')) ?>">
+                    <button type="button" class="btn btn-ghost mm-snap" data-kind="photo" aria-label="Add photo of <?= e($m['name']) ?>" title="Take a photo">Add photo</button>
+                    <button type="button" class="btn btn-ghost mm-snap" data-kind="video" aria-label="Add video of <?= e($m['name']) ?>" title="Record a video">Video</button>
                     <input type="file" class="mm-cam mm-cam-photo" accept="image/*" capture="environment" hidden>
                     <input type="file" class="mm-cam mm-cam-video" accept="video/*" capture="environment" hidden>
                     <input type="file" class="mm-file" accept="image/*,video/*" hidden>
-                    <button type="button" class="btn btn-ghost mm-gallery" title="Upload from gallery">🖼</button>
+                    <button type="button" class="btn btn-ghost mm-gallery" aria-label="Upload media for <?= e($m['name']) ?>" title="Upload from gallery">Gallery</button>
                 </div>
                 <div class="mm-upmsg muted small"></div>
             </div>
@@ -358,9 +339,9 @@ require __DIR__ . '/../includes/header.php';
     </section>
     <?php endforeach; ?>
 
-    <div class="no-print" style="position:sticky; bottom:0; background:var(--card-bg, #fff); border-top:2px solid #ddd; padding:.6rem .8rem; display:flex; gap:.7rem; align-items:center; z-index:50;">
+    <div class="no-print mm-sheet-save" style="position:sticky; bottom:0; background:var(--card-bg, #fff); border-top:2px solid #ddd; padding:.6rem .8rem; display:flex; gap:.7rem; align-items:center; z-index:50;">
         <button class="btn btn-primary" type="submit">Save today's check</button>
-        <span id="pendingCount" class="muted small">Changes save as you mark them.</span>
+        <span id="pendingCount" class="muted small">Use Save today's check to save your changes.</span>
         <span id="uploadCount" class="small" style="color:#2d6ba0;"></span>
     </div>
 </form>
@@ -372,6 +353,106 @@ require __DIR__ . '/../includes/header.php';
 
 <script>window.MM_DAILY = { uploadLimit: <?= mm_effective_upload_limit() ?> };</script>
 <script src="/assets/js/materials-daily.js?v=<?= e(asset_version()) ?>"></script>
+<div class="mm-walk-navigation" id="mmWalkNavigation" hidden>
+    <div class="mm-walk-upnext"><span class="mm-walk-eyebrow">Up next</span><div id="mmWalkUpcoming"></div></div>
+    <p id="mmWalkMessage" class="muted small" role="status" aria-live="polite"></p>
+    <div class="mm-walk-actions">
+        <button class="btn" type="button" id="mmWalkPrevious">Previous</button>
+        <button class="btn mm-rest-good" type="submit" form="goodForm" name="scope" id="mmWalkGood">Rest are good</button>
+        <button class="btn btn-primary" type="button" id="mmWalkNext">Next item</button>
+    </div>
+    <p class="muted small" id="mmWalkScope"></p>
+</div>
+<script>
+(() => {
+    const form = document.getElementById('bulkForm');
+    if (!form || !window.fetch || !window.MutationObserver) return;
+    const items = Array.from(form.querySelectorAll('.mm-item'));
+    if (!items.length) return;
+    const shelves = Array.from(form.querySelectorAll('.mm-shelf'));
+    const toolbar = document.getElementById('mmWalkToolbar');
+    const navigation = document.getElementById('mmWalkNavigation');
+    const toggle = document.getElementById('mmWalkToggle');
+    const previous = document.getElementById('mmWalkPrevious');
+    const next = document.getElementById('mmWalkNext');
+    const good = document.getElementById('mmWalkGood');
+    const message = document.getElementById('mmWalkMessage');
+    const upcoming = document.getElementById('mmWalkUpcoming');
+    let walking = true;
+    let current = Math.max(0, items.findIndex(item => !item.dataset.saved));
+    const state = item => JSON.stringify({c: item.querySelector('.mm-cond').value, t: item.querySelector('.mm-note').value});
+    const confirmed = item => state(item) === item.dataset.lastSaved;
+    function refresh() {
+        const checked = items.filter(item => item.dataset.saved !== '').length;
+        document.getElementById('mmWalkProgress').max = items.length;
+        document.getElementById('mmWalkProgress').value = checked;
+        document.getElementById('mmWalkProgressText').textContent = checked + ' of ' + items.length + ' checked in this view';
+        items.forEach(item => item.querySelectorAll('[data-mm-condition]').forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.mmCondition === item.querySelector('.mm-cond').value));
+        }));
+    }
+    function show(focus = false) {
+        form.classList.toggle('mm-walking', walking);
+        items.forEach((item, index) => {
+            item.hidden = walking && index !== current;
+            item.querySelector('.mm-quick-conditions').hidden = !walking;
+        });
+        shelves.forEach(shelf => { shelf.hidden = walking && !shelf.contains(items[current]); });
+        navigation.hidden = !walking;
+        toggle.textContent = walking ? 'Show full sheet' : 'Check one at a time';
+        document.getElementById('mmWalkPosition').textContent = walking ? 'Material ' + (current + 1) + ' of ' + items.length : 'Full materials sheet';
+        previous.disabled = current === 0;
+        next.textContent = current === items.length - 1 ? 'Review sheet' : 'Next item';
+        good.value = items[current].dataset.location;
+        document.getElementById('mmWalkScope').textContent = 'Rest are good marks every unchecked material on ' + (good.value || 'all shelves') + ', including any hidden by search.';
+        upcoming.replaceChildren();
+        items.slice(current + 1, current + 4).forEach((item, offset) => {
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'btn';
+            button.textContent = item.querySelector('.mm-name').textContent;
+            button.addEventListener('click', () => move(current + offset + 1));
+            upcoming.append(button);
+        });
+        if (!upcoming.children.length) upcoming.textContent = 'Last material in this view';
+        refresh();
+        if (focus) items[current].querySelector('.mm-name').focus();
+    }
+    function move(index) {
+        if (!confirmed(items[current])) {
+            message.textContent = 'Wait for this change to save before moving on. If it failed, use Retry on this item.';
+            return;
+        }
+        message.textContent = '';
+        current = index; show(true);
+    }
+    items.forEach(item => item.querySelectorAll('[data-mm-condition]').forEach(button => button.addEventListener('click', () => {
+        const select = item.querySelector('.mm-cond');
+        select.value = button.dataset.mmCondition;
+        select.dispatchEvent(new Event('change', {bubbles: true}));
+        refresh();
+    })));
+    previous.addEventListener('click', () => move(Math.max(0, current - 1)));
+    next.addEventListener('click', () => {
+        if (current < items.length - 1) move(current + 1);
+        else { walking = false; show(); }
+    });
+    toggle.addEventListener('click', () => { walking = !walking; show(); });
+    good.addEventListener('click', event => {
+        if (items.some(item => !confirmed(item))) {
+            event.preventDefault();
+            message.textContent = 'Wait for your changes to save before marking the rest good. Check the full sheet for any Retry message.';
+        } else if (!window.confirm('Mark every still-unchecked material on ' + (good.value || 'all shelves') + ' as Good? This includes materials hidden by search.')) {
+            event.preventDefault();
+        }
+    });
+    new MutationObserver(refresh).observe(form, {subtree: true, attributes: true, attributeFilter: ['data-saved', 'data-last-saved']});
+    form.addEventListener('change', refresh);
+    toolbar.hidden = false;
+    show();
+})();
+</script>
+
 <?php endif; ?>
 
+</div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

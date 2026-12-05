@@ -6,8 +6,8 @@
  *                                     pre-filled with today's marks (if any).
  *   POST                            → bulk upsert per-student status + notes.
  *
- * Default: today's date, all grades. Teachers see only their own students;
- * admins/students-module users see everyone.
+ * Default: today's date and a teacher's own class. An explicit grade or All
+ * scope still lets admins/Students-module users cover another class.
  */
 declare(strict_types=1);
 
@@ -94,15 +94,21 @@ if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) $date = $today;
 $grade = $_GET['grade'] ?? '';
 if (!in_array($grade, $VALID_GRADES, true)) $grade = '';
 
-// Load active students, scoped to teacher if they're not admin/students-module.
+// The default is a view choice, never a new permission. Explicit covering
+// links (?grade=...) retain the existing Students/admin scope. Restricted
+// teachers stay within their own class even if they request scope=all.
 $canSeeAll = $user['role'] === 'admin' || user_has_module($user, 'students');
+$requestedScope = (string)($_GET['scope'] ?? '');
+$ownClass = !$canSeeAll || $requestedScope === 'own'
+    || ($user['role'] === 'teacher' && $requestedScope !== 'all' && !array_key_exists('grade', $_GET));
+$scope = $ownClass ? 'own' : 'all';
 $where  = ['COALESCE(s.is_active, 1) = 1'];
 $params = [];
 if ($grade !== '') {
     $where[] = 's.grade = :grade';
     $params[':grade'] = $grade;
 }
-if (!$canSeeAll) {
+if ($ownClass) {
     $where[] = 's.teacher_id = :uid';
     $params[':uid'] = $user['id'];
 }
@@ -135,123 +141,106 @@ $d  = new DateTime($date);
 $prevDate = (clone $d)->modify('-1 day')->format('Y-m-d');
 $nextDate = (clone $d)->modify('+1 day')->format('Y-m-d');
 $niceDate = $d->format('l, j M Y');
+$scopeTitle = $ownClass ? 'My class' : ($grade !== '' ? $grade : 'All classes');
+$attendanceUrl = static fn(string $day): string => '/students/attendance.php?' . http_build_query(['date' => $day, 'scope' => $scope, 'grade' => $grade]);
+$noteCount = count(array_filter($students, static fn(array $child): bool => trim((string)($child['notes'] ?? '')) !== ''));
 
 $pageTitle = 'Attendance — ' . $niceDate;
+$bodyClass = 'page-attendance';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="page-head">
-    <div>
-        <h1>Attendance</h1>
-        <p class="muted"><strong><?= e($niceDate) ?></strong>
-            · <?= count($students) ?> student<?= count($students) === 1 ? '' : 's' ?> shown
-            <?php foreach ($counts as $key => $n): if ($n): ?>
-                · <span class="pill att-pill att-<?= e($key) ?>"><?= e(ucfirst($key)) ?> <?= $n ?></span>
-            <?php endif; endforeach; ?>
-        </p>
-    </div>
-    <div class="actionbar">
-        <a class="btn btn-ghost" href="/students/index.php">← Students</a>
-    </div>
-</div>
-
-<form method="get" class="filter-row card">
-    <div class="field">
-        <label for="date">Date</label>
-        <input id="date" type="date" name="date" value="<?= e($date) ?>" max="<?= e($today) ?>">
-    </div>
-    <div class="field">
-        <label for="grade">Grade</label>
-        <select id="grade" name="grade">
-            <option value="">All grades</option>
-            <?php foreach ($VALID_GRADES as $g): ?>
-                <option value="<?= e($g) ?>" <?= $grade === $g ? 'selected' : '' ?>><?= e($g) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-    <div class="actions">
-        <button class="btn btn-primary" type="submit">Show</button>
-        <a class="btn btn-ghost" href="/students/attendance.php?date=<?= e($prevDate) ?><?= $grade !== '' ? '&grade=' . e($grade) : '' ?>">‹ Prev day</a>
-        <a class="btn btn-ghost" href="/students/attendance.php?date=<?= e($nextDate) ?><?= $grade !== '' ? '&grade=' . e($grade) : '' ?>">Next day ›</a>
-        <a class="btn btn-ghost" href="/students/attendance.php<?= $grade !== '' ? '?grade=' . e($grade) : '' ?>">Today</a>
-    </div>
-</form>
-
-<?php if (!$students): ?>
-    <div class="empty"><p>No active students matching this filter.</p></div>
-<?php else: ?>
-<form method="post" class="card">
-    <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
-    <input type="hidden" name="date"  value="<?= e($date) ?>">
-    <input type="hidden" name="grade" value="<?= e($grade) ?>">
-
-    <div class="att-actionbar">
-        <button class="btn" type="button" data-att-all="present">All present</button>
-        <button class="btn" type="button" data-att-all="holiday">All holiday</button>
-        <span class="muted small">Pick a status per student. "Unmarked" rows are saved as the picked status — leave them as Present if everyone showed up.</span>
+<div class="attendance-workspace">
+    <div class="classroom-page-heading">
+        <a class="classroom-back" href="/today.php" aria-label="Back to Today">‹</a>
+        <div><h1><?= e($scopeTitle) ?></h1><p><?= e($d->format('l, j M')) ?> · <span class="attendance-tap-hint">Class attendance</span></p></div>
+        <a class="btn attendance-filter-link" href="#attendance-filters" data-att-filter-open><?= $canSeeAll ? 'Covering?' : 'Date / grade' ?></a>
     </div>
 
-    <ul class="att-grid">
-        <?php foreach ($students as $s):
-            $sid    = (int)$s['id'];
-            $status = $s['status'] ?? 'present';
-            $full   = trim($s['first_name'] . ' ' . $s['last_name']);
-        ?>
-            <li class="att-row" style="--card: <?= e(user_color($sid)) ?>;">
-                <div class="att-who">
-                    <span class="student-avatar"><?= e(user_initials($full)) ?></span>
-                    <div>
-                        <div class="att-name"><a href="/students/view.php?id=<?= $sid ?>"><?= e($full) ?></a></div>
-                        <div class="muted small">
-                            <span class="<?= e(grade_badge_class($s['grade'])) ?>"><?= e($s['grade']) ?></span>
-                            <?php if (!empty($s['teacher_name'])): ?> · <?= e($s['teacher_name']) ?><?php endif; ?>
-                            <?php if (!empty($s['marked_at'])): ?> · last saved <?= e(substr((string)$s['marked_at'], 0, 16)) ?><?php endif; ?>
-                        </div>
-                    </div>
-                </div>
-                <div class="att-status">
-                    <?php foreach ($VALID_STATUSES as $st): ?>
-                        <label class="att-opt att-<?= e($st) ?> <?= $status === $st ? 'is-on' : '' ?>">
-                            <input type="radio" name="mark[<?= $sid ?>][status]" value="<?= e($st) ?>" <?= $status === $st ? 'checked' : '' ?>>
-                            <?= e(ucfirst($st)) ?>
-                        </label>
-                    <?php endforeach; ?>
-                </div>
-                <details class="att-notes"<?= trim((string)($s['notes'] ?? '')) !== '' ? ' open' : '' ?>>
-                    <summary>Add a note</summary>
-                    <input type="text" name="mark[<?= $sid ?>][notes]" maxlength="255" placeholder="Note for <?= e($s['first_name']) ?> (optional)" aria-label="Note for <?= e($full) ?>" value="<?= e($s['notes'] ?? '') ?>">
-                </details>
+    <details class="attendance-filters" id="attendance-filters">
+        <summary>Class and date <span><?= e($date) ?> · <?= count($students) ?> children</span></summary>
+        <form method="get" class="attendance-filter-form">
+            <div class="field"><label for="date">Date</label><input id="date" type="date" name="date" value="<?= e($date) ?>" max="<?= e($today) ?>"></div>
+            <?php if ($canSeeAll): ?><div class="field"><label for="attendance-scope">Children</label><select name="scope" id="attendance-scope"><option value="own"<?= $ownClass ? ' selected' : '' ?>>My assigned class</option><option value="all"<?= !$ownClass ? ' selected' : '' ?>>All permitted classes</option></select></div><?php else: ?><input type="hidden" name="scope" value="own"><?php endif; ?>
+            <div class="field"><label for="grade">Grade</label><select id="grade" name="grade"><option value="">All grades</option><?php foreach ($VALID_GRADES as $g): ?><option value="<?= e($g) ?>"<?= $grade === $g ? ' selected' : '' ?>><?= e($g) ?></option><?php endforeach; ?></select></div>
+            <button class="btn" type="submit">Show class</button>
+            <div class="attendance-date-links"><a class="btn btn-ghost" href="<?= e($attendanceUrl($prevDate)) ?>">‹ Previous day</a><a class="btn btn-ghost" href="<?= e($attendanceUrl($today)) ?>">Today</a><a class="btn btn-ghost" href="<?= e($attendanceUrl($nextDate)) ?>">Next day ›</a></div>
+        </form>
+    </details>
+
+    <?php if (!$students): ?>
+    <div class="classroom-empty"><h2>No children in this view</h2><p><?= $ownClass ? 'No active students match your assigned class and grade.' : 'No active students match this class and grade.' ?></p><?php if ($canSeeAll && $ownClass): ?><a class="btn" href="/students/attendance.php?scope=all">Choose another class</a><?php endif; ?></div>
+    <?php else: ?>
+    <form method="post" id="attendanceForm">
+        <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="date" value="<?= e($date) ?>"><input type="hidden" name="grade" value="<?= e($grade) ?>"><input type="hidden" name="return_to" value="<?= e($attendanceUrl($date)) ?>">
+        <div class="attendance-summary" aria-label="Attendance counts" aria-live="polite">
+            <?php foreach (['present' => 'Present', 'absent' => 'Absent', 'late' => 'Late', 'unmarked' => 'To mark'] as $statusKey => $label): ?><div class="attendance-count attendance-state-<?= e($statusKey) ?>"><strong data-att-count="<?= e($statusKey) ?>"><?= $counts[$statusKey] ?></strong><span><?= e($label) ?></span></div><?php endforeach; ?>
+        </div>
+        <p class="attendance-other-counts"><span data-att-count="excused"><?= $counts['excused'] ?></span> excused · <span data-att-count="holiday"><?= $counts['holiday'] ?></span> holiday</p>
+        <div class="attendance-bulk" hidden><button class="btn" type="button" data-att-remaining="present">Everyone else is present</button><button class="btn" type="button" data-att-all="holiday">Holiday</button></div>
+        <p class="attendance-save-help" id="attendance-save-help">Marks are saved together. Children left unmarked will be saved as Present.</p>
+        <ul class="attendance-tiles">
+            <?php foreach ($students as $child): $sid = (int)$child['id']; $full = trim($child['first_name'] . ' ' . $child['last_name']); $savedStatus = $child['status'] ?: 'unmarked'; ?>
+            <li class="attendance-tile attendance-state-<?= e($savedStatus) ?>" data-child-id="<?= $sid ?>" data-child-name="<?= e($full) ?>" data-status="<?= e($savedStatus) ?>" style="--card:<?= e(user_color($sid)) ?>">
+                <button type="button" class="attendance-cycle" data-att-cycle hidden aria-label="<?= e($full . ', ' . ($savedStatus === 'unmarked' ? 'To mark' : ucfirst($savedStatus)) . '. Change attendance status.') ?>"><span class="student-avatar"><?= e(user_initials($full)) ?></span><strong><?= e($full) ?></strong><span class="attendance-status-word" data-att-word><?= e($savedStatus === 'unmarked' ? 'To mark' : ucfirst($savedStatus)) ?></span></button>
+                <div class="attendance-static"><span class="student-avatar"><?= e(user_initials($full)) ?></span><strong><?= e($full) ?></strong><span class="attendance-status-word"><?= e($savedStatus === 'unmarked' ? 'To mark' : ucfirst($savedStatus)) ?></span></div>
             </li>
-        <?php endforeach; ?>
-    </ul>
-
-    <div class="actions att-savebar">
-        <button class="btn btn-primary" type="submit">Save attendance</button>
-    </div>
-</form>
-
+            <?php endforeach; ?>
+        </ul>
+        <details class="attendance-notes" id="attendance-notes" open>
+            <summary>Individual status and notes <span><?= $noteCount ?> <?= $noteCount === 1 ? 'note' : 'notes' ?></span></summary>
+            <div class="attendance-note-list">
+                <?php foreach ($students as $child): $sid = (int)$child['id']; $full = trim($child['first_name'] . ' ' . $child['last_name']); $pickedStatus = $child['status'] ?? 'present'; ?>
+                <div class="attendance-note-row">
+                    <div><a href="/students/view.php?id=<?= $sid ?>"><?= e($full) ?></a><small><?= e($child['grade']) ?><?= !empty($child['teacher_name']) ? ' · ' . e($child['teacher_name']) : '' ?><?php if (!empty($child['marked_at'])): ?> · last saved <?= e(substr((string)$child['marked_at'], 0, 16)) ?><?php endif; ?></small></div>
+                    <label for="attendance-status-<?= $sid ?>">Status<select id="attendance-status-<?= $sid ?>" name="mark[<?= $sid ?>][status]" data-att-select="<?= $sid ?>"><?php foreach ($VALID_STATUSES as $st): ?><option value="<?= e($st) ?>"<?= $pickedStatus === $st ? ' selected' : '' ?>><?= e(ucfirst($st)) ?></option><?php endforeach; ?></select></label>
+                    <label for="attendance-note-<?= $sid ?>">Note (optional)<input id="attendance-note-<?= $sid ?>" type="text" name="mark[<?= $sid ?>][notes]" maxlength="255" placeholder="Note for <?= e($child['first_name']) ?>" value="<?= e($child['notes'] ?? '') ?>"></label>
+                </div>
+                <?php endforeach; ?>
+            </div>
+        </details>
+        <div class="attendance-savebar"><button class="btn btn-primary" type="submit" aria-describedby="attendance-save-help">Save attendance <span data-att-save-count><?= $counts['unmarked'] ? '· ' . $counts['unmarked'] . ' default to Present' : '' ?></span></button></div>
+    </form>
+    <?php endif; ?>
+</div>
 <script>
 (() => {
-    // Highlight the picked status, and let "All present" / "All holiday"
-    // bulk-select everyone in one click.
-    document.querySelectorAll('.att-row').forEach(row => {
-        row.addEventListener('change', e => {
-            if (e.target.matches('input[type=radio]')) {
-                row.querySelectorAll('.att-opt').forEach(l => l.classList.toggle('is-on', l.querySelector('input').checked));
-            }
-        });
+    const filters = document.getElementById('attendance-filters');
+    document.querySelectorAll('[data-att-filter-open]').forEach(link => link.addEventListener('click', () => { filters.open = true; }));
+    if (location.hash === '#attendance-filters') filters.open = true;
+    const form = document.getElementById('attendanceForm');
+    if (!form) return;
+    const states = ['present', 'absent', 'late', 'excused', 'holiday'];
+    const tiles = Array.from(form.querySelectorAll('[data-child-id]'));
+    const labels = {present:'Present', absent:'Absent', late:'Late', excused:'Excused', holiday:'Holiday', unmarked:'To mark'};
+    function refreshCounts() {
+        const counts = {present:0, absent:0, late:0, excused:0, holiday:0, unmarked:0};
+        tiles.forEach(tile => counts[tile.dataset.status]++);
+        Object.entries(counts).forEach(([key, value]) => { form.querySelector('[data-att-count="' + key + '"]').textContent = value; });
+        form.querySelector('[data-att-save-count]').textContent = counts.unmarked ? '· ' + counts.unmarked + ' default to Present' : '';
+    }
+    function setStatus(tile, status) {
+        const field = document.getElementById('attendance-status-' + tile.dataset.childId);
+        field.value = status;
+        tile.classList.remove('attendance-state-' + tile.dataset.status);
+        tile.dataset.status = status;
+        tile.classList.add('attendance-state-' + status);
+        tile.querySelector('[data-att-word]').textContent = labels[status];
+        tile.querySelector('[data-att-cycle]').setAttribute('aria-label', tile.dataset.childName + ', ' + labels[status] + '. Change attendance status.');
+        refreshCounts();
+    }
+    tiles.forEach(tile => {
+        const button = tile.querySelector('[data-att-cycle]');
+        button.hidden = false;
+        tile.querySelector('.attendance-static').hidden = true;
+        button.addEventListener('click', () => setStatus(tile, states[(states.indexOf(tile.dataset.status) + 1) % states.length]));
+        document.getElementById('attendance-status-' + tile.dataset.childId).addEventListener('change', event => setStatus(tile, event.target.value));
     });
-    document.querySelectorAll('[data-att-all]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const target = btn.dataset.attAll;
-            document.querySelectorAll('.att-row').forEach(row => {
-                const radio = row.querySelector(`input[type=radio][value="${target}"]`);
-                if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
-            });
-        });
-    });
+    form.querySelector('.attendance-bulk').hidden = false;
+    form.querySelector('[data-att-remaining]').addEventListener('click', () => tiles.filter(tile => tile.dataset.status === 'unmarked').forEach(tile => setStatus(tile, 'present')));
+    form.querySelector('[data-att-all]').addEventListener('click', () => tiles.forEach(tile => setStatus(tile, 'holiday')));
+    document.getElementById('attendance-notes').open = false;
+    document.querySelector('.attendance-tap-hint').textContent = 'Tap a child to change';
 })();
 </script>
-<?php endif; ?>
-
 <?php require __DIR__ . '/../includes/footer.php'; ?>

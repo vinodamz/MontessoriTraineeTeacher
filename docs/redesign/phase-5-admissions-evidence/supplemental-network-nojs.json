@@ -1,0 +1,120 @@
+[
+  {
+    "test": "charts-with-CDNs-blocked",
+    "version": "before",
+    "pass": true,
+    "blockedHosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "state": {
+      "version": null,
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"
+      ],
+      "canvases": [
+        {
+          "id": "chart-funnel",
+          "width": 300,
+          "height": 150,
+          "instance": false,
+          "painted": false
+        },
+        {
+          "id": "chart-trend",
+          "width": 300,
+          "height": 150,
+          "instance": false,
+          "painted": false
+        },
+        {
+          "id": "chart-sources",
+          "width": 300,
+          "height": 150,
+          "instance": false,
+          "painted": false
+        },
+        {
+          "id": "chart-lost",
+          "width": 300,
+          "height": 150,
+          "instance": false,
+          "painted": false
+        }
+      ],
+      "overflow": false
+    },
+    "errors": [],
+    "chartResponses": []
+  },
+  {
+    "test": "charts-with-CDNs-blocked",
+    "version": "after",
+    "pass": true,
+    "blockedHosts": [],
+    "state": {
+      "version": "4.4.3",
+      "scripts": [
+        "http://127.0.0.1:3000/assets/vendor/chart.js-4.4.3/chart.umd.min.js"
+      ],
+      "canvases": [
+        {
+          "id": "chart-funnel",
+          "width": 1020,
+          "height": 320,
+          "instance": true,
+          "painted": true
+        },
+        {
+          "id": "chart-trend",
+          "width": 1020,
+          "height": 240,
+          "instance": true,
+          "painted": true
+        },
+        {
+          "id": "chart-sources",
+          "width": 481,
+          "height": 240,
+          "instance": true,
+          "painted": true
+        },
+        {
+          "id": "chart-lost",
+          "width": 481,
+          "height": 240,
+          "instance": true,
+          "painted": true
+        }
+      ],
+      "overflow": false
+    },
+    "errors": [],
+    "chartResponses": [
+      {
+        "path": "/assets/vendor/chart.js-4.4.3/chart.umd.min.js",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test": "native-GET-lead-filters-without-JS",
+    "pass": true,
+    "ids": [
+      "14"
+    ],
+    "filters": {
+      "campaign": 6,
+      "owner": 13,
+      "priority": "high",
+      "status": "lead"
+    }
+  },
+  {
+    "test": "native-GET-board-search-expands-team-without-JS",
+    "pass": true,
+    "ids": [
+      "5"
+    ],
+    "selectedOwner": "all"
+  }
+]

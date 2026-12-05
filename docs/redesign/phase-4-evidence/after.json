@@ -1,0 +1,514 @@
+[
+  {
+    "role": "teacher",
+    "page": "attendance",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php?scope=own (200)",
+    "state": {
+      "path": "/students/attendance.php?scope=own",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "My class",
+      "text": "\u2039\nMy class\n\nSaturday, 5 Dec \u00b7 Tap a child to change\n\nCovering?\nClass and date\n2026-12-05 \u00b7 3 children\n2\nPresent\n0\nAbsent\n1\nLate\n0\nTo mark\n\n0 excused \u00b7 0 holiday\n\nEveryone else is present\nHoliday\n\nMarks are saved together. Children left unmarked will be saved as Present.\n\nAD\nArun Demo\nPresent\nAD\nAsha Demo\nLate\nMD\nMira Demo\nPresent\nIndividual status and notes 1 note\nSave attendance"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php?scope=own) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-teacher-attendance-390.png"
+  },
+  {
+    "role": "teacher",
+    "page": "attendance",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php?scope=own (200)",
+    "state": {
+      "path": "/students/attendance.php?scope=own",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "My class",
+      "text": "\u2039\nMy class\n\nSaturday, 5 Dec \u00b7 Tap a child to change\n\nCovering?\nClass and date 2026-12-05 \u00b7 3 children\n2\nPresent\n0\nAbsent\n1\nLate\n0\nTo mark\n\n0 excused \u00b7 0 holiday\n\nEveryone else is present\nHoliday\n\nMarks are saved together. Children left unmarked will be saved as Present.\n\nAD\nArun Demo\nPresent\nAD\nAsha Demo\nLate\nMD\nMira Demo\nPresent\nIndividual status and notes 1 note\nSave attendance"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php?scope=own) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-teacher-attendance-1366.png"
+  },
+  {
+    "role": "teacher",
+    "page": "observe",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/assessment/observe.php?student_id=1 (200)",
+    "state": {
+      "path": "/assessment/observe.php?student_id=1",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "New observation",
+      "text": "\u2039\nNew observation\n\nRecord what you noticed today\n\nHistory\nCHILD\nAD\nAsha Demo\nNursery\nChange child\nObservation date\n5 December 2026\n1 \u00b7 CHOOSE AN AREA\nAll areas\nENGLISH\nEVS\nMATHEMATICS\nSENSORIAL\nFind a skill\n\n11 skills shown\n\n2 \u00b7 RECORD WHAT YOU OBSERVED\n\nSelect a level only for skills you actually observed. Add evidence or next steps when useful.\n\nENGLISH\nNaming of common things and talking about pictures\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nSinging rhymes and listening to stories\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nDrawing and art and craft\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing curves and lines\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 1 sounds - c, a, p, t, i, n\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 2 sounds - b, o, g, m, u, s\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 3 sounds - d, l, h, e, f\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 4 sounds - v, k, z, w\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 5 sounds - y, j, x, q\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nIdentifying first/ending/containing sounds in words\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nRecognizing and naming A-Z\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\n0 skills selected\nSelected skills are saved even when filtered from view.\nSave observation"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/assessment/observe.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-teacher-observe-390.png"
+  },
+  {
+    "role": "teacher",
+    "page": "observe",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/assessment/observe.php?student_id=1 (200)",
+    "state": {
+      "path": "/assessment/observe.php?student_id=1",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "New observation",
+      "text": "\u2039\nNew observation\n\nRecord what you noticed today\n\nHistory\nCHILD\nAD\nAsha Demo\nNursery\nChange child\nObservation date\n5 December 2026\n1 \u00b7 CHOOSE AN AREA\nAll areas\nENGLISH\nEVS\nMATHEMATICS\nSENSORIAL\nFind a skill\n\n11 skills shown\n\n2 \u00b7 RECORD WHAT YOU OBSERVED\n\nSelect a level only for skills you actually observed. Add evidence or next steps when useful.\n\nENGLISH\nNaming of common things and talking about pictures\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nSinging rhymes and listening to stories\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nDrawing and art and craft\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing curves and lines\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 1 sounds - c, a, p, t, i, n\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 2 sounds - b, o, g, m, u, s\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 3 sounds - d, l, h, e, f\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 4 sounds - v, k, z, w\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 5 sounds - y, j, x, q\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nIdentifying first/ending/containing sounds in words\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nRecognizing and naming A-Z\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\n0 skills selected\nSelected skills are saved even when filtered from view.\nSave observation"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/assessment/observe.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-teacher-observe-1366.png"
+  },
+  {
+    "role": "teacher",
+    "page": "materials",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/materials/daily.php (200)",
+    "state": {
+      "path": "/materials/daily.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Materials check",
+      "text": "Materials check\n\nSat, 5 Dec \u00b7 14/147 checked today\n\nShelf, search and tools\nAll shelves\n\u2304\nMaterial 15 of 147\n14 of 147 checked in this view\nShow full sheet\nMaterials kept on the floor \u00b7 0/4 checked\nLength Stairs\nnot checked today\nGood\nMinor damage\nBroken / parts missing\nItem missing\n\u2014 condition \u2014\nGood\nMinor damage\nWear starting\nColour faded\nPeeled off\nMould \u2014 low\nVery high mould affected\nBroken / parts missing\nItem missing\nBad / unusable\nAdd photo\nVideo\nGallery\nChanges save as you mark them.\nUP NEXT\nPink Tower\nColour Gradation wheel\nSolar System\nPrevious\nRest are good\nNext item\n\nRest are good marks every unchecked material on Materials kept on the floor, including any hidden by search."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/materials/daily.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-teacher-materials-390.png"
+  },
+  {
+    "role": "teacher",
+    "page": "materials",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/materials/daily.php (200)",
+    "state": {
+      "path": "/materials/daily.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Materials check",
+      "text": "Materials check\n\nSat, 5 Dec \u00b7 14/147 checked today\n\nShelf, search and tools\nAll shelves\n\u2304\nMaterial 15 of 147\n14 of 147 checked in this view\nShow full sheet\nMaterials kept on the floor \u00b7 0/4 checked\nLength Stairs\nnot checked today\nGood\nMinor damage\nBroken / parts missing\nItem missing\n\u2014 condition \u2014\nGood\nMinor damage\nWear starting\nColour faded\nPeeled off\nMould \u2014 low\nVery high mould affected\nBroken / parts missing\nItem missing\nBad / unusable\nAdd photo\nVideo\nGallery\nChanges save as you mark them.\nUP NEXT\nPink Tower\nColour Gradation wheel\nSolar System\nPrevious\nRest are good\nNext item\n\nRest are good marks every unchecked material on Materials kept on the floor, including any hidden by search."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/materials/daily.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-teacher-materials-1366.png"
+  },
+  {
+    "role": "teacher",
+    "page": "leave",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/staff/leave.php (200)",
+    "state": {
+      "path": "/staff/leave.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "My leave",
+      "text": "My leave\n\n\u2190 Today \u00b7 for QA Teacher\n\n0\ndays\n0 days available today\n\n0 paid leave days used since 5 Dec 2026.\n\nHow leave is counted\nAsk for time off\nLeave type\nCasual\nSick\nEarned\nUnpaid\nOther\nFrom\nChoose a start date\nTo\nChoose an end date\nDay length\nFull day\nFirst half\nSecond half\nHalf day is available for a single date\nChoose your dates\nYour duration and paid / unpaid estimate will appear here.\nEstimate uses your current balance. Final paid days are confirmed at approval and payroll.\nReason (optional)\nSend leave request\nBalance details \u2014 QA Teacher\nMy requests\n\nNo requests yet."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/staff/leave.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-teacher-leave-390.png"
+  },
+  {
+    "role": "teacher",
+    "page": "leave",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/staff/leave.php (200)",
+    "state": {
+      "path": "/staff/leave.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "My leave",
+      "text": "My leave\n\n\u2190 Today \u00b7 for QA Teacher\n\n0\ndays\n0 days available today\n\n0 paid leave days used since 5 Dec 2026.\n\nHow leave is counted\nAsk for time off\nLeave type\nCasual\nSick\nEarned\nUnpaid\nOther\nFrom\nChoose a start date\nTo\nChoose an end date\nDay length\nFull day\nFirst half\nSecond half\nHalf day is available for a single date\nChoose your dates\nYour duration and paid / unpaid estimate will appear here.\nEstimate uses your current balance. Final paid days are confirmed at approval and payroll.\nReason (optional)\nSend leave request\nBalance details \u2014 QA Teacher\nMy requests\n\nNo requests yet."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/staff/leave.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-teacher-leave-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "attendance",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php (200)",
+    "state": {
+      "path": "/students/attendance.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "All classes",
+      "text": "\u2039\nAll classes\n\nSaturday, 5 Dec \u00b7 Tap a child to change\n\nCovering?\nClass and date\n2026-12-05 \u00b7 4 children\n2\nPresent\n0\nAbsent\n1\nLate\n1\nTo mark\n\n0 excused \u00b7 0 holiday\n\nEveryone else is present\nHoliday\n\nMarks are saved together. Children left unmarked will be saved as Present.\n\nAD\nArun Demo\nPresent\nAD\nAsha Demo\nLate\nLR\nLina Restricted\nTo mark\nMD\nMira Demo\nPresent\nIndividual status and notes 1 note\nSave attendance\n\u00b7 1 default to Present"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-attendance-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "attendance",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php (200)",
+    "state": {
+      "path": "/students/attendance.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "All classes",
+      "text": "\u2039\nAll classes\n\nSaturday, 5 Dec \u00b7 Tap a child to change\n\nCovering?\nClass and date 2026-12-05 \u00b7 4 children\n2\nPresent\n0\nAbsent\n1\nLate\n1\nTo mark\n\n0 excused \u00b7 0 holiday\n\nEveryone else is present\nHoliday\n\nMarks are saved together. Children left unmarked will be saved as Present.\n\nAD\nArun Demo\nPresent\nAD\nAsha Demo\nLate\nLR\nLina Restricted\nTo mark\nMD\nMira Demo\nPresent\nIndividual status and notes 1 note\nSave attendance\n\u00b7 1 default to Present"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-attendance-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "observe",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/assessment/observe.php?student_id=1 (200)",
+    "state": {
+      "path": "/assessment/observe.php?student_id=1",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "New observation",
+      "text": "\u2039\nNew observation\n\nRecord what you noticed today\n\nHistory\nCHILD\nAD\nAsha Demo\nNursery\nChange child\nObservation date\n5 December 2026\n1 \u00b7 CHOOSE AN AREA\nAll areas\nENGLISH\nEVS\nMATHEMATICS\nSENSORIAL\nFind a skill\n\n11 skills shown\n\n2 \u00b7 RECORD WHAT YOU OBSERVED\n\nSelect a level only for skills you actually observed. Add evidence or next steps when useful.\n\nENGLISH\nNaming of common things and talking about pictures\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nSinging rhymes and listening to stories\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nDrawing and art and craft\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing curves and lines\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 1 sounds - c, a, p, t, i, n\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 2 sounds - b, o, g, m, u, s\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 3 sounds - d, l, h, e, f\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 4 sounds - v, k, z, w\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 5 sounds - y, j, x, q\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nIdentifying first/ending/containing sounds in words\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nRecognizing and naming A-Z\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\n0 skills selected\nSelected skills are saved even when filtered from view.\nSave observation"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/assessment/observe.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-observe-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "observe",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/assessment/observe.php?student_id=1 (200)",
+    "state": {
+      "path": "/assessment/observe.php?student_id=1",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "New observation",
+      "text": "\u2039\nNew observation\n\nRecord what you noticed today\n\nHistory\nCHILD\nAD\nAsha Demo\nNursery\nChange child\nObservation date\n5 December 2026\n1 \u00b7 CHOOSE AN AREA\nAll areas\nENGLISH\nEVS\nMATHEMATICS\nSENSORIAL\nFind a skill\n\n11 skills shown\n\n2 \u00b7 RECORD WHAT YOU OBSERVED\n\nSelect a level only for skills you actually observed. Add evidence or next steps when useful.\n\nENGLISH\nNaming of common things and talking about pictures\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nSinging rhymes and listening to stories\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nDrawing and art and craft\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing curves and lines\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 1 sounds - c, a, p, t, i, n\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 2 sounds - b, o, g, m, u, s\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 3 sounds - d, l, h, e, f\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 4 sounds - v, k, z, w\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nTracing, identifying and writing Set 5 sounds - y, j, x, q\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nIdentifying first/ending/containing sounds in words\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\nRecognizing and naming A-Z\nObserved level\nNot observed\nM \u00b7 Mastered\nI \u00b7 Independent\nP \u00b7 Progressing\nE \u00b7 Emerging\nN \u00b7 Needs Improvement\nEvidence and next steps optional\n0 skills selected\nSelected skills are saved even when filtered from view.\nSave observation"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/assessment/observe.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-observe-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "materials",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/materials/daily.php (200)",
+    "state": {
+      "path": "/materials/daily.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Materials check",
+      "text": "Materials check\n\nSat, 5 Dec \u00b7 14/147 checked today\n\nShelf, search and tools\nAll shelves\n\u2304\nMaterial 15 of 147\n14 of 147 checked in this view\nShow full sheet\nMaterials kept on the floor \u00b7 0/4 checked\nLength Stairs\nnot checked today\nGood\nMinor damage\nBroken / parts missing\nItem missing\n\u2014 condition \u2014\nGood\nMinor damage\nWear starting\nColour faded\nPeeled off\nMould \u2014 low\nVery high mould affected\nBroken / parts missing\nItem missing\nBad / unusable\nAdd photo\nVideo\nGallery\nChanges save as you mark them.\nUP NEXT\nPink Tower\nColour Gradation wheel\nSolar System\nPrevious\nRest are good\nNext item\n\nRest are good marks every unchecked material on Materials kept on the floor, including any hidden by search."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/materials/daily.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-materials-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "materials",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/materials/daily.php (200)",
+    "state": {
+      "path": "/materials/daily.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Materials check",
+      "text": "Materials check\n\nSat, 5 Dec \u00b7 14/147 checked today\n\nShelf, search and tools\nAll shelves\n\u2304\nMaterial 15 of 147\n14 of 147 checked in this view\nShow full sheet\nMaterials kept on the floor \u00b7 0/4 checked\nLength Stairs\nnot checked today\nGood\nMinor damage\nBroken / parts missing\nItem missing\n\u2014 condition \u2014\nGood\nMinor damage\nWear starting\nColour faded\nPeeled off\nMould \u2014 low\nVery high mould affected\nBroken / parts missing\nItem missing\nBad / unusable\nAdd photo\nVideo\nGallery\nChanges save as you mark them.\nUP NEXT\nPink Tower\nColour Gradation wheel\nSolar System\nPrevious\nRest are good\nNext item\n\nRest are good marks every unchecked material on Materials kept on the floor, including any hidden by search."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/materials/daily.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-materials-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "leave",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/staff/leave.php (200)",
+    "state": {
+      "path": "/staff/leave.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Staff leave",
+      "text": "Staff leave\n\n\u2190 Staff\n\n0\ndays\n0 days available today\n\nDemo Admin\n\n0 paid leave days used since 5 Dec 2026.\n\nHow leave is counted\nAsk for time off\nStaff member\nDemo Admin\nQA Aya\nQA Cover Teacher\nQA Driver\nQA PIN6\nQA Restricted\nQA Staff\nQA Support\nQA Teacher\nQA Unassigned\nLeave type\nCasual\nSick\nEarned\nUnpaid\nOther\nFrom\nChoose a start date\nTo\nChoose an end date\nDay length\nFull day\nFirst half\nSecond half\nHalf day is available for a single date\nChoose your dates\nYour duration and paid / unpaid estimate will appear here.\nEstimate uses your current balance. Final paid days are confirmed at approval and payroll.\nReason (optional)\nSend leave request\nRequests\nQA Aya\nCasual\nWed 9 Dec 2026\nWed 9 Dec 2026\n0.5\n(1st half)\n0.5\nApproved\nQA Phase4 half-day roundtrip\n\nby Demo Admin\nQA Support\nCasual\nMon 7 Dec 2026\nMon 7 Dec 2026\n1\n1\nApproved\nQA leave round trip\n\nby Demo Admin\nQA Aya\nCasual\nThu 10 Dec 2026\nThu 10 Dec 2026\n1\n\u2014\nCancelled\nQA Phase4 own cancellation"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/staff/leave.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-leave-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "leave",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/staff/leave.php (200)",
+    "state": {
+      "path": "/staff/leave.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Staff leave",
+      "text": "Staff leave\n\n\u2190 Staff\n\n0\ndays\n0 days available today\n\nDemo Admin\n\n0 paid leave days used since 5 Dec 2026.\n\nHow leave is counted\nAsk for time off\nStaff member\nDemo Admin\nQA Aya\nQA Cover Teacher\nQA Driver\nQA PIN6\nQA Restricted\nQA Staff\nQA Support\nQA Teacher\nQA Unassigned\nLeave type\nCasual\nSick\nEarned\nUnpaid\nOther\nFrom\nChoose a start date\nTo\nChoose an end date\nDay length\nFull day\nFirst half\nSecond half\nHalf day is available for a single date\nChoose your dates\nYour duration and paid / unpaid estimate will appear here.\nEstimate uses your current balance. Final paid days are confirmed at approval and payroll.\nReason (optional)\nSend leave request\nRequests\nSTAFF\tTYPE\tFROM\tTO\tDAYS\tLOP\tSTATUS\tREASON / DECISION\t\nQA Aya\tCasual\tWed 9 Dec 2026\tWed 9 Dec 2026\t0.5 (1st half)\t0.5\tApproved\tQA Phase4 half-day roundtrip\nby Demo Admin\t\nQA Support\tCasual\tMon 7 Dec 2026\tMon 7 Dec 2026\t1\t1\tApproved\tQA leave round trip\nby Demo Admin\t\nQA Aya\tCasual\tThu 10 Dec 2026\tThu 10 Dec 2026\t1\t\u2014\tCancelled\tQA Phase4 own cancellation\t"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/staff/leave.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-leave-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "trip",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/transport/trip.php?id=1 (200)",
+    "state": {
+      "path": "/transport/trip.php?id=1",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "QA Nursery route",
+      "text": "\u2190\nTransport today\nNot started\n\nMORNING PICKUP \u00b7 SAT 5 DEC\n\nQA Nursery route\n\nQA School Van \u00b7 QA-LOCAL \u00b7 QA Driver\n\n0 of 2 stops recorded\n2 remaining\n0 picked up\n0 absent\n2 waiting\n\nStart when the cab leaves.\n\nStart trip\n\nSTOP 1 OF 2\n\nFirst stop\nAD\nAsha Demo\n\nNursery\n\nStart the trip to record this stop.\n\nSee the full stop order\n\u2193\nStop order\n2 children\n1\nAsha Demo\nNursery \u00b7 First stop\nWaiting\n2\nArun Demo\nNursery\nWaiting\nTrip controls"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/transport/trip.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-trip-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "trip",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/transport/trip.php?id=1 (200)",
+    "state": {
+      "path": "/transport/trip.php?id=1",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "QA Nursery route",
+      "text": "\u2190\nTransport today\nNot started\n\nMORNING PICKUP \u00b7 SAT 5 DEC\n\nQA Nursery route\n\nQA School Van \u00b7 QA-LOCAL \u00b7 QA Driver\n\n0 of 2 stops recorded\n2 remaining\n0 picked up\n0 absent\n2 waiting\n\nStart when the cab leaves.\n\nStart trip\n\nSTOP 1 OF 2\n\nFirst stop\nAD\nAsha Demo\n\nNursery\n\nStart the trip to record this stop.\n\nSee the full stop order\n\u2193\nStop order\n2 children\n1\nAsha Demo\nNursery \u00b7 First stop\nWaiting\n2\nArun Demo\nNursery\nWaiting\nTrip controls"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/transport/trip.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-admin-trip-1366.png"
+  },
+  {
+    "role": "driver",
+    "page": "leave",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/staff/leave.php (200)",
+    "state": {
+      "path": "/staff/leave.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "My leave",
+      "text": "My leave\n\n\u2190 Today \u00b7 for QA Driver\n\n0\ndays\n0 days available today\n\n0 paid leave days used since 5 Dec 2026.\n\nHow leave is counted\nAsk for time off\nLeave type\nCasual\nSick\nEarned\nUnpaid\nOther\nFrom\nChoose a start date\nTo\nChoose an end date\nDay length\nFull day\nFirst half\nSecond half\nHalf day is available for a single date\nChoose your dates\nYour duration and paid / unpaid estimate will appear here.\nEstimate uses your current balance. Final paid days are confirmed at approval and payroll.\nReason (optional)\nSend leave request\nBalance details \u2014 QA Driver\nMy requests\n\nNo requests yet."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/staff/leave.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-driver-leave-390.png"
+  },
+  {
+    "role": "driver",
+    "page": "leave",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/staff/leave.php (200)",
+    "state": {
+      "path": "/staff/leave.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "My leave",
+      "text": "My leave\n\n\u2190 Today \u00b7 for QA Driver\n\n0\ndays\n0 days available today\n\n0 paid leave days used since 5 Dec 2026.\n\nHow leave is counted\nAsk for time off\nLeave type\nCasual\nSick\nEarned\nUnpaid\nOther\nFrom\nChoose a start date\nTo\nChoose an end date\nDay length\nFull day\nFirst half\nSecond half\nHalf day is available for a single date\nChoose your dates\nYour duration and paid / unpaid estimate will appear here.\nEstimate uses your current balance. Final paid days are confirmed at approval and payroll.\nReason (optional)\nSend leave request\nBalance details \u2014 QA Driver\nMy requests\n\nNo requests yet."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/staff/leave.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-driver-leave-1366.png"
+  },
+  {
+    "role": "driver",
+    "page": "trip",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/transport/trip.php?id=1 (200)",
+    "state": {
+      "path": "/transport/trip.php?id=1",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "QA Nursery route",
+      "text": "\u2190\nTransport today\nNot started\n\nMORNING PICKUP \u00b7 SAT 5 DEC\n\nQA Nursery route\n\nQA School Van \u00b7 QA-LOCAL \u00b7 QA Driver\n\n0 of 2 stops recorded\n2 remaining\n0 picked up\n0 absent\n2 waiting\n\nStart when the cab leaves.\n\nStart trip\n\nSTOP 1 OF 2\n\nFirst stop\nAD\nAsha Demo\n\nNursery\n\nStart the trip to record this stop.\n\nSee the full stop order\n\u2193\nStop order\n2 children\n1\nAsha Demo\nNursery \u00b7 First stop\nWaiting\n2\nArun Demo\nNursery\nWaiting\nTrip controls"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/transport/trip.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-driver-trip-390.png"
+  },
+  {
+    "role": "driver",
+    "page": "trip",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/transport/trip.php?id=1 (200)",
+    "state": {
+      "path": "/transport/trip.php?id=1",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "QA Nursery route",
+      "text": "\u2190\nTransport today\nNot started\n\nMORNING PICKUP \u00b7 SAT 5 DEC\n\nQA Nursery route\n\nQA School Van \u00b7 QA-LOCAL \u00b7 QA Driver\n\n0 of 2 stops recorded\n2 remaining\n0 picked up\n0 absent\n2 waiting\n\nStart when the cab leaves.\n\nStart trip\n\nSTOP 1 OF 2\n\nFirst stop\nAD\nAsha Demo\n\nNursery\n\nStart the trip to record this stop.\n\nSee the full stop order\n\u2193\nStop order\n2 children\n1\nAsha Demo\nNursery \u00b7 First stop\nWaiting\n2\nArun Demo\nNursery\nWaiting\nTrip controls"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/transport/trip.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-driver-trip-1366.png"
+  },
+  {
+    "role": "cover",
+    "page": "attendance",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php?grade=Nursery (200)",
+    "state": {
+      "path": "/students/attendance.php?grade=Nursery",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Nursery",
+      "text": "\u2039\nNursery\n\nSaturday, 5 Dec \u00b7 Tap a child to change\n\nCovering?\nClass and date\n2026-12-05 \u00b7 4 children\n2\nPresent\n0\nAbsent\n1\nLate\n1\nTo mark\n\n0 excused \u00b7 0 holiday\n\nEveryone else is present\nHoliday\n\nMarks are saved together. Children left unmarked will be saved as Present.\n\nAD\nArun Demo\nPresent\nAD\nAsha Demo\nLate\nLR\nLina Restricted\nTo mark\nMD\nMira Demo\nPresent\nIndividual status and notes 1 note\nSave attendance\n\u00b7 1 default to Present"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php?grade=Nursery) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-cover-attendance-390.png"
+  },
+  {
+    "role": "cover",
+    "page": "attendance",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php?grade=Nursery (200)",
+    "state": {
+      "path": "/students/attendance.php?grade=Nursery",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Nursery",
+      "text": "\u2039\nNursery\n\nSaturday, 5 Dec \u00b7 Tap a child to change\n\nCovering?\nClass and date 2026-12-05 \u00b7 4 children\n2\nPresent\n0\nAbsent\n1\nLate\n1\nTo mark\n\n0 excused \u00b7 0 holiday\n\nEveryone else is present\nHoliday\n\nMarks are saved together. Children left unmarked will be saved as Present.\n\nAD\nArun Demo\nPresent\nAD\nAsha Demo\nLate\nLR\nLina Restricted\nTo mark\nMD\nMira Demo\nPresent\nIndividual status and notes 1 note\nSave attendance\n\u00b7 1 default to Present"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php?grade=Nursery) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-cover-attendance-1366.png"
+  },
+  {
+    "role": "restricted",
+    "page": "attendance",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php?scope=all (200)",
+    "state": {
+      "path": "/students/attendance.php?scope=all",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "My class",
+      "text": "\u2039\nMy class\n\nSaturday, 5 Dec \u00b7 Tap a child to change\n\nDate / grade\nClass and date\n2026-12-05 \u00b7 1 children\n0\nPresent\n0\nAbsent\n0\nLate\n1\nTo mark\n\n0 excused \u00b7 0 holiday\n\nEveryone else is present\nHoliday\n\nMarks are saved together. Children left unmarked will be saved as Present.\n\nLR\nLina Restricted\nTo mark\nIndividual status and notes 0 notes\nSave attendance\n\u00b7 1 default to Present"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php?scope=all) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-restricted-attendance-390.png"
+  },
+  {
+    "role": "restricted",
+    "page": "attendance",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php?scope=all (200)",
+    "state": {
+      "path": "/students/attendance.php?scope=all",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "My class",
+      "text": "\u2039\nMy class\n\nSaturday, 5 Dec \u00b7 Tap a child to change\n\nDate / grade\nClass and date 2026-12-05 \u00b7 1 children\n0\nPresent\n0\nAbsent\n0\nLate\n1\nTo mark\n\n0 excused \u00b7 0 holiday\n\nEveryone else is present\nHoliday\n\nMarks are saved together. Children left unmarked will be saved as Present.\n\nLR\nLina Restricted\nTo mark\nIndividual status and notes 0 notes\nSave attendance\n\u00b7 1 default to Present"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php?scope=all) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-restricted-attendance-1366.png"
+  },
+  {
+    "role": "restricted",
+    "page": "observe-chooser",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/assessment/observe.php (200)",
+    "state": {
+      "path": "/assessment/observe.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "New observation",
+      "text": "\u2039\nNew observation\n\nChoose the child you observed\n\nNo children ready for observations\n\nEnable observations on an assigned child's progress page to start recording. An administrator can help with class assignments.\n\nOpen assessments"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/assessment/observe.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-restricted-observe-chooser-390.png"
+  },
+  {
+    "role": "restricted",
+    "page": "observe-chooser",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/assessment/observe.php (200)",
+    "state": {
+      "path": "/assessment/observe.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "New observation",
+      "text": "\u2039\nNew observation\n\nChoose the child you observed\n\nNo children ready for observations\n\nEnable observations on an assigned child's progress page to start recording. An administrator can help with class assignments.\n\nOpen assessments"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/assessment/observe.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-restricted-observe-chooser-1366.png"
+  },
+  {
+    "role": "unassigned",
+    "page": "attendance",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php?scope=all&teacher_id=2 (200)",
+    "state": {
+      "path": "/students/attendance.php?scope=all&teacher_id=2",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "My class",
+      "text": "\u2039\nMy class\n\nSaturday, 5 Dec \u00b7 Class attendance\n\nDate / grade\nClass and date\n2026-12-05 \u00b7 0 children\nNo children in this view\n\nNo active students match your assigned class and grade."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php?scope=all&teacher_id=2) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-unassigned-attendance-390.png"
+  },
+  {
+    "role": "unassigned",
+    "page": "attendance",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance.php?scope=all&teacher_id=2 (200)",
+    "state": {
+      "path": "/students/attendance.php?scope=all&teacher_id=2",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "My class",
+      "text": "\u2039\nMy class\n\nSaturday, 5 Dec \u00b7 Class attendance\n\nDate / grade\nClass and date 2026-12-05 \u00b7 0 children\nNo children in this view\n\nNo active students match your assigned class and grade."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance.php?scope=all&teacher_id=2) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-unassigned-attendance-1366.png"
+  },
+  {
+    "role": "unassigned",
+    "page": "observe-chooser",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/assessment/observe.php (200)",
+    "state": {
+      "path": "/assessment/observe.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "New observation",
+      "text": "\u2039\nNew observation\n\nChoose the child you observed\n\nNo children ready for observations\n\nEnable observations on an assigned child's progress page to start recording. An administrator can help with class assignments.\n\nOpen assessments"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/assessment/observe.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-unassigned-observe-chooser-390.png"
+  },
+  {
+    "role": "unassigned",
+    "page": "observe-chooser",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/assessment/observe.php (200)",
+    "state": {
+      "path": "/assessment/observe.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "New observation",
+      "text": "\u2039\nNew observation\n\nChoose the child you observed\n\nNo children ready for observations\n\nEnable observations on an assigned child's progress page to start recording. An administrator can help with class assignments.\n\nOpen assessments"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/assessment/observe.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-unassigned-observe-chooser-1366.png"
+  }
+]

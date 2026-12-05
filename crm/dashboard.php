@@ -2,7 +2,7 @@
 /**
  * crm/dashboard.php — interactive admissions dashboard.
  *
- * Charts (Chart.js via jsdelivr, same CDN pattern as Sortable/Tesseract):
+ * Charts (self-hosted Chart.js 4.4.3):
  *   - Funnel: open inquiries per pipeline stage (click a bar → board)
  *   - Inquiries vs enrolments per month (selectable 3/6/12-month window)
  *   - Where families come from (source/campaign doughnut)
@@ -215,10 +215,10 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/assets/vendor/chart.js-4.4.3/chart.umd.min.js"></script>
 <script>
 (() => {
-    if (typeof Chart === 'undefined') return;   // CDN failed — leave the page usable
+    if (typeof Chart === 'undefined') return;   // Asset failed — leave the page usable
     const PINK = '#e91e63', PINK_SOFT = 'rgba(233,30,99,.18)', GREEN = '#66bb6a',
           PALETTE = ['#e91e63','#66bb6a','#42a5f5','#f5b342','#ab47bc','#26a69a','#ef5350','#8d6e63'];
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;

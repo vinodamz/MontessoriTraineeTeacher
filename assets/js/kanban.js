@@ -65,6 +65,10 @@
                         const n = col.querySelectorAll('.board-card').length;
                         if (c) c.textContent = String(n);
                     });
+                    // Column changes also affect server-rendered date warnings
+                    // and filtered membership. Keep the current URL and reload
+                    // the authoritative card presentation after the saved move.
+                    window.location.reload();
                 } catch (err) {
                     console.error('network error:', err);
                     window.location.reload();

@@ -1,0 +1,198 @@
+{
+    "users": {
+        "teacher": {
+            "id": 12,
+            "name": "QA Admissions Teacher",
+            "role": "teacher",
+            "modules": "crm"
+        },
+        "support": {
+            "id": 13,
+            "name": "QA Admissions Support",
+            "role": "non_teaching",
+            "modules": "crm"
+        }
+    },
+    "campaigns": {
+        "website": 5,
+        "referral": 6
+    },
+    "families": {
+        "picker": {
+            "id": 2,
+            "name": "QA Admissions New Family",
+            "stage": "new",
+            "owner_id": 12,
+            "source": "Website",
+            "campaign_id": 5,
+            "priority": "high"
+        },
+        "drag": {
+            "id": 3,
+            "name": "QA Admissions Drag Family",
+            "stage": "new",
+            "owner_id": 12,
+            "source": "Referral",
+            "campaign_id": 6,
+            "priority": "normal"
+        },
+        "reassign": {
+            "id": 4,
+            "name": "QA Admissions Owner Family",
+            "stage": "intro_sent",
+            "owner_id": 12,
+            "source": "Instagram",
+            "campaign_id": 5,
+            "priority": "normal"
+        },
+        "tour": {
+            "id": 5,
+            "name": "QA Admissions Support Tour",
+            "stage": "tour_scheduled",
+            "owner_id": 13,
+            "source": "Walk-in",
+            "campaign_id": 6,
+            "priority": "high"
+        },
+        "visit": {
+            "id": 6,
+            "name": "QA Admissions Unassigned Visit",
+            "stage": "school_visited",
+            "owner_id": null,
+            "source": "Referral",
+            "campaign_id": 6,
+            "priority": "normal"
+        },
+        "application": {
+            "id": 7,
+            "name": "QA Admissions Application",
+            "stage": "application_submitted",
+            "owner_id": 13,
+            "source": "Website",
+            "campaign_id": 5,
+            "priority": "normal"
+        },
+        "offer": {
+            "id": 8,
+            "name": "QA Admissions Offered",
+            "stage": "offered",
+            "owner_id": 1,
+            "source": "Referral",
+            "campaign_id": 6,
+            "priority": "normal"
+        },
+        "enrolled": {
+            "id": 9,
+            "name": "QA Admissions Enrolled",
+            "stage": "enrolled",
+            "owner_id": 13,
+            "source": "Website",
+            "campaign_id": 5,
+            "priority": "normal"
+        },
+        "waitlist": {
+            "id": 10,
+            "name": "QA Admissions Waitlist",
+            "stage": "waitlisted",
+            "owner_id": 12,
+            "source": "Instagram",
+            "campaign_id": 5,
+            "priority": "normal"
+        },
+        "future": {
+            "id": 11,
+            "name": "QA Admissions Future",
+            "stage": "future_intake",
+            "owner_id": null,
+            "source": "Google",
+            "campaign_id": 5,
+            "priority": "low"
+        },
+        "lost": {
+            "id": 12,
+            "name": "QA Admissions Lost",
+            "stage": "lost",
+            "owner_id": 1,
+            "source": "Referral",
+            "campaign_id": 6,
+            "priority": "low"
+        },
+        "teacher_lead": {
+            "id": 13,
+            "name": "QA Admissions Teacher Lead",
+            "stage": "lead",
+            "owner_id": 12,
+            "source": "Website",
+            "campaign_id": 5,
+            "priority": "urgent"
+        },
+        "support_lead": {
+            "id": 14,
+            "name": "QA Admissions Support Lead",
+            "stage": "lead",
+            "owner_id": 13,
+            "source": "Referral",
+            "campaign_id": 6,
+            "priority": "high"
+        },
+        "unassigned_lead": {
+            "id": 15,
+            "name": "QA Admissions Unassigned Lead",
+            "stage": "lead",
+            "owner_id": null,
+            "source": "Google",
+            "campaign_id": 5,
+            "priority": "normal"
+        },
+        "details": {
+            "id": 16,
+            "name": "QA Admissions Details",
+            "stage": "details_shared",
+            "owner_id": 13,
+            "source": "Website",
+            "campaign_id": 5,
+            "priority": "normal"
+        },
+        "call": {
+            "id": 17,
+            "name": "QA Admissions Call",
+            "stage": "call_requested",
+            "owner_id": 12,
+            "source": "Referral",
+            "campaign_id": 6,
+            "priority": "high"
+        }
+    },
+    "followups": [
+        {
+            "id": 1,
+            "family_id": 2,
+            "owner_id": 12
+        },
+        {
+            "id": 2,
+            "family_id": 5,
+            "owner_id": 13
+        },
+        {
+            "id": 3,
+            "family_id": 6,
+            "owner_id": null
+        }
+    ],
+    "stage_codes": [
+        "lead",
+        "new",
+        "intro_sent",
+        "details_shared",
+        "call_requested",
+        "tour_scheduled",
+        "school_visited",
+        "application_submitted",
+        "offered",
+        "enrolled",
+        "waitlisted",
+        "future_intake",
+        "lost"
+    ]
+}

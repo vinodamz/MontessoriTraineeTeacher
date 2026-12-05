@@ -117,6 +117,7 @@ require __DIR__ . '/../includes/header.php';
     <?php if (!$monthlySummary): ?>
         <p class="muted">No attendance recorded yet this year.</p>
     <?php else: ?>
+        <div class="child-record-table-scroll" role="region" aria-label="Monthly attendance summary" tabindex="0">
         <table class="att-summary">
             <thead>
                 <tr>
@@ -148,6 +149,7 @@ require __DIR__ . '/../includes/header.php';
                 <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
     <?php endif; ?>
 </section>
 
@@ -163,6 +165,7 @@ require __DIR__ . '/../includes/header.php';
     <?php if (!$history): ?>
         <p class="muted">No attendance recorded for this month.</p>
     <?php else: ?>
+        <div class="child-record-table-scroll" role="region" aria-label="Daily attendance records" tabindex="0">
         <table class="att-summary">
             <thead><tr><th>Date</th><th>Status</th><th>Notes</th><th>Marked by</th><th>At</th></tr></thead>
             <tbody>
@@ -179,6 +182,7 @@ require __DIR__ . '/../includes/header.php';
                 <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
     <?php endif; ?>
 </section>
 

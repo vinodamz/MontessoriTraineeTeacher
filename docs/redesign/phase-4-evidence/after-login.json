@@ -1,0 +1,34 @@
+[
+  {
+    "role": "anonymous",
+    "page": "login",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/login.php (200)",
+    "state": {
+      "path": "/login.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Good afternoon",
+      "text": "Little Graduates\nGood afternoon\n\nTap your name, then your PIN.\n\nFind your name\n\nStart typing your name to find your profile.\n\nForgot your PIN? Ask the school office.\n\nLITTLE GRADUATES\n\nA calm start.\nA purposeful day."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/login.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-anonymous-login-1366.png"
+  },
+  {
+    "role": "anonymous",
+    "page": "login",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/login.php (200)",
+    "state": {
+      "path": "/login.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Good afternoon",
+      "text": "Little Graduates\nGood afternoon\n\nTap your name, then your PIN.\n\nFind your name\n\nStart typing your name to find your profile.\n\nForgot your PIN? Ask the school office."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/login.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase4-e2e/after-anonymous-login-390.png"
+  }
+]

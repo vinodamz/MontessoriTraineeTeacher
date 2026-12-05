@@ -1,0 +1,79 @@
+{
+  "phase": "Phase 5 Staff",
+  "status": "passed",
+  "scope": [
+    "staff/index.php",
+    "staff/leave.php",
+    "staff/payroll.php"
+  ],
+  "baseline_commit": "881e9b9",
+  "candidate_branch": "codex/calm-classroom-phase-5-staff",
+  "publication": "Sanitized commands, counts, outcomes and limitations only; detailed results and screenshots remain private.",
+  "browser": {
+    "viewports": [
+      390,
+      1366
+    ],
+    "baseline": {
+      "total": 24,
+      "allowed": 14,
+      "expected_denied": 10
+    },
+    "candidate": {
+      "total": 24,
+      "allowed": 14,
+      "expected_denied": 10
+    },
+    "embedded": {
+      "total": 14,
+      "passed": 14
+    },
+    "native_workflows": {
+      "total": 19,
+      "passed": 19
+    },
+    "unexpected_console_errors": 0,
+    "php_diagnostics": 0,
+    "new_document_overflows": 0,
+    "overview_heading_contrast": "passed_normal_and_embedded",
+    "final_mobile_notes_refresh": {
+      "total": 3,
+      "passed": 3,
+      "phone_saved_decisions_readable": true,
+      "desktop_layout_preserved": true
+    },
+    "overview_contrast_refreshes": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "http_permission_filter_and_negative_action_checks": {
+    "total": 34,
+    "passed": 34
+  },
+  "readonly_overview_checks": {
+    "total": 3,
+    "passed": 3,
+    "protected_tables": 8,
+    "eligible_missing_credit_preserved": true,
+    "temporary_test_state_restored": true
+  },
+  "existing_source_contracts_preserved": true,
+  "regression_suite": {
+    "all_configured_commands": "passed",
+    "deployment_assertions": 14,
+    "assessment_unit_assertions": 17,
+    "assessment_database_assertions": 52,
+    "workspace_http_assertions": 108,
+    "workspace_javascript_bridge": "passed",
+    "student_overview_sqlite_assertions": 43,
+    "student_overview_mariadb_assertions": 43,
+    "materials_autosave_regression": "passed",
+    "additional_native_mariadb_search": "passed"
+  },
+  "limitations": [
+    "Unchanged redirected legacy self-profile overflows by 7px at 1366px in both baseline and candidate; outside redesigned-page scope.",
+    "Embedded checks use Chromium simulation rather than physical devices.",
+    "Local PHP 8.3/MariaDB checks pass; exact-head remote PHP 8.1 CI is a separate completion gate."
+  ]
+}

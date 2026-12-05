@@ -1,0 +1,1857 @@
+{
+  "scope": "Authenticated admin HTTP render sweep; separate browser matrix covers responsive interactions. GET only, local DB, no external redirects.",
+  "header_files": 124,
+  "skipped": {
+    "includes/external_app_view.php": "include, not route",
+    "tests/workspace_e2e_test.php": "test harness, not route",
+    "app/external_view.php": "requires one-time authenticated external handoff",
+    "app/public.php": "requires explicit public destination",
+    "oauth/authorize.php": "requires OAuth client consent context",
+    "materials/share.php": "requires share token",
+    "crm/lead_submit.php": "public form submit endpoint",
+    "materials/gdrive_push.php": "external backup setup/action, excluded",
+    "crm/import_odoo.php": "one-off data import preview, excluded"
+  },
+  "results": [
+    {
+      "version": "before",
+      "route": "/admin.php",
+      "status": 200,
+      "final_path": "/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/admin.php",
+      "status": 200,
+      "final_path": "/assessment/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/assess.php?student_id=1&month_year=Dec-26",
+      "status": 200,
+      "final_path": "/assessment/assess.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/baseline.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/baseline.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/custom_indicators.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/custom_indicators.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/data_check.php",
+      "status": 200,
+      "final_path": "/assessment/data_check.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/index.php",
+      "status": 200,
+      "final_path": "/assessment/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/observe.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/observe.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/progress.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/progress.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/assessment/report.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/report.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/audit.php",
+      "status": 200,
+      "final_path": "/crm/audit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/book_visit.php",
+      "status": 200,
+      "final_path": "/crm/book_visit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/bot_chats.php",
+      "status": 200,
+      "final_path": "/crm/bot_chats.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/calendar.php",
+      "status": 200,
+      "final_path": "/crm/calendar.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/campaigns.php",
+      "status": 200,
+      "final_path": "/crm/campaigns.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/dashboard.php",
+      "status": 200,
+      "final_path": "/crm/dashboard.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/edit.php",
+      "status": 200,
+      "final_path": "/crm/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/funnel.php",
+      "status": 200,
+      "final_path": "/crm/funnel.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/index.php",
+      "status": 200,
+      "final_path": "/crm/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/lead_import.php",
+      "status": 200,
+      "final_path": "/crm/lead_import.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/lead_new.php",
+      "status": 200,
+      "final_path": "/crm/lead_new.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/leads.php",
+      "status": 200,
+      "final_path": "/crm/leads.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/probability_rules.php",
+      "status": 200,
+      "final_path": "/crm/probability_rules.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/stages.php",
+      "status": 200,
+      "final_path": "/crm/stages.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/tags.php",
+      "status": 200,
+      "final_path": "/crm/tags.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/today.php",
+      "status": 200,
+      "final_path": "/crm/today.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/view.php",
+      "status": 404,
+      "final_path": "/crm/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/crm/wa_templates.php",
+      "status": 200,
+      "final_path": "/crm/wa_templates.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/daycare/index.php",
+      "status": 200,
+      "final_path": "/daycare/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/daycare/summary.php",
+      "status": 200,
+      "final_path": "/daycare/summary.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/duties/admin.php",
+      "status": 200,
+      "final_path": "/duties/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/duties/index.php",
+      "status": 200,
+      "final_path": "/duties/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/expenses/admin.php",
+      "status": 200,
+      "final_path": "/expenses/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/expenses/edit.php",
+      "status": 200,
+      "final_path": "/expenses/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/expenses/index.php",
+      "status": 200,
+      "final_path": "/expenses/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/feedback/edit.php",
+      "status": 200,
+      "final_path": "/feedback/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/feedback/index.php",
+      "status": 200,
+      "final_path": "/feedback/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/feedback/view.php",
+      "status": 404,
+      "final_path": "/feedback/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/fees/cofee_admin_guide.php",
+      "status": 200,
+      "final_path": "/fees/cofee_admin_guide.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/fees/cofee_enroll.php?student_id=1",
+      "status": 200,
+      "final_path": "/fees/cofee_enroll.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/fees/config.php",
+      "status": 200,
+      "final_path": "/fees/config.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/fees/index.php",
+      "status": 200,
+      "final_path": "/fees/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/grades.php",
+      "status": 200,
+      "final_path": "/grades.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/index.php",
+      "status": 200,
+      "final_path": "/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/inventory/edit.php",
+      "status": 200,
+      "final_path": "/inventory/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/inventory/index.php",
+      "status": 200,
+      "final_path": "/inventory/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/inventory/reports.php",
+      "status": 200,
+      "final_path": "/inventory/reports.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/inventory/view.php",
+      "status": 200,
+      "final_path": "/inventory/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/logbook/add.php",
+      "status": 200,
+      "final_path": "/logbook/add.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/logbook/index.php",
+      "status": 200,
+      "final_path": "/logbook/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/logbook/view.php",
+      "status": 404,
+      "final_path": "/logbook/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/materials/check.php?id=1",
+      "status": 200,
+      "final_path": "/materials/check.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/materials/daily.php",
+      "status": 200,
+      "final_path": "/materials/daily.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/materials/daily_history.php",
+      "status": 200,
+      "final_path": "/materials/daily_history.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/materials/daily_trends.php",
+      "status": 200,
+      "final_path": "/materials/daily_trends.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/materials/dashboard.php",
+      "status": 200,
+      "final_path": "/materials/dashboard.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/materials/index.php",
+      "status": 200,
+      "final_path": "/materials/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/materials/manage.php",
+      "status": 200,
+      "final_path": "/materials/manage.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/materials/replacement.php",
+      "status": 200,
+      "final_path": "/materials/replacement.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/mcp_admin.php",
+      "status": 200,
+      "final_path": "/mcp_admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/money.php",
+      "status": 200,
+      "final_path": "/money.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/notification_preferences.php",
+      "status": 200,
+      "final_path": "/notification_preferences.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/notifications.php",
+      "status": 200,
+      "final_path": "/notifications.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/plans/edit.php",
+      "status": 200,
+      "final_path": "/plans/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/plans/index.php",
+      "status": 200,
+      "final_path": "/plans/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/plans/view.php",
+      "status": 404,
+      "final_path": "/plans/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/recruitment/edit.php",
+      "status": 200,
+      "final_path": "/recruitment/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/recruitment/evaluate.php",
+      "status": 400,
+      "final_path": "/recruitment/evaluate.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/recruitment/index.php",
+      "status": 200,
+      "final_path": "/recruitment/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/recruitment/interview_new.php",
+      "status": 400,
+      "final_path": "/recruitment/interview_new.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/recruitment/view.php",
+      "status": 404,
+      "final_path": "/recruitment/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/attendance.php",
+      "status": 200,
+      "final_path": "/staff/attendance.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/index.php",
+      "status": 200,
+      "final_path": "/staff/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/issues.php",
+      "status": 200,
+      "final_path": "/staff/issues.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/leave.php",
+      "status": 200,
+      "final_path": "/staff/leave.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/messages.php",
+      "status": 200,
+      "final_path": "/staff/messages.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/pay.php?id=2",
+      "status": 200,
+      "final_path": "/staff/pay.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/payroll.php",
+      "status": 200,
+      "final_path": "/staff/payroll.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/payslip.php?id=2",
+      "status": 200,
+      "final_path": "/staff/payslip.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/profile.php?id=2",
+      "status": 200,
+      "final_path": "/staff/profile.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/shifts.php",
+      "status": 200,
+      "final_path": "/staff/shifts.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/timesheet.php",
+      "status": 200,
+      "final_path": "/staff/timesheet.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/staff/view.php?id=2",
+      "status": 200,
+      "final_path": "/staff/view.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/add.php",
+      "status": 200,
+      "final_path": "/students/add.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/attendance.php",
+      "status": 200,
+      "final_path": "/students/attendance.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/attendance_history.php",
+      "status": 200,
+      "final_path": "/students/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/dashboard.php",
+      "status": 200,
+      "final_path": "/students/dashboard.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/documents.php?id=1",
+      "status": 200,
+      "final_path": "/students/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/edit.php?id=1",
+      "status": 200,
+      "final_path": "/students/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/fees.php?id=1",
+      "status": 200,
+      "final_path": "/students/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/fees_report.php",
+      "status": 200,
+      "final_path": "/students/fees_report.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/grid.php",
+      "status": 200,
+      "final_path": "/students/grid.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/import.php",
+      "status": 200,
+      "final_path": "/students/import.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/index.php",
+      "status": 200,
+      "final_path": "/students/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/intake_new.php",
+      "status": 200,
+      "final_path": "/students/intake_new.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/learning.php?student_id=1",
+      "status": 200,
+      "final_path": "/students/learning.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/view.php?id=1",
+      "status": 200,
+      "final_path": "/students/view.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/withdrawals.php",
+      "status": 200,
+      "final_path": "/students/withdrawals.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/students/yearend.php",
+      "status": 200,
+      "final_path": "/students/yearend.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/surveys/index.php",
+      "status": 200,
+      "final_path": "/surveys/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/surveys/responses.php",
+      "status": 200,
+      "final_path": "/surveys/responses.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/surveys/summary.php",
+      "status": 200,
+      "final_path": "/surveys/summary.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/surveys/view.php",
+      "status": 200,
+      "final_path": "/surveys/view.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/tasks/admin.php",
+      "status": 200,
+      "final_path": "/tasks/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/tasks/calendar.php",
+      "status": 200,
+      "final_path": "/tasks/calendar.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/tasks/dashboard.php",
+      "status": 200,
+      "final_path": "/tasks/dashboard.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/tasks/index.php",
+      "status": 200,
+      "final_path": "/tasks/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/tasks/my.php",
+      "status": 200,
+      "final_path": "/tasks/my.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/tasks/tasks.php",
+      "status": 200,
+      "final_path": "/tasks/tasks.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/tasks/trash.php",
+      "status": 200,
+      "final_path": "/tasks/trash.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/today.php",
+      "status": 200,
+      "final_path": "/today.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/transport/index.php",
+      "status": 200,
+      "final_path": "/transport/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/transport/route.php?id=1",
+      "status": 200,
+      "final_path": "/transport/route.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/transport/setup.php",
+      "status": 200,
+      "final_path": "/transport/setup.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "before",
+      "route": "/transport/trip.php?id=1",
+      "status": 200,
+      "final_path": "/transport/trip.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/admin.php",
+      "status": 200,
+      "final_path": "/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/admin.php",
+      "status": 200,
+      "final_path": "/assessment/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/assess.php?student_id=1&month_year=Dec-26",
+      "status": 200,
+      "final_path": "/assessment/assess.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/baseline.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/baseline.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/custom_indicators.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/custom_indicators.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/data_check.php",
+      "status": 200,
+      "final_path": "/assessment/data_check.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/index.php",
+      "status": 200,
+      "final_path": "/assessment/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/observe.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/observe.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/progress.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/progress.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/assessment/report.php?student_id=1",
+      "status": 200,
+      "final_path": "/assessment/report.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/audit.php",
+      "status": 200,
+      "final_path": "/crm/audit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/book_visit.php",
+      "status": 200,
+      "final_path": "/crm/book_visit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/bot_chats.php",
+      "status": 200,
+      "final_path": "/crm/bot_chats.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/calendar.php",
+      "status": 200,
+      "final_path": "/crm/calendar.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/campaigns.php",
+      "status": 200,
+      "final_path": "/crm/campaigns.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/dashboard.php",
+      "status": 200,
+      "final_path": "/crm/dashboard.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/edit.php",
+      "status": 200,
+      "final_path": "/crm/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/funnel.php",
+      "status": 200,
+      "final_path": "/crm/funnel.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/index.php",
+      "status": 200,
+      "final_path": "/crm/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/lead_import.php",
+      "status": 200,
+      "final_path": "/crm/lead_import.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/lead_new.php",
+      "status": 200,
+      "final_path": "/crm/lead_new.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/leads.php",
+      "status": 200,
+      "final_path": "/crm/leads.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/probability_rules.php",
+      "status": 200,
+      "final_path": "/crm/probability_rules.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/stages.php",
+      "status": 200,
+      "final_path": "/crm/stages.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/tags.php",
+      "status": 200,
+      "final_path": "/crm/tags.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/today.php",
+      "status": 200,
+      "final_path": "/crm/today.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/view.php",
+      "status": 404,
+      "final_path": "/crm/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/crm/wa_templates.php",
+      "status": 200,
+      "final_path": "/crm/wa_templates.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/daycare/index.php",
+      "status": 200,
+      "final_path": "/daycare/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/daycare/summary.php",
+      "status": 200,
+      "final_path": "/daycare/summary.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/duties/admin.php",
+      "status": 200,
+      "final_path": "/duties/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/duties/index.php",
+      "status": 200,
+      "final_path": "/duties/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/expenses/admin.php",
+      "status": 200,
+      "final_path": "/expenses/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/expenses/edit.php",
+      "status": 200,
+      "final_path": "/expenses/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/expenses/index.php",
+      "status": 200,
+      "final_path": "/expenses/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/feedback/edit.php",
+      "status": 200,
+      "final_path": "/feedback/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/feedback/index.php",
+      "status": 200,
+      "final_path": "/feedback/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/feedback/view.php",
+      "status": 404,
+      "final_path": "/feedback/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/fees/cofee_admin_guide.php",
+      "status": 200,
+      "final_path": "/fees/cofee_admin_guide.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/fees/cofee_enroll.php?student_id=1",
+      "status": 200,
+      "final_path": "/fees/cofee_enroll.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/fees/config.php",
+      "status": 200,
+      "final_path": "/fees/config.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/fees/index.php",
+      "status": 200,
+      "final_path": "/fees/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/grades.php",
+      "status": 200,
+      "final_path": "/grades.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/index.php",
+      "status": 200,
+      "final_path": "/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/inventory/edit.php",
+      "status": 200,
+      "final_path": "/inventory/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/inventory/index.php",
+      "status": 200,
+      "final_path": "/inventory/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/inventory/reports.php",
+      "status": 200,
+      "final_path": "/inventory/reports.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/inventory/view.php",
+      "status": 200,
+      "final_path": "/inventory/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/logbook/add.php",
+      "status": 200,
+      "final_path": "/logbook/add.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/logbook/index.php",
+      "status": 200,
+      "final_path": "/logbook/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/logbook/view.php",
+      "status": 404,
+      "final_path": "/logbook/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/materials/check.php?id=1",
+      "status": 200,
+      "final_path": "/materials/check.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/materials/daily.php",
+      "status": 200,
+      "final_path": "/materials/daily.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/materials/daily_history.php",
+      "status": 200,
+      "final_path": "/materials/daily_history.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/materials/daily_trends.php",
+      "status": 200,
+      "final_path": "/materials/daily_trends.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/materials/dashboard.php",
+      "status": 200,
+      "final_path": "/materials/dashboard.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/materials/index.php",
+      "status": 200,
+      "final_path": "/materials/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/materials/manage.php",
+      "status": 200,
+      "final_path": "/materials/manage.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/materials/replacement.php",
+      "status": 200,
+      "final_path": "/materials/replacement.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/mcp_admin.php",
+      "status": 200,
+      "final_path": "/mcp_admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/money.php",
+      "status": 200,
+      "final_path": "/money.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/notification_preferences.php",
+      "status": 200,
+      "final_path": "/notification_preferences.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/notifications.php",
+      "status": 200,
+      "final_path": "/notifications.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/plans/edit.php",
+      "status": 200,
+      "final_path": "/plans/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/plans/index.php",
+      "status": 200,
+      "final_path": "/plans/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/plans/view.php",
+      "status": 404,
+      "final_path": "/plans/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/recruitment/edit.php",
+      "status": 200,
+      "final_path": "/recruitment/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/recruitment/evaluate.php",
+      "status": 400,
+      "final_path": "/recruitment/evaluate.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/recruitment/index.php",
+      "status": 200,
+      "final_path": "/recruitment/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/recruitment/interview_new.php",
+      "status": 400,
+      "final_path": "/recruitment/interview_new.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/recruitment/view.php",
+      "status": 404,
+      "final_path": "/recruitment/view.php",
+      "has_main": false,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/attendance.php",
+      "status": 200,
+      "final_path": "/staff/attendance.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/index.php",
+      "status": 200,
+      "final_path": "/staff/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/issues.php",
+      "status": 200,
+      "final_path": "/staff/issues.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/leave.php",
+      "status": 200,
+      "final_path": "/staff/leave.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/messages.php",
+      "status": 200,
+      "final_path": "/staff/messages.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/pay.php?id=2",
+      "status": 200,
+      "final_path": "/staff/pay.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/payroll.php",
+      "status": 200,
+      "final_path": "/staff/payroll.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/payslip.php?id=2",
+      "status": 200,
+      "final_path": "/staff/payslip.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/profile.php?id=2",
+      "status": 200,
+      "final_path": "/staff/profile.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/shifts.php",
+      "status": 200,
+      "final_path": "/staff/shifts.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/timesheet.php",
+      "status": 200,
+      "final_path": "/staff/timesheet.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/staff/view.php?id=2",
+      "status": 200,
+      "final_path": "/staff/view.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/add.php",
+      "status": 200,
+      "final_path": "/students/add.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/attendance.php",
+      "status": 200,
+      "final_path": "/students/attendance.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/attendance_history.php",
+      "status": 200,
+      "final_path": "/students/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/dashboard.php",
+      "status": 200,
+      "final_path": "/students/dashboard.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/documents.php?id=1",
+      "status": 200,
+      "final_path": "/students/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/edit.php?id=1",
+      "status": 200,
+      "final_path": "/students/edit.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/fees.php?id=1",
+      "status": 200,
+      "final_path": "/students/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/fees_report.php",
+      "status": 200,
+      "final_path": "/students/fees_report.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/grid.php",
+      "status": 200,
+      "final_path": "/students/grid.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/import.php",
+      "status": 200,
+      "final_path": "/students/import.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/index.php",
+      "status": 200,
+      "final_path": "/students/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/intake_new.php",
+      "status": 200,
+      "final_path": "/students/intake_new.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/learning.php?student_id=1",
+      "status": 200,
+      "final_path": "/students/learning.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/view.php?id=1",
+      "status": 200,
+      "final_path": "/students/view.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/withdrawals.php",
+      "status": 200,
+      "final_path": "/students/withdrawals.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/students/yearend.php",
+      "status": 200,
+      "final_path": "/students/yearend.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/surveys/index.php",
+      "status": 200,
+      "final_path": "/surveys/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/surveys/responses.php",
+      "status": 200,
+      "final_path": "/surveys/responses.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/surveys/summary.php",
+      "status": 200,
+      "final_path": "/surveys/summary.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/surveys/view.php",
+      "status": 200,
+      "final_path": "/surveys/view.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/tasks/admin.php",
+      "status": 200,
+      "final_path": "/tasks/admin.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/tasks/calendar.php",
+      "status": 200,
+      "final_path": "/tasks/calendar.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/tasks/dashboard.php",
+      "status": 200,
+      "final_path": "/tasks/dashboard.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/tasks/index.php",
+      "status": 200,
+      "final_path": "/tasks/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/tasks/my.php",
+      "status": 200,
+      "final_path": "/tasks/my.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/tasks/tasks.php",
+      "status": 200,
+      "final_path": "/tasks/tasks.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/tasks/trash.php",
+      "status": 200,
+      "final_path": "/tasks/trash.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/today.php",
+      "status": 200,
+      "final_path": "/today.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/transport/index.php",
+      "status": 200,
+      "final_path": "/transport/index.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/transport/route.php?id=1",
+      "status": 200,
+      "final_path": "/transport/route.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/transport/setup.php",
+      "status": 200,
+      "final_path": "/transport/setup.php",
+      "has_main": true,
+      "php_errors": []
+    },
+    {
+      "version": "after",
+      "route": "/transport/trip.php?id=1",
+      "status": 200,
+      "final_path": "/transport/trip.php",
+      "has_main": true,
+      "php_errors": []
+    }
+  ]
+}

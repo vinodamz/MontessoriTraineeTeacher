@@ -1,0 +1,30 @@
+{
+  "home_views": 12,
+  "baseline_views": 12,
+  "embedded_views": 12,
+  "ui_flow_groups": 16,
+  "home_overflow": 0,
+  "home_php_diagnostics": 0,
+  "home_console_errors": 0,
+  "embedded_console_errors": 0,
+  "flow_names": [
+    "teacher-home-attendance-save-reload",
+    "all-apps-teacher",
+    "all-apps-aya",
+    "all-apps-driver",
+    "cover-class-chooser-existing-grant",
+    "unassigned-no-chooser-forged-teacher-remains-scoped",
+    "aya-home-check-in-reload",
+    "aya-home-own-duty-complete-reload",
+    "aya-home-leave-link",
+    "driver-existing-trip-link",
+    "admin-personal-today",
+    "admin-personal-today-layout-390",
+    "admin-personal-today-layout-1366",
+    "teacher-phone-touch-targets",
+    "teacher-observation-chooser-link",
+    "teacher-home-notifications-link"
+  ],
+  "scope": "Synthetic local data. Embedded channel simulated in Chromium, not physical Flutter device.",
+  "aya_notification": "Fresh screenshot after fonts + two animation frames, visible 44x44 bell at y32, hit-test and actual link pass. after-aya-390.png refreshed."
+}

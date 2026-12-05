@@ -1,0 +1,728 @@
+[
+  {
+    "role": "admin",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/index.php",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ],
+      "classNames": [],
+      "cover": false,
+      "scrollY": 0,
+      "notification": null,
+      "heading": "Good afternoon, DemoSchool today",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nSchool today\nAll apps\n+ New child\nChildren in today\n3 / 4\n1 class not fully marked\nFees collected, December\n\u20b90\n\u20b90 overdue\nAdmissions open\n1\n0 follow-ups due\nStaff in today\n1 / 9\n0 marked on leave\nWaiting on you\nReview and decide\n\nNothing waiting for review. Your queues are clear.\n\nAttendance by class\nOpen register\nNursery \u00b7 A \u00b7 QA Teacher\nAll marked\n\n2 present \u00b7 1 late \u00b7 0 absent \u00b7 3 total\n\nNursery \u00b7 B \u00b7 QA Restricted\n1 unmarked\n\n0 present \u00b7 0 late \u00b7 0 absent \u00b7 1 total\n\nYOUR INBOX\n\n1 unread notification\n\nSchool updates and requests sent to you.\n\nOpen inbox\n\nTRANSPORT TODAY\n\n0 trips running\n\n0 completed \u00b7 1 scheduled \u00b7 1 total\n\nOpen transport board\n\u2192\n\nCOMING UP\n\nTasks due next\n\nNo open tasks with an upcoming due date.\n\nAll tasks\n\u2192\nMy attendance\n\nNot checked in yet\n\nCheck in",
+      "links": [
+        {
+          "label": "All apps",
+          "href": "/index.php?all=1"
+        },
+        {
+          "label": "+ New child",
+          "href": "/students/edit.php"
+        },
+        {
+          "label": "Children in today\n                3 / 4\n                1 class not fully marked",
+          "href": "/students/attendance.php"
+        },
+        {
+          "label": "Fees collected, December\n                \u20b90\n                \u20b90 overdue",
+          "href": "/money.php"
+        },
+        {
+          "label": "Admissions open\n                1\n                0 follow-ups due",
+          "href": "/crm/index.php"
+        },
+        {
+          "label": "Staff in today\n                1 / 9\n                0 marked on leave",
+          "href": "/staff/attendance.php"
+        },
+        {
+          "label": "Open register",
+          "href": "/students/attendance.php"
+        },
+        {
+          "label": "Open inbox",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Open transport board \u2192",
+          "href": "/transport/index.php"
+        },
+        {
+          "label": "All tasks \u2192",
+          "href": "/tasks/tasks.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-admin-390.png"
+  },
+  {
+    "role": "admin",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/index.php",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ],
+      "classNames": [],
+      "cover": false,
+      "scrollY": 0,
+      "notification": null,
+      "heading": "Good afternoon, DemoSchool today",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nGood afternoon, Demo\nAll apps\n+ New child\nChildren in today\n3 / 4\n1 class not fully marked\nFees collected, December\n\u20b90\n\u20b90 overdue\nAdmissions open\n1\n0 follow-ups due\nStaff in today\n1 / 9\n0 marked on leave\nWaiting on you\nReview and decide\n\nNothing waiting for review. Your queues are clear.\n\nAttendance by class\nOpen register\nNursery \u00b7 A \u00b7 QA Teacher\nAll marked\n\n2 present \u00b7 1 late \u00b7 0 absent \u00b7 3 total\n\nNursery \u00b7 B \u00b7 QA Restricted\n1 unmarked\n\n0 present \u00b7 0 late \u00b7 0 absent \u00b7 1 total\n\nYOUR INBOX\n\n1 unread notification\n\nSchool updates and requests sent to you.\n\nOpen inbox\n\nTRANSPORT TODAY\n\n0 trips running\n\n0 completed \u00b7 1 scheduled \u00b7 1 total\n\nOpen transport board\n\u2192\n\nCOMING UP\n\nTasks due next\n\nNo open tasks with an upcoming due date.\n\nAll tasks\n\u2192\nMy attendance\n\nNot checked in yet\n\nCheck in",
+      "links": [
+        {
+          "label": "All apps",
+          "href": "/index.php?all=1"
+        },
+        {
+          "label": "+ New child",
+          "href": "/students/edit.php"
+        },
+        {
+          "label": "Children in today\n                3 / 4\n                1 class not fully marked",
+          "href": "/students/attendance.php"
+        },
+        {
+          "label": "Fees collected, December\n                \u20b90\n                \u20b90 overdue",
+          "href": "/money.php"
+        },
+        {
+          "label": "Admissions open\n                1\n                0 follow-ups due",
+          "href": "/crm/index.php"
+        },
+        {
+          "label": "Staff in today\n                1 / 9\n                0 marked on leave",
+          "href": "/staff/attendance.php"
+        },
+        {
+          "label": "Open register",
+          "href": "/students/attendance.php"
+        },
+        {
+          "label": "Open inbox",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Open transport board \u2192",
+          "href": "/transport/index.php"
+        },
+        {
+          "label": "All tasks \u2192",
+          "href": "/tasks/tasks.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-admin-1366.png"
+  },
+  {
+    "role": "teacher",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ],
+      "classNames": [
+        "Arun Demo",
+        "Asha Demo",
+        "Mira Demo"
+      ],
+      "cover": false,
+      "scrollY": 0,
+      "notification": {
+        "top": 32.234375,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Good afternoon, QA",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nGood afternoon, QA\nStart your day\nRecord your arrival for today\nCheck in\n\nNURSERY \u00b7 3 CHILDREN\n\nAttendance is saved\nAD\nAD\nMD\nReview attendance\nNeeds you today\n3 items\nAssess 3 children for December\n0 of 3 in my class done\n\u203a\nWeekly plan\nOpen your classroom plan\n\u203a\nMaterials check\nOpen today's checklist\n\u203a\nNote an observation\nApply for leave\nMy duties\nMy duties\n0 of 2 done\nPrepare classroom shelf\nToday\nSubmit weekly plan\nThis week \u00b7 Plan Mon\u2013Sat activities and materials, then submit for Principal review.\nOpen plan \u2192\nView all duties \u00b7 2 pending\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192\nCovering another class?\nMy class attendance Saved for today",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Review attendance",
+          "href": "#my-class-attendance"
+        },
+        {
+          "label": "Assess 3 children for December0 of 3 in my class done\u203a",
+          "href": "/assessment/index.php"
+        },
+        {
+          "label": "Weekly planOpen your classroom plan\u203a",
+          "href": "/plans/index.php"
+        },
+        {
+          "label": "Materials checkOpen today's checklist\u203a",
+          "href": "/materials/daily.php"
+        },
+        {
+          "label": "Note an observation",
+          "href": "/assessment/index.php"
+        },
+        {
+          "label": "Apply for leave",
+          "href": "/staff/leave.php"
+        },
+        {
+          "label": "My duties",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "ADArun DemoPresent",
+          "href": "/students/view.php?id=2"
+        },
+        {
+          "label": "ADAsha DemoLate",
+          "href": "/students/view.php?id=1"
+        },
+        {
+          "label": "MDMira DemoPresent",
+          "href": "/students/view.php?id=3"
+        },
+        {
+          "label": "Open plan \u2192",
+          "href": "/plans/edit.php?week=2026-W49"
+        },
+        {
+          "label": "View all duties \u00b7 2 pending \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        },
+        {
+          "label": "Full page",
+          "href": "/students/attendance.php"
+        },
+        {
+          "label": "Arun Demo",
+          "href": "/students/view.php?id=2"
+        },
+        {
+          "label": "Asha Demo",
+          "href": "/students/view.php?id=1"
+        },
+        {
+          "label": "Mira Demo",
+          "href": "/students/view.php?id=3"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-teacher-390.png"
+  },
+  {
+    "role": "teacher",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ],
+      "classNames": [
+        "Arun Demo",
+        "Asha Demo",
+        "Mira Demo"
+      ],
+      "cover": false,
+      "scrollY": 0,
+      "notification": {
+        "top": 23.3125,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Good afternoon, QA",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nGood afternoon, QA\nStart your day\nRecord your arrival for today\nCheck in\nMy class today\n3 children\n1 grade \u00b7 0 attendance unsaved\nDecember assessments\n0 of 3\nMy duties\n2 pending\n0 completed in current periods\nMy leave\n0 days\nAvailable balance\n\nNURSERY \u00b7 3 CHILDREN\n\nAttendance is saved\nAD\nAD\nMD\nReview attendance\nNeeds you today\n3 items\nAssess 3 children for December\n0 of 3 in my class done\n\u203a\nWeekly plan\nOpen your classroom plan\n\u203a\nMaterials check\nOpen today's checklist\n\u203a\nNote an observation\nApply for leave\nMy duties\nNursery at a glance\n3 children\nAD\nArun Demo\nPresent\nAD\nAsha Demo\nLate\nMD\nMira Demo\nPresent\nMy duties\n0 of 2 done\nPrepare classroom shelf\nToday\nSubmit weekly plan\nThis week \u00b7 Plan Mon\u2013Sat activities and materials, then submit for Principal review.\nOpen plan \u2192\nView all duties \u00b7 2 pending\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192\nCovering another class?\nMy class attendance Saved for today",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Review attendance",
+          "href": "#my-class-attendance"
+        },
+        {
+          "label": "Assess 3 children for December0 of 3 in my class done\u203a",
+          "href": "/assessment/index.php"
+        },
+        {
+          "label": "Weekly planOpen your classroom plan\u203a",
+          "href": "/plans/index.php"
+        },
+        {
+          "label": "Materials checkOpen today's checklist\u203a",
+          "href": "/materials/daily.php"
+        },
+        {
+          "label": "Note an observation",
+          "href": "/assessment/index.php"
+        },
+        {
+          "label": "Apply for leave",
+          "href": "/staff/leave.php"
+        },
+        {
+          "label": "My duties",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "ADArun DemoPresent",
+          "href": "/students/view.php?id=2"
+        },
+        {
+          "label": "ADAsha DemoLate",
+          "href": "/students/view.php?id=1"
+        },
+        {
+          "label": "MDMira DemoPresent",
+          "href": "/students/view.php?id=3"
+        },
+        {
+          "label": "Open plan \u2192",
+          "href": "/plans/edit.php?week=2026-W49"
+        },
+        {
+          "label": "View all duties \u00b7 2 pending \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        },
+        {
+          "label": "Full page",
+          "href": "/students/attendance.php"
+        },
+        {
+          "label": "Arun Demo",
+          "href": "/students/view.php?id=2"
+        },
+        {
+          "label": "Asha Demo",
+          "href": "/students/view.php?id=1"
+        },
+        {
+          "label": "Mira Demo",
+          "href": "/students/view.php?id=3"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-teacher-1366.png"
+  },
+  {
+    "role": "cover",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [],
+      "classNames": [],
+      "cover": true,
+      "scrollY": 0,
+      "notification": {
+        "top": 32.234375,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Good afternoon, QA",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nGood afternoon, QA\nStart your day\nRecord your arrival for today\nCheck in\nWHICH CLASS ARE YOU COVERING?\n\nChoose a class to open today's attendance.\n\nClass to cover\nN\nNursery\n4 enrolled children\nOpen class attendance\nNeeds you today\n1 item\nWeekly plan\nOpen your classroom plan\n\u203a\nApply for leave\nMy duties\nMy duties\n0 of 2 done\nCover Nursery group\nToday\nSubmit weekly plan\nThis week \u00b7 Plan Mon\u2013Sat activities and materials, then submit for Principal review.\nOpen plan \u2192\nView all duties \u00b7 2 pending\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Weekly planOpen your classroom plan\u203a",
+          "href": "/plans/index.php"
+        },
+        {
+          "label": "Apply for leave",
+          "href": "/staff/leave.php"
+        },
+        {
+          "label": "My duties",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "Open plan \u2192",
+          "href": "/plans/edit.php?week=2026-W49"
+        },
+        {
+          "label": "View all duties \u00b7 2 pending \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-cover-390.png"
+  },
+  {
+    "role": "cover",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [],
+      "classNames": [],
+      "cover": true,
+      "scrollY": 0,
+      "notification": {
+        "top": 23.3125,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Good afternoon, QA",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nGood afternoon, QA\nStart your day\nRecord your arrival for today\nCheck in\nWHICH CLASS ARE YOU COVERING?\n\nChoose a class to open today's attendance.\n\nClass to cover\nN\nNursery\n4 enrolled children\nOpen class attendance\nNeeds you today\n1 item\nWeekly plan\nOpen your classroom plan\n\u203a\nApply for leave\nMy duties\nMy duties\n0 of 2 done\nCover Nursery group\nToday\nSubmit weekly plan\nThis week \u00b7 Plan Mon\u2013Sat activities and materials, then submit for Principal review.\nOpen plan \u2192\nView all duties \u00b7 2 pending\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Weekly planOpen your classroom plan\u203a",
+          "href": "/plans/index.php"
+        },
+        {
+          "label": "Apply for leave",
+          "href": "/staff/leave.php"
+        },
+        {
+          "label": "My duties",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "Open plan \u2192",
+          "href": "/plans/edit.php?week=2026-W49"
+        },
+        {
+          "label": "View all duties \u00b7 2 pending \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-cover-1366.png"
+  },
+  {
+    "role": "unassigned",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [],
+      "classNames": [],
+      "cover": false,
+      "scrollY": 0,
+      "notification": {
+        "top": 32.234375,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Good afternoon, QA",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nGood afternoon, QA\nStart your day\nRecord your arrival for today\nCheck in\nYour classroom\n\nNo class is assigned to you yet. Ask an admin to assign your students.\n\nNeeds you today\n1 item\nWeekly plan\nOpen your classroom plan\n\u203a\nApply for leave\nMy duties\nMy duties\n0 of 2 done\nReview assigned training\nToday\nSubmit weekly plan\nThis week \u00b7 Plan Mon\u2013Sat activities and materials, then submit for Principal review.\nOpen plan \u2192\nView all duties \u00b7 2 pending\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Weekly planOpen your classroom plan\u203a",
+          "href": "/plans/index.php"
+        },
+        {
+          "label": "Apply for leave",
+          "href": "/staff/leave.php"
+        },
+        {
+          "label": "My duties",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "Open plan \u2192",
+          "href": "/plans/edit.php?week=2026-W49"
+        },
+        {
+          "label": "View all duties \u00b7 2 pending \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-unassigned-390.png"
+  },
+  {
+    "role": "unassigned",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [],
+      "classNames": [],
+      "cover": false,
+      "scrollY": 0,
+      "notification": {
+        "top": 23.3125,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Good afternoon, QA",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nGood afternoon, QA\nStart your day\nRecord your arrival for today\nCheck in\nYour classroom\n\nNo class is assigned to you yet. Ask an admin to assign your students.\n\nNeeds you today\n1 item\nWeekly plan\nOpen your classroom plan\n\u203a\nApply for leave\nMy duties\nMy duties\n0 of 2 done\nReview assigned training\nToday\nSubmit weekly plan\nThis week \u00b7 Plan Mon\u2013Sat activities and materials, then submit for Principal review.\nOpen plan \u2192\nView all duties \u00b7 2 pending\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Weekly planOpen your classroom plan\u203a",
+          "href": "/plans/index.php"
+        },
+        {
+          "label": "Apply for leave",
+          "href": "/staff/leave.php"
+        },
+        {
+          "label": "My duties",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "Open plan \u2192",
+          "href": "/plans/edit.php?week=2026-W49"
+        },
+        {
+          "label": "View all duties \u00b7 2 pending \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-unassigned-1366.png"
+  },
+  {
+    "role": "aya",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [],
+      "classNames": [],
+      "cover": false,
+      "scrollY": 0,
+      "notification": {
+        "top": 32.234375,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Hello, QA",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nHello, QA\nChecked in at 4:32 PM\nCheck out\nMy duties\n1 of 1 done\nPrepare afternoon snacks\nToday\nView all duties\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "View all duties \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-aya-390.png"
+  },
+  {
+    "role": "aya",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [],
+      "classNames": [],
+      "cover": false,
+      "scrollY": 0,
+      "notification": {
+        "top": 23.3125,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Hello, QA",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nHello, QA\nChecked in at 4:32 PM\nCheck out\nMy duties\n1 of 1 done\nPrepare afternoon snacks\nToday\nView all duties\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "View all duties \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-aya-1366.png"
+  },
+  {
+    "role": "driver",
+    "width": 390,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ],
+      "classNames": [],
+      "cover": false,
+      "scrollY": 0,
+      "notification": {
+        "top": 32.234375,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Hello, QA",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nHello, QA\nI'm here\nRecord your arrival for today\nCheck in\n\nTRANSPORT TODAY\n\nQA Nursery route\n\nMorning pickup \u00b7 8:30 AM \u00b7 Not started\n\nQA School Van\n\nOpen trip\nMy duties\n0 of 1 done\nCheck vehicle before pickup\nToday\nView all duties \u00b7 1 pending\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Open trip",
+          "href": "/transport/trip.php?id=1"
+        },
+        {
+          "label": "View all duties \u00b7 1 pending \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-driver-390.png"
+  },
+  {
+    "role": "driver",
+    "width": 1366,
+    "navigation": "Navigated to http://127.0.0.1:3000/index.php (200)",
+    "state": {
+      "path": "/today.php",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ],
+      "classNames": [],
+      "cover": false,
+      "scrollY": 0,
+      "notification": {
+        "top": 23.3125,
+        "height": 44,
+        "width": 44,
+        "display": "grid"
+      },
+      "heading": "Hello, QA",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Saturday, 5 December\n\nHello, QA\nI'm here\nRecord your arrival for today\nCheck in\n\nTRANSPORT TODAY\n\nQA Nursery route\n\nMorning pickup \u00b7 8:30 AM \u00b7 Not started\n\nQA School Van\n\nOpen trip\nMy duties\n0 of 1 done\nCheck vehicle before pickup\nToday\nView all duties \u00b7 1 pending\n\u2192\nMy leave\n\n0 days\navailable\n\nView leave and requests\n\u2192",
+      "links": [
+        {
+          "label": "",
+          "href": "/notifications.php"
+        },
+        {
+          "label": "Open trip",
+          "href": "/transport/trip.php?id=1"
+        },
+        {
+          "label": "View all duties \u00b7 1 pending \u2192",
+          "href": "/duties/index.php"
+        },
+        {
+          "label": "View leave and requests \u2192",
+          "href": "/staff/leave.php"
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-driver-1366.png"
+  }
+]

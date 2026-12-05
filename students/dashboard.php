@@ -2,8 +2,7 @@
 /**
  * students/dashboard.php — interactive students dashboard.
  *
- * Charts (Chart.js via jsdelivr — same CDN pattern as the admissions
- * dashboard):
+ * Charts (self-hosted Chart.js 4.4.3):
  *   - Children per class (click a bar → filtered roster)
  *   - Attendance rate per school day, last 30 days
  *   - New joiners per month (selectable 3/6/12-month window)
@@ -237,10 +236,10 @@ require __DIR__ . '/../includes/header.php';
 </div>
 <?php endif; ?>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/assets/vendor/chart.js-4.4.3/chart.umd.min.js"></script>
 <script>
 (() => {
-    if (typeof Chart === 'undefined') return;   // CDN failed — leave the page usable
+    if (typeof Chart === 'undefined') return;   // Asset failed — leave the page usable
     const PINK = '#e91e63', GREEN = '#66bb6a',
           PALETTE = ['#e91e63','#66bb6a','#42a5f5','#f5b342','#ab47bc','#26a69a','#ef5350','#8d6e63'];
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;

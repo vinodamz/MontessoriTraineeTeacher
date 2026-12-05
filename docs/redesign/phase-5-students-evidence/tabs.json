@@ -1,0 +1,973 @@
+[
+  {
+    "role": "admin",
+    "path": "/students/edit.php?id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/edit.php?id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [],
+      "text": "Edit student\n\nAsha Demo Nursery\n\nCancel\nBasic details\nFirst name *\nLast name\nAdmission number\nGrade *\n\u2014\nDaycare\nPlaygroup\nNursery\nLKG\nUKG\nClass teacher *\n\u2014\nDemo Admin\nQA Cover Teacher\nQA Restricted\nQA Teacher\nQA Unassigned\nGender\n\u2014\nMale\nFemale\nOther\nDate of birth\nJoining date\nBlood group\nActive\nAllergies\nMedical notes\nPhoto\nChild photo\n\nNo photo on file.\n\nUpload new photo\n\nJPG / PNG / WebP / GIF, max 5 MB.\n\nEnrollment\nAcademic year\n2026-27\n2025-26\n2027-28\nStatus\nEnrolled\nPromoted\nWithdrawn\nGraduated\nOn break\nWaiting for parent\nEnd date\nReason\n\u2014 pick one \u2014\nFamily relocated\nFinancial difficulty\nDistance / commute\nUnhappy with school\nMedical / health\nSwitched to another school\nHomeschooling\nBehavioural concerns\nCompleted UKG / graduated\nOther (see notes)\nNotes (required if reason = Other)\nAddress & emergency\nHome address (current / local)\nPermanent address (home town)\nPickup person\nPickup phone\nEmergency contact name\nEmergency contact phone\nParents & guardians\n\nTick one as primary \u2014 that's the first point of contact. Leave the name blank to remove a row.\n\nName\nRelation\nFather\nMother\nGuardian\nOther\nPhone\nEmail\nOccupation\nAddress\nPrimary\nRemove\nName\nRelation\nFather\nMother\nGuardian\nOther\nPhone\nEmail\nOccupation\nAddress\nPrimary\nRemove\nName\nRelation\nFather\nMother\nGuardian\nOther\nPhone\nEmail\nOccupation\nAddress\nPrimary\nSave changes\nCancel"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/edit.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/edit.php?id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/edit.php?id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [],
+      "text": "Edit student\n\nAsha Demo Nursery\n\nCancel\nBasic details\nFirst name *\nLast name\nAdmission number\nGrade *\n\u2014\nDaycare\nPlaygroup\nNursery\nLKG\nUKG\nClass teacher *\n\u2014\nDemo Admin\nQA Cover Teacher\nQA Restricted\nQA Teacher\nQA Unassigned\nGender\n\u2014\nMale\nFemale\nOther\nDate of birth\nJoining date\nBlood group\nActive\nAllergies\nMedical notes\nPhoto\nChild photo\n\nNo photo on file.\n\nUpload new photo\n\nJPG / PNG / WebP / GIF, max 5 MB.\n\nEnrollment\nAcademic year\n2026-27\n2025-26\n2027-28\nStatus\nEnrolled\nPromoted\nWithdrawn\nGraduated\nOn break\nWaiting for parent\nEnd date\nReason\n\u2014 pick one \u2014\nFamily relocated\nFinancial difficulty\nDistance / commute\nUnhappy with school\nMedical / health\nSwitched to another school\nHomeschooling\nBehavioural concerns\nCompleted UKG / graduated\nOther (see notes)\nNotes (required if reason = Other)\nAddress & emergency\nHome address (current / local)\nPermanent address (home town)\nPickup person\nPickup phone\nEmergency contact name\nEmergency contact phone\nParents & guardians\n\nTick one as primary \u2014 that's the first point of contact. Leave the name blank to remove a row.\n\nName\nRelation\nFather\nMother\nGuardian\nOther\nPhone\nEmail\nOccupation\nAddress\nPrimary\nRemove\nName\nRelation\nFather\nMother\nGuardian\nOther\nPhone\nEmail\nOccupation\nAddress\nPrimary\nRemove\nName\nRelation\nFather\nMother\nGuardian\nOther\nPhone\nEmail\nOccupation\nAddress\nPrimary\nSave changes\nCancel"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/edit.php?id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/documents.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/documents.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Documents\n\nAsha Demo \u00b7 Nursery\n\n\u2190 Students\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nUpload a document\nFile (up to 10.0 MB \u2014 PDF / image / Word / Excel / TXT)\nTitle\nCategory\nBirth certificate\nVaccination record\nID proof\nMedical\nSchool / academic\nOther\nUpload\nFiles on record\n\nNo documents uploaded yet."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/documents.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/documents.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/documents.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Documents\n\nAsha Demo \u00b7 Nursery\n\n\u2190 Students\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nUpload a document\nFile (up to 10.0 MB \u2014 PDF / image / Word / Excel / TXT)\nTitle\nCategory\nBirth certificate\nVaccination record\nID proof\nMedical\nSchool / academic\nOther\nUpload\nFiles on record\n\nNo documents uploaded yet."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/documents.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "regions": [
+        {
+          "label": "Monthly attendance summary",
+          "tabindex": 0,
+          "width": 304,
+          "scrollWidth": 528
+        },
+        {
+          "label": "Daily attendance records",
+          "tabindex": 0,
+          "width": 304,
+          "scrollWidth": 416
+        }
+      ],
+      "keyboardScrollLeft": 3
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "regions": [
+        {
+          "label": "Monthly attendance summary",
+          "tabindex": 0,
+          "width": 1020,
+          "scrollWidth": 1020
+        },
+        {
+          "label": "Daily attendance records",
+          "tabindex": 0,
+          "width": 1020,
+          "scrollWidth": 1020
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/fees.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/fees.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Fees\n\nAsha Demo \u00b7 Nursery \u00b7 Billed \u20b9731.25 \u00b7 Paid \u20b90.00 \u00b7 Due \u20b9731.25\n\n\u2190 Students\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nNew invoice\nInvoices\nQA P5 OWN FEES\n\u00b7 Dec-26\n\u20b9731.25 \u00b7 paid \u20b90.00 \u00b7\nOpen\nBal \u20b9731.25\n\nIssued 2026-12-05 \u00b7 Due 2026-12-05\n\nSynthetic local Phase5 permission fixture\n\nNo payments recorded against this invoice yet.\n\nRecord a payment\nDelete invoice \nOpen\nPaid\nPartial\nWaived\nCancelled"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/fees.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/fees.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/fees.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Fees\n\nAsha Demo \u00b7 Nursery \u00b7 Billed \u20b9731.25 \u00b7 Paid \u20b90.00 \u00b7 Due \u20b9731.25\n\n\u2190 Students\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nNew invoice\nInvoices\nQA P5 OWN FEES\n\u00b7 Dec-26\n\u20b9731.25 \u00b7 paid \u20b90.00 \u00b7\nOpen\nBal \u20b9731.25\n\nIssued 2026-12-05 \u00b7 Due 2026-12-05\n\nSynthetic local Phase5 permission fixture\n\nNo payments recorded against this invoice yet.\n\nRecord a payment\nDelete invoice \nOpen\nPaid\nPartial\nWaived\nCancelled"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/fees.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/learning.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/learning.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Learning\n\nAsha Demo \u00b7 Nursery \u00b7 QA Teacher\n\nFull progress & chart\nAssess Dec 2026\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nStatus\n\nNo first assessment yet Add it\n\nDec 2026 assessed \u2713\n\nRecent monthly scores\n\nNo monthly assessments recorded yet. They'll appear here once the teacher assesses a month."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/learning.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "admin",
+    "path": "/students/learning.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/learning.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Learning\n\nAsha Demo \u00b7 Nursery \u00b7 QA Teacher\n\nFull progress & chart\nAssess Dec 2026\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nStatus\n\nNo first assessment yet Add it\n\nDec 2026 assessed \u2713\n\nRecent monthly scores\n\nNo monthly assessments recorded yet. They'll appear here once the teacher assesses a month."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/learning.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "teacher",
+    "path": "/students/learning.php?student_id=4",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/learning.php?student_id=4 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=4",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=4",
+          "active": "page"
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=4#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Learning\n\nLina Restricted \u00b7 Nursery \u00b7 QA Restricted\n\nFull progress & chart\nAssess Dec 2026\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nStatus\n\nNo first assessment yet Add it\n\nDec 2026 assessed \u2713\n\nRecent monthly scores\n\nNo monthly assessments recorded yet. They'll appear here once the teacher assesses a month."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/learning.php?student_id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "teacher",
+    "path": "/students/learning.php?student_id=4",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/learning.php?student_id=4 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=4",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=4",
+          "active": "page"
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=4#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Learning\n\nLina Restricted \u00b7 Nursery \u00b7 QA Restricted\n\nFull progress & chart\nAssess Dec 2026\nOverview\nAttendance\nLearning\nFees\nDocuments\nParents\nStatus\n\nNo first assessment yet Add it\n\nDec 2026 assessed \u2713\n\nRecent monthly scores\n\nNo monthly assessments recorded yet. They'll appear here once the teacher assesses a month."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/learning.php?student_id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "students-only",
+    "path": "/students/documents.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/documents.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Documents\n\nAsha Demo \u00b7 Nursery\n\n\u2190 Students\nOverview\nAttendance\nFees\nDocuments\nParents\nUpload a document\nFile (up to 10.0 MB \u2014 PDF / image / Word / Excel / TXT)\nTitle\nCategory\nBirth certificate\nVaccination record\nID proof\nMedical\nSchool / academic\nOther\nUpload\nFiles on record\n\nNo documents uploaded yet."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/documents.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "students-only",
+    "path": "/students/documents.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/documents.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Documents\n\nAsha Demo \u00b7 Nursery\n\n\u2190 Students\nOverview\nAttendance\nFees\nDocuments\nParents\nUpload a document\nFile (up to 10.0 MB \u2014 PDF / image / Word / Excel / TXT)\nTitle\nCategory\nBirth certificate\nVaccination record\nID proof\nMedical\nSchool / academic\nOther\nUpload\nFiles on record\n\nNo documents uploaded yet."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/documents.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "students-only",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Attendance\n\nAsha Demo \u00b7 Nursery \u00b7 QA Teacher\n\n\u2190 Students\nMark today\nOverview\nAttendance\nFees\nDocuments\nParents\nMonthly summary (this academic year)\nMONTH\tPRESENT\tABSENT\tLATE\tEXCUSED\tHOLIDAY\t%\nDec 2026\t0\t0\t0\t1\t0\t0%\nDecember 2026\n\u2039 Prev\nNext \u203a\nDATE\tSTATUS\tNOTES\tMARKED BY\tAT\nSat 5 Dec\tExcused\tQA Phase4 attendance roundtrip\tQA Teacher\t2026-12-05 16:03"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "students-only",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Attendance\n\nAsha Demo \u00b7 Nursery \u00b7 QA Teacher\n\n\u2190 Students\nMark today\nOverview\nAttendance\nFees\nDocuments\nParents\nMonthly summary (this academic year)\nMONTH\tPRESENT\tABSENT\tLATE\tEXCUSED\tHOLIDAY\t%\nDec 2026\t0\t0\t0\t1\t0\t0%\nDecember 2026\n\u2039 Prev\nNext \u203a\nDATE\tSTATUS\tNOTES\tMARKED BY\tAT\nSat 5 Dec\tExcused\tQA Phase4 attendance roundtrip\tQA Teacher\t2026-12-05 16:03"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "students-only",
+    "path": "/students/fees.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/fees.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Fees\n\nAsha Demo \u00b7 Nursery \u00b7 Billed \u20b9731.25 \u00b7 Paid \u20b90.00 \u00b7 Due \u20b9731.25\n\n\u2190 Students\nOverview\nAttendance\nFees\nDocuments\nParents\nNew invoice\nInvoices\nQA P5 OWN FEES\n\u00b7 Dec-26\n\u20b9731.25 \u00b7 paid \u20b90.00 \u00b7\nOpen\nBal \u20b9731.25\n\nIssued 2026-12-05 \u00b7 Due 2026-12-05\n\nSynthetic local Phase5 permission fixture\n\nNo payments recorded against this invoice yet.\n\nRecord a payment\nDelete invoice \nOpen\nPaid\nPartial\nWaived\nCancelled"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/fees.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "students-only",
+    "path": "/students/fees.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/fees.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=1",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Fees",
+          "href": "/students/fees.php?student_id=1",
+          "active": "page"
+        },
+        {
+          "text": "Documents",
+          "href": "/students/documents.php?student_id=1",
+          "active": null
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=1#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Fees\n\nAsha Demo \u00b7 Nursery \u00b7 Billed \u20b9731.25 \u00b7 Paid \u20b90.00 \u00b7 Due \u20b9731.25\n\n\u2190 Students\nOverview\nAttendance\nFees\nDocuments\nParents\nNew invoice\nInvoices\nQA P5 OWN FEES\n\u00b7 Dec-26\n\u20b9731.25 \u00b7 paid \u20b90.00 \u00b7\nOpen\nBal \u20b9731.25\n\nIssued 2026-12-05 \u00b7 Due 2026-12-05\n\nSynthetic local Phase5 permission fixture\n\nNo payments recorded against this invoice yet.\n\nRecord a payment\nDelete invoice \nOpen\nPaid\nPartial\nWaived\nCancelled"
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/fees.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "students-only",
+    "path": "/students/learning.php?student_id=1",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/learning.php?student_id=1 (403)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [],
+      "text": "Forbidden \u2014 the Learning tab needs the assessment module."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/learning.php?student_id=1) ---\n[2026-12-05T11:39:50.150Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "students-only",
+    "path": "/students/learning.php?student_id=1",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/learning.php?student_id=1 (403)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [],
+      "text": "Forbidden \u2014 the Learning tab needs the assessment module."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/learning.php?student_id=1) ---\n[2026-12-05T11:39:50.331Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/documents.php?student_id=4",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/documents.php?student_id=4 (403)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [],
+      "text": "Forbidden \u2014 you do not have the students module."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/documents.php?student_id=4) ---\n[2026-12-05T11:40:03.340Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/documents.php?student_id=4",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/documents.php?student_id=4 (403)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [],
+      "text": "Forbidden \u2014 you do not have the students module."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/documents.php?student_id=4) ---\n[2026-12-05T11:40:03.515Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/attendance_history.php?student_id=4",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=4 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "regions": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/attendance_history.php?student_id=4",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=4 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "regions": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/fees.php?student_id=4",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/fees.php?student_id=4 (403)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [],
+      "text": "Forbidden \u2014 fees require the students module."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/fees.php?student_id=4) ---\n[2026-12-05T11:40:04.180Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/fees.php?student_id=4",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/fees.php?student_id=4 (403)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [],
+      "text": "Forbidden \u2014 fees require the students module."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/fees.php?student_id=4) ---\n[2026-12-05T11:40:04.415Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/learning.php?student_id=4",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/learning.php?student_id=4 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=4",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=4",
+          "active": "page"
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=4#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Learning\n\nLina Restricted \u00b7 Nursery \u00b7 QA Restricted\n\nFull progress & chart\nAssess Dec 2026\nOverview\nAttendance\nLearning\nParents\nStatus\n\nNo first assessment yet Add it\n\nDec 2026 assessed \u2713\n\nRecent monthly scores\n\nNo monthly assessments recorded yet. They'll appear here once the teacher assesses a month."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/learning.php?student_id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "restricted",
+    "path": "/students/learning.php?student_id=4",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/learning.php?student_id=4 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "tabs": [
+        {
+          "text": "Overview",
+          "href": "/students/view.php?id=4",
+          "active": null
+        },
+        {
+          "text": "Attendance",
+          "href": "/students/attendance_history.php?student_id=4",
+          "active": null
+        },
+        {
+          "text": "Learning",
+          "href": "/students/learning.php?student_id=4",
+          "active": "page"
+        },
+        {
+          "text": "Parents",
+          "href": "/students/view.php?id=4#student-parents",
+          "active": null
+        }
+      ],
+      "text": "Learning\n\nLina Restricted \u00b7 Nursery \u00b7 QA Restricted\n\nFull progress & chart\nAssess Dec 2026\nOverview\nAttendance\nLearning\nParents\nStatus\n\nNo first assessment yet Add it\n\nDec 2026 assessed \u2713\n\nRecent monthly scores\n\nNo monthly assessments recorded yet. They'll appear here once the teacher assesses a month."
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/learning.php?student_id=4) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "teacher",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "regions": [
+        {
+          "label": "Monthly attendance summary",
+          "tabindex": 0,
+          "width": 304,
+          "scrollWidth": 528
+        },
+        {
+          "label": "Daily attendance records",
+          "tabindex": 0,
+          "width": 304,
+          "scrollWidth": 416
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "teacher",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (200)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "regions": [
+        {
+          "label": "Monthly attendance summary",
+          "tabindex": 0,
+          "width": 1020,
+          "scrollWidth": 1020
+        },
+        {
+          "label": "Daily attendance records",
+          "tabindex": 0,
+          "width": 1020,
+          "scrollWidth": 1020
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "aya",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (403)",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "regions": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n[2026-12-05T11:43:55.747Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  },
+  {
+    "role": "aya",
+    "path": "/students/attendance_history.php?student_id=1",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/students/attendance_history.php?student_id=1 (403)",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "regions": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/students/attendance_history.php?student_id=1) ---\n[2026-12-05T11:43:55.967Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---"
+  }
+]

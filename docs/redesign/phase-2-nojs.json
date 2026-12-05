@@ -1,0 +1,38 @@
+[
+  {
+    "role": "admin",
+    "pass": true,
+    "state": {
+      "ready": false,
+      "sidebar": "flex",
+      "position": "static",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "navigation": "Native anchor opened duties without application JavaScript"
+  },
+  {
+    "role": "teacher",
+    "pass": true,
+    "state": {
+      "ready": false,
+      "sidebar": "flex",
+      "position": "static",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "navigation": "Native anchor opened duties without application JavaScript"
+  },
+  {
+    "role": "support",
+    "pass": true,
+    "state": {
+      "ready": false,
+      "sidebar": "flex",
+      "position": "static",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "navigation": "Native anchor opened duties without application JavaScript"
+  }
+]

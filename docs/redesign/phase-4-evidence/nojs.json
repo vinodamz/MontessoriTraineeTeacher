@@ -1,0 +1,82 @@
+[
+  {
+    "page": "attendance",
+    "pass": true,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "controlCount": 3,
+      "formMethod": "post",
+      "csrf": true,
+      "submit": true,
+      "nativeForms": true,
+      "phpWarning": false
+    },
+    "note": "Native fields and submit controls available; no mutation in this capture"
+  },
+  {
+    "page": "observation",
+    "pass": true,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "controlCount": 31,
+      "formMethod": "post",
+      "csrf": true,
+      "submit": true,
+      "nativeForms": true,
+      "phpWarning": false
+    },
+    "note": "Native fields and submit controls available; no mutation in this capture"
+  },
+  {
+    "page": "materials",
+    "pass": true,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "controlCount": 147,
+      "formMethod": "post",
+      "csrf": true,
+      "submit": true,
+      "nativeForms": true,
+      "phpWarning": false
+    },
+    "note": "Native fields and submit controls available; no mutation in this capture"
+  },
+  {
+    "page": "leave",
+    "pass": true,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "controlCount": 1,
+      "formMethod": "post",
+      "csrf": true,
+      "submit": true,
+      "nativeForms": true,
+      "phpWarning": false
+    },
+    "note": "Native fields and submit controls available; no mutation in this capture"
+  },
+  {
+    "page": "trip",
+    "pass": true,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "controlCount": 2,
+      "formMethod": "post",
+      "csrf": true,
+      "submit": true,
+      "nativeForms": true,
+      "phpWarning": false
+    },
+    "note": "Native fields and submit controls available; no mutation in this capture"
+  },
+  {
+    "page": "login",
+    "pass": true,
+    "note": "Explicit JavaScript requirement; authentication backend unchanged"
+  }
+]

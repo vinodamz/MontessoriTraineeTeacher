@@ -1,0 +1,1028 @@
+[
+  {
+    "role": "admin",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (200)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\n3 families shown \u00b7 Mine \u00b7 raw leads are in the Lead list\n\nBoard\nLead list\nCalendar\nReports\n+ New inquiry\nFilters Mine\nMore tools\nOpen in this view\n2\nOwner and search filters applied\nFollow-ups through 12 Dec\n0\nMine \u00b7 includes overdue and raw leads \u00b7 ignores search\nRaw leads\n3\nTeam total \u00b7 open the Lead list\n\nScroll across for every stage. Open a card's actions to change its stage or owner.\n\nNew inquiry\n1\n+\nQA Search Family\n\nLina Inquiry \u00b7 Nursery\n\nLocal QA\nActions Demo Admin\nIntro sent\n0\n+\n\nNo inquiries in this stage.\n\nDetails shared\n0\n+\n\nNo inquiries in this stage.\n\nCall requested\n0\n+\n\nNo inquiries in this stage.\n\nTour scheduled\n0\n+\n\nNo inquiries in this stage.\n\nSchool visited\n0\n+\n\nNo inquiries in this stage.\n\nApplication submitted\n0\n+\n\nNo inquiries in this stage.\n\nOffered\n1\n+\nQA Admissions Offered\n\nQA Child Offer \u00b7 Nursery\n\nReferral\nActions Demo Admin\nEnrolled\n0\n+\n\nNo inquiries in this stage.\n\nWaitlisted\n0\n+\n\nNo inquiries in this stage.\n\nFuture intake\n0\n+\n\nNo inquiries in this stage.\n\nLost\n1\n+\nQA Admissions Lost\nLow\n\nQA Child Lost \u00b7 Nursery\n\nReferral\n\nLost: Timing \u2014 not this year\n\nActions Demo Admin\nWhere these inquiries came from\n\nSource mix for 3 visible pipeline families.\n\nReferral\n2 \u00b7 67%\nLocal QA\n1 \u00b7 33%\nMonthly revenue projection\n\n\u20b941,850\n\nProbability-weighted across 14 open records with expected fees.\n\nIf all those records convert\n\u20b9126,000/month\n\nWhole team, including raw leads. Owner and search filters do not apply.\n\nFollow-ups due\nToday\u2019s calls\n\nMine \u00b7 overdue and through 12 Dec. Includes raw leads; search does not apply.\n\nNo follow-ups due in this owner view.",
+      "cards": [
+        {
+          "id": "1",
+          "stage": "new"
+        },
+        {
+          "id": "8",
+          "stage": "offered"
+        },
+        {
+          "id": "12",
+          "stage": "lost"
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-board-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (200)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\n3 families shown \u00b7 Mine \u00b7 raw leads are in the Lead list\n\nBoard\nLead list\nCalendar\nReports\n+ New inquiry\nFilters Mine\nMore tools\nOpen in this view\n2\nOwner and search filters applied\nFollow-ups through 12 Dec\n0\nMine \u00b7 includes overdue and raw leads \u00b7 ignores search\nRaw leads\n3\nTeam total \u00b7 open the Lead list\n\nScroll across for every stage. Open a card's actions to change its stage or owner.\n\nNew inquiry\n1\n+\nQA Search Family\n\nLina Inquiry \u00b7 Nursery\n\nLocal QA\nActions Demo Admin\nIntro sent\n0\n+\n\nNo inquiries in this stage.\n\nDetails shared\n0\n+\n\nNo inquiries in this stage.\n\nCall requested\n0\n+\n\nNo inquiries in this stage.\n\nTour scheduled\n0\n+\n\nNo inquiries in this stage.\n\nSchool visited\n0\n+\n\nNo inquiries in this stage.\n\nApplication submitted\n0\n+\n\nNo inquiries in this stage.\n\nOffered\n1\n+\nQA Admissions Offered\n\nQA Child Offer \u00b7 Nursery\n\nReferral\nActions Demo Admin\nEnrolled\n0\n+\n\nNo inquiries in this stage.\n\nWaitlisted\n0\n+\n\nNo inquiries in this stage.\n\nFuture intake\n0\n+\n\nNo inquiries in this stage.\n\nLost\n1\n+\nQA Admissions Lost\nLow\n\nQA Child Lost \u00b7 Nursery\n\nReferral\n\nLost: Timing \u2014 not this year\n\nActions Demo Admin\nWhere these inquiries came from\n\nSource mix for 3 visible pipeline families.\n\nReferral\n2 \u00b7 67%\nLocal QA\n1 \u00b7 33%\nMonthly revenue projection\n\n\u20b941,850\n\nProbability-weighted across 14 open records with expected fees.\n\nIf all those records convert\n\u20b9126,000/month\n\nWhole team, including raw leads. Owner and search filters do not apply.\n\nFollow-ups due\nToday\u2019s calls\n\nMine \u00b7 overdue and through 12 Dec. Includes raw leads; search does not apply.\n\nNo follow-ups due in this owner view.",
+      "cards": [
+        {
+          "id": "1",
+          "stage": "new"
+        },
+        {
+          "id": "8",
+          "stage": "offered"
+        },
+        {
+          "id": "12",
+          "stage": "lost"
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-board-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "board-all",
+    "path": "/crm/index.php?owner=all",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php?owner=all (200)",
+    "state": {
+      "path": "/crm/index.php?owner=all",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\n14 families shown \u00b7 Team \u00b7 raw leads are in the Lead list\n\nBoard\nLead list\nCalendar\nReports\n+ New inquiry\nFilters Team\nMore tools\nOpen in this view\n12\nOwner and search filters applied\nFollow-ups through 12 Dec\n3\nTeam \u00b7 includes overdue and raw leads \u00b7 ignores search\nRaw leads\n3\nTeam total \u00b7 open the Lead list\n\nScroll across for every stage. Open a card's actions to change its stage or owner.\n\nNew inquiry\n3\n+\nQA Admissions New Family\nHigh\n\nQA Child Picker \u00b7 Nursery\n\nWebsite\nActions QA Admissions Teacher\nQA Admissions Drag Family\n\nQA Child Drag \u00b7 Nursery\n\nReferral\nActions QA Admissions Teacher\nQA Search Family\n\nLina Inquiry \u00b7 Nursery\n\nLocal QA\nActions Demo Admin\nIntro sent\n1\n+\nQA Admissions Owner Family\n\nQA Child Reassign \u00b7 Nursery\n\nInstagram\nActions QA Admissions Teacher\nDetails shared\n1\n+\nQA Admissions Details\n\nQA Child Details \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nCall requested\n1\n+\nQA Admissions Call\nHigh\n\nQA Child Call \u00b7 Nursery\n\nReferral\nActions QA Admissions Teacher\nTour scheduled\n1\n+\nQA Admissions Support Tour\nHigh\n\nQA Child Tour \u00b7 Nursery\n\nWalk-in\nFollow-up 7 Dec \u00b7 11:50am\nActions QA Admissions Support\nSchool visited\n1\n+\nQA Admissions Unassigned Visit\n\nQA Child Visit \u00b7 Nursery\n\nReferral\nActions Unassigned\nApplication submitted\n1\n+\nQA Admissions Application\n\nQA Child Application \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nOffered\n1\n+\nQA Admissions Offered\n\nQA Child Offer \u00b7 Nursery\n\nReferral\nActions Demo Admin\nEnrolled\n1\n+\nQA Admissions Enrolled\n\nQA Child Enrolled \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nWaitlisted\n1\n+\nQA Admissions Waitlist\n\nQA Child Waitlist \u00b7 Nursery\n\nInstagram\nActions QA Admissions Teacher\nFuture intake\n1\n+\nQA Admissions Future\nLow\n\nQA Child Future \u00b7 LKG\n\nGoogle\nActions Unassigned\nLost\n1\n+\nQA Admissions Lost\nLow\n\nQA Child Lost \u00b7 Nursery\n\nReferral\n\nLost: Timing \u2014 not this year\n\nActions Demo Admin\nWhere these inquiries came from\n\nSource mix for 14 visible pipeline families.\n\nReferral\n5 \u00b7 36%\nWebsite\n4 \u00b7 29%\nInstagram\n2 \u00b7 14%\nWalk-in\n1 \u00b7 7%\nLocal QA\n1 \u00b7 7%\nGoogle\n1 \u00b7 7%\nMonthly revenue projection\n\n\u20b941,850\n\nProbability-weighted across 14 open records with expected fees.\n\nIf all those records convert\n\u20b9126,000/month\n\nWhole team, including raw leads. Owner and search filters do not apply.\n\nFollow-ups due\nToday\u2019s calls\n\nTeam \u00b7 overdue and through 12 Dec. Includes raw leads; search does not apply.\n\nQA Admissions Unassigned Visit\nNote \u00b7 3 Dec \u00b7 11:50am\nQA Admissions New Family\nNote \u00b7 4 Dec \u00b7 11:50am \u00b7 QA Admissions Teacher\nQA Admissions Support Tour\nNote \u00b7 7 Dec \u00b7 11:50am \u00b7 QA Admissions Support",
+      "cards": [
+        {
+          "id": "2",
+          "stage": "new"
+        },
+        {
+          "id": "3",
+          "stage": "new"
+        },
+        {
+          "id": "1",
+          "stage": "new"
+        },
+        {
+          "id": "4",
+          "stage": "intro_sent"
+        },
+        {
+          "id": "16",
+          "stage": "details_shared"
+        },
+        {
+          "id": "17",
+          "stage": "call_requested"
+        },
+        {
+          "id": "5",
+          "stage": "tour_scheduled"
+        },
+        {
+          "id": "6",
+          "stage": "school_visited"
+        },
+        {
+          "id": "7",
+          "stage": "application_submitted"
+        },
+        {
+          "id": "8",
+          "stage": "offered"
+        },
+        {
+          "id": "9",
+          "stage": "enrolled"
+        },
+        {
+          "id": "10",
+          "stage": "waitlisted"
+        },
+        {
+          "id": "11",
+          "stage": "future_intake"
+        },
+        {
+          "id": "12",
+          "stage": "lost"
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php?owner=all) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-board-all-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "board-all",
+    "path": "/crm/index.php?owner=all",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php?owner=all (200)",
+    "state": {
+      "path": "/crm/index.php?owner=all",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\n14 families shown \u00b7 Team \u00b7 raw leads are in the Lead list\n\nBoard\nLead list\nCalendar\nReports\n+ New inquiry\nFilters Team\nMore tools\nOpen in this view\n12\nOwner and search filters applied\nFollow-ups through 12 Dec\n3\nTeam \u00b7 includes overdue and raw leads \u00b7 ignores search\nRaw leads\n3\nTeam total \u00b7 open the Lead list\n\nScroll across for every stage. Open a card's actions to change its stage or owner.\n\nNew inquiry\n3\n+\nQA Admissions New Family\nHigh\n\nQA Child Picker \u00b7 Nursery\n\nWebsite\nActions QA Admissions Teacher\nQA Admissions Drag Family\n\nQA Child Drag \u00b7 Nursery\n\nReferral\nActions QA Admissions Teacher\nQA Search Family\n\nLina Inquiry \u00b7 Nursery\n\nLocal QA\nActions Demo Admin\nIntro sent\n1\n+\nQA Admissions Owner Family\n\nQA Child Reassign \u00b7 Nursery\n\nInstagram\nActions QA Admissions Teacher\nDetails shared\n1\n+\nQA Admissions Details\n\nQA Child Details \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nCall requested\n1\n+\nQA Admissions Call\nHigh\n\nQA Child Call \u00b7 Nursery\n\nReferral\nActions QA Admissions Teacher\nTour scheduled\n1\n+\nQA Admissions Support Tour\nHigh\n\nQA Child Tour \u00b7 Nursery\n\nWalk-in\nFollow-up 7 Dec \u00b7 11:50am\nActions QA Admissions Support\nSchool visited\n1\n+\nQA Admissions Unassigned Visit\n\nQA Child Visit \u00b7 Nursery\n\nReferral\nActions Unassigned\nApplication submitted\n1\n+\nQA Admissions Application\n\nQA Child Application \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nOffered\n1\n+\nQA Admissions Offered\n\nQA Child Offer \u00b7 Nursery\n\nReferral\nActions Demo Admin\nEnrolled\n1\n+\nQA Admissions Enrolled\n\nQA Child Enrolled \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nWaitlisted\n1\n+\nQA Admissions Waitlist\n\nQA Child Waitlist \u00b7 Nursery\n\nInstagram\nActions QA Admissions Teacher\nFuture intake\n1\n+\nQA Admissions Future\nLow\n\nQA Child Future \u00b7 LKG\n\nGoogle\nActions Unassigned\nLost\n1\n+\nQA Admissions Lost\nLow\n\nQA Child Lost \u00b7 Nursery\n\nReferral\n\nLost: Timing \u2014 not this year\n\nActions Demo Admin\nWhere these inquiries came from\n\nSource mix for 14 visible pipeline families.\n\nReferral\n5 \u00b7 36%\nWebsite\n4 \u00b7 29%\nInstagram\n2 \u00b7 14%\nWalk-in\n1 \u00b7 7%\nLocal QA\n1 \u00b7 7%\nGoogle\n1 \u00b7 7%\nMonthly revenue projection\n\n\u20b941,850\n\nProbability-weighted across 14 open records with expected fees.\n\nIf all those records convert\n\u20b9126,000/month\n\nWhole team, including raw leads. Owner and search filters do not apply.\n\nFollow-ups due\nToday\u2019s calls\n\nTeam \u00b7 overdue and through 12 Dec. Includes raw leads; search does not apply.\n\nQA Admissions Unassigned Visit\nNote \u00b7 3 Dec \u00b7 11:50am\nQA Admissions New Family\nNote \u00b7 4 Dec \u00b7 11:50am \u00b7 QA Admissions Teacher\nQA Admissions Support Tour\nNote \u00b7 7 Dec \u00b7 11:50am \u00b7 QA Admissions Support",
+      "cards": [
+        {
+          "id": "2",
+          "stage": "new"
+        },
+        {
+          "id": "3",
+          "stage": "new"
+        },
+        {
+          "id": "1",
+          "stage": "new"
+        },
+        {
+          "id": "4",
+          "stage": "intro_sent"
+        },
+        {
+          "id": "16",
+          "stage": "details_shared"
+        },
+        {
+          "id": "17",
+          "stage": "call_requested"
+        },
+        {
+          "id": "5",
+          "stage": "tour_scheduled"
+        },
+        {
+          "id": "6",
+          "stage": "school_visited"
+        },
+        {
+          "id": "7",
+          "stage": "application_submitted"
+        },
+        {
+          "id": "8",
+          "stage": "offered"
+        },
+        {
+          "id": "9",
+          "stage": "enrolled"
+        },
+        {
+          "id": "10",
+          "stage": "waitlisted"
+        },
+        {
+          "id": "11",
+          "stage": "future_intake"
+        },
+        {
+          "id": "12",
+          "stage": "lost"
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php?owner=all) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-board-all-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (200)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\nLead list \u00b7 3 matches \u00b7 Leads only\n\nMore tools\n\u2304\n+ New lead\nBoard\nLead list\nCalendar\nReports\nSearch leads by name, phone or email\nSearch\nMore filters\nAdmissions leads matching your search and filters\nQA Admissions Teacher Lead\nNo contact details\nQA Admissions Website\nWebsite\nUrgent\nQA Admissions Teacher\nLeads\n5 Dec 2026\nOpen\nQA Admissions Support Lead\nNo contact details\nQA Admissions Referral\nReferral\nHigh\nQA Admissions Support\nLeads\n5 Dec 2026\nOpen\nQA Admissions Unassigned Lead\nNo contact details\nQA Admissions Website\nWebsite\nNormal\nUnassigned\nLeads\n5 Dec 2026\nOpen\nShowing all 3 matching families \u00b7 Sorted by priority, then newest first",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-leads-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (200)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\nLead list \u00b7 3 matches \u00b7 Leads only\n\nMore tools\n\u2304\n+ New lead\nBoard\nLead list\nCalendar\nReports\nSearch leads by name, phone or email\nSearch\nMore filters\nAdmissions leads matching your search and filters\nNAME\tCONTACT\tCAMPAIGN\tPRIORITY\tOWNER\tSTAGE\tADDED\t\nACTIONS\n\n\nQA Admissions Teacher Lead\n\tNo contact details\tQA Admissions Website\nWebsite\n\tUrgent\tQA Admissions Teacher\tLeads\t5 Dec 2026\tOpen\n\nQA Admissions Support Lead\n\tNo contact details\tQA Admissions Referral\nReferral\n\tHigh\tQA Admissions Support\tLeads\t5 Dec 2026\tOpen\n\nQA Admissions Unassigned Lead\n\tNo contact details\tQA Admissions Website\nWebsite\n\tNormal\tUnassigned\tLeads\t5 Dec 2026\tOpen\nShowing all 3 matching families \u00b7 Sorted by priority, then newest first",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-leads-1366.png"
+  },
+  {
+    "role": "admin",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (200)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions dashboard",
+      "text": "Admissions dashboard\n\nThe funnel at a glance \u2014 every number links to where you act on it.\n\n\u2190 Pipeline board\nDetailed funnel report\nNEW THIS MONTH\n17\ninquiries created\nCONVERSION\n50%\n1 enrolled \u00b7 1 lost\nMEDIAN TIME TO ENROL\n\u2014\ninquiry \u2192 enrolled\nWEIGHTED PIPELINE\n\u20b941,850/mo\n14 open inquiries\nPipeline right now \u00b7 click a bar to open that stage on the board\nInquiries vs enrolments\n3m\n6m\n12m\nWhere families come from\nWhy we lose inquiries",
+      "cards": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-funnel",
+          "width": 304,
+          "height": 260,
+          "instance": true
+        },
+        {
+          "id": "chart-trend",
+          "width": 304,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-sources",
+          "width": 129,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-lost",
+          "width": 129,
+          "height": 200,
+          "instance": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-dashboard-390.png"
+  },
+  {
+    "role": "admin",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (200)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions dashboard",
+      "text": "Admissions dashboard\n\nThe funnel at a glance \u2014 every number links to where you act on it.\n\n\u2190 Pipeline board\nDetailed funnel report\nNEW THIS MONTH\n17\ninquiries created\nCONVERSION\n50%\n1 enrolled \u00b7 1 lost\nMEDIAN TIME TO ENROL\n\u2014\ninquiry \u2192 enrolled\nWEIGHTED PIPELINE\n\u20b941,850/mo\n14 open inquiries\nPipeline right now \u00b7 click a bar to open that stage on the board\nInquiries vs enrolments\n3m\n6m\n12m\nWhere families come from\nWhy we lose inquiries",
+      "cards": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-funnel",
+          "width": 1020,
+          "height": 320,
+          "instance": true
+        },
+        {
+          "id": "chart-trend",
+          "width": 1020,
+          "height": 240,
+          "instance": true
+        },
+        {
+          "id": "chart-sources",
+          "width": 481,
+          "height": 240,
+          "instance": true
+        },
+        {
+          "id": "chart-lost",
+          "width": 481,
+          "height": 240,
+          "instance": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-admin-dashboard-1366.png"
+  },
+  {
+    "role": "crm-teacher",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (200)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\n5 families shown \u00b7 Mine \u00b7 raw leads are in the Lead list\n\nBoard\nLead list\nCalendar\nReports\n+ New inquiry\nFilters Mine\nMore tools\nOpen in this view\n5\nOwner and search filters applied\nFollow-ups through 12 Dec\n1\nMine \u00b7 includes overdue and raw leads \u00b7 ignores search\nRaw leads\n3\nTeam total \u00b7 open the Lead list\n\nScroll across for every stage. Open a card's actions to change its stage or owner.\n\nNew inquiry\n2\n+\nQA Admissions New Family\nHigh\n\nQA Child Picker \u00b7 Nursery\n\nWebsite\nActions QA Admissions Teacher\nQA Admissions Drag Family\n\nQA Child Drag \u00b7 Nursery\n\nReferral\nActions QA Admissions Teacher\nIntro sent\n1\n+\nQA Admissions Owner Family\n\nQA Child Reassign \u00b7 Nursery\n\nInstagram\nActions QA Admissions Teacher\nDetails shared\n0\n+\n\nNo inquiries in this stage.\n\nCall requested\n1\n+\nQA Admissions Call\nHigh\n\nQA Child Call \u00b7 Nursery\n\nReferral\nActions QA Admissions Teacher\nTour scheduled\n0\n+\n\nNo inquiries in this stage.\n\nSchool visited\n0\n+\n\nNo inquiries in this stage.\n\nApplication submitted\n0\n+\n\nNo inquiries in this stage.\n\nOffered\n0\n+\n\nNo inquiries in this stage.\n\nEnrolled\n0\n+\n\nNo inquiries in this stage.\n\nWaitlisted\n1\n+\nQA Admissions Waitlist\n\nQA Child Waitlist \u00b7 Nursery\n\nInstagram\nActions QA Admissions Teacher\nFuture intake\n0\n+\n\nNo inquiries in this stage.\n\nLost\n0\n+\n\nNo inquiries in this stage.\n\nWhere these inquiries came from\n\nSource mix for 5 visible pipeline families.\n\nReferral\n2 \u00b7 40%\nInstagram\n2 \u00b7 40%\nWebsite\n1 \u00b7 20%\nMonthly revenue projection\n\n\u20b941,850\n\nProbability-weighted across 14 open records with expected fees.\n\nIf all those records convert\n\u20b9126,000/month\n\nWhole team, including raw leads. Owner and search filters do not apply.\n\nFollow-ups due\nToday\u2019s calls\n\nMine \u00b7 overdue and through 12 Dec. Includes raw leads; search does not apply.\n\nQA Admissions New Family\nNote \u00b7 4 Dec \u00b7 11:50am \u00b7 QA Admissions Teacher",
+      "cards": [
+        {
+          "id": "2",
+          "stage": "new"
+        },
+        {
+          "id": "3",
+          "stage": "new"
+        },
+        {
+          "id": "4",
+          "stage": "intro_sent"
+        },
+        {
+          "id": "17",
+          "stage": "call_requested"
+        },
+        {
+          "id": "10",
+          "stage": "waitlisted"
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-board-390.png"
+  },
+  {
+    "role": "crm-teacher",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (200)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\n5 families shown \u00b7 Mine \u00b7 raw leads are in the Lead list\n\nBoard\nLead list\nCalendar\nReports\n+ New inquiry\nFilters Mine\nMore tools\nOpen in this view\n5\nOwner and search filters applied\nFollow-ups through 12 Dec\n1\nMine \u00b7 includes overdue and raw leads \u00b7 ignores search\nRaw leads\n3\nTeam total \u00b7 open the Lead list\n\nScroll across for every stage. Open a card's actions to change its stage or owner.\n\nNew inquiry\n2\n+\nQA Admissions New Family\nHigh\n\nQA Child Picker \u00b7 Nursery\n\nWebsite\nActions QA Admissions Teacher\nQA Admissions Drag Family\n\nQA Child Drag \u00b7 Nursery\n\nReferral\nActions QA Admissions Teacher\nIntro sent\n1\n+\nQA Admissions Owner Family\n\nQA Child Reassign \u00b7 Nursery\n\nInstagram\nActions QA Admissions Teacher\nDetails shared\n0\n+\n\nNo inquiries in this stage.\n\nCall requested\n1\n+\nQA Admissions Call\nHigh\n\nQA Child Call \u00b7 Nursery\n\nReferral\nActions QA Admissions Teacher\nTour scheduled\n0\n+\n\nNo inquiries in this stage.\n\nSchool visited\n0\n+\n\nNo inquiries in this stage.\n\nApplication submitted\n0\n+\n\nNo inquiries in this stage.\n\nOffered\n0\n+\n\nNo inquiries in this stage.\n\nEnrolled\n0\n+\n\nNo inquiries in this stage.\n\nWaitlisted\n1\n+\nQA Admissions Waitlist\n\nQA Child Waitlist \u00b7 Nursery\n\nInstagram\nActions QA Admissions Teacher\nFuture intake\n0\n+\n\nNo inquiries in this stage.\n\nLost\n0\n+\n\nNo inquiries in this stage.\n\nWhere these inquiries came from\n\nSource mix for 5 visible pipeline families.\n\nReferral\n2 \u00b7 40%\nInstagram\n2 \u00b7 40%\nWebsite\n1 \u00b7 20%\nMonthly revenue projection\n\n\u20b941,850\n\nProbability-weighted across 14 open records with expected fees.\n\nIf all those records convert\n\u20b9126,000/month\n\nWhole team, including raw leads. Owner and search filters do not apply.\n\nFollow-ups due\nToday\u2019s calls\n\nMine \u00b7 overdue and through 12 Dec. Includes raw leads; search does not apply.\n\nQA Admissions New Family\nNote \u00b7 4 Dec \u00b7 11:50am \u00b7 QA Admissions Teacher",
+      "cards": [
+        {
+          "id": "2",
+          "stage": "new"
+        },
+        {
+          "id": "3",
+          "stage": "new"
+        },
+        {
+          "id": "4",
+          "stage": "intro_sent"
+        },
+        {
+          "id": "17",
+          "stage": "call_requested"
+        },
+        {
+          "id": "10",
+          "stage": "waitlisted"
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-board-1366.png"
+  },
+  {
+    "role": "crm-teacher",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (200)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\nLead list \u00b7 3 matches \u00b7 Leads only\n\nMore tools\n\u2304\n+ New lead\nBoard\nLead list\nCalendar\nReports\nSearch leads by name, phone or email\nSearch\nMore filters\nAdmissions leads matching your search and filters\nQA Admissions Teacher Lead\nNo contact details\nQA Admissions Website\nWebsite\nUrgent\nQA Admissions Teacher\nLeads\n5 Dec 2026\nOpen\nQA Admissions Support Lead\nNo contact details\nQA Admissions Referral\nReferral\nHigh\nQA Admissions Support\nLeads\n5 Dec 2026\nOpen\nQA Admissions Unassigned Lead\nNo contact details\nQA Admissions Website\nWebsite\nNormal\nUnassigned\nLeads\n5 Dec 2026\nOpen\nShowing all 3 matching families \u00b7 Sorted by priority, then newest first",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-leads-390.png"
+  },
+  {
+    "role": "crm-teacher",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (200)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\nLead list \u00b7 3 matches \u00b7 Leads only\n\nMore tools\n\u2304\n+ New lead\nBoard\nLead list\nCalendar\nReports\nSearch leads by name, phone or email\nSearch\nMore filters\nAdmissions leads matching your search and filters\nNAME\tCONTACT\tCAMPAIGN\tPRIORITY\tOWNER\tSTAGE\tADDED\t\nACTIONS\n\n\nQA Admissions Teacher Lead\n\tNo contact details\tQA Admissions Website\nWebsite\n\tUrgent\tQA Admissions Teacher\tLeads\t5 Dec 2026\tOpen\n\nQA Admissions Support Lead\n\tNo contact details\tQA Admissions Referral\nReferral\n\tHigh\tQA Admissions Support\tLeads\t5 Dec 2026\tOpen\n\nQA Admissions Unassigned Lead\n\tNo contact details\tQA Admissions Website\nWebsite\n\tNormal\tUnassigned\tLeads\t5 Dec 2026\tOpen\nShowing all 3 matching families \u00b7 Sorted by priority, then newest first",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-leads-1366.png"
+  },
+  {
+    "role": "crm-teacher",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (200)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions dashboard",
+      "text": "Admissions dashboard\n\nThe funnel at a glance \u2014 every number links to where you act on it.\n\n\u2190 Pipeline board\nDetailed funnel report\nNEW THIS MONTH\n17\ninquiries created\nCONVERSION\n50%\n1 enrolled \u00b7 1 lost\nMEDIAN TIME TO ENROL\n\u2014\ninquiry \u2192 enrolled\nWEIGHTED PIPELINE\n\u20b941,850/mo\n14 open inquiries\nPipeline right now \u00b7 click a bar to open that stage on the board\nInquiries vs enrolments\n3m\n6m\n12m\nWhere families come from\nWhy we lose inquiries",
+      "cards": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-funnel",
+          "width": 304,
+          "height": 260,
+          "instance": true
+        },
+        {
+          "id": "chart-trend",
+          "width": 304,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-sources",
+          "width": 129,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-lost",
+          "width": 129,
+          "height": 200,
+          "instance": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-dashboard-390.png"
+  },
+  {
+    "role": "crm-teacher",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (200)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions dashboard",
+      "text": "Admissions dashboard\n\nThe funnel at a glance \u2014 every number links to where you act on it.\n\n\u2190 Pipeline board\nDetailed funnel report\nNEW THIS MONTH\n17\ninquiries created\nCONVERSION\n50%\n1 enrolled \u00b7 1 lost\nMEDIAN TIME TO ENROL\n\u2014\ninquiry \u2192 enrolled\nWEIGHTED PIPELINE\n\u20b941,850/mo\n14 open inquiries\nPipeline right now \u00b7 click a bar to open that stage on the board\nInquiries vs enrolments\n3m\n6m\n12m\nWhere families come from\nWhy we lose inquiries",
+      "cards": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-funnel",
+          "width": 1020,
+          "height": 320,
+          "instance": true
+        },
+        {
+          "id": "chart-trend",
+          "width": 1020,
+          "height": 240,
+          "instance": true
+        },
+        {
+          "id": "chart-sources",
+          "width": 481,
+          "height": 240,
+          "instance": true
+        },
+        {
+          "id": "chart-lost",
+          "width": 481,
+          "height": 240,
+          "instance": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-teacher-dashboard-1366.png"
+  },
+  {
+    "role": "crm-support",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (200)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\n4 families shown \u00b7 Mine \u00b7 raw leads are in the Lead list\n\nBoard\nLead list\nCalendar\nReports\n+ New inquiry\nFilters Mine\nMore tools\nOpen in this view\n3\nOwner and search filters applied\nFollow-ups through 12 Dec\n1\nMine \u00b7 includes overdue and raw leads \u00b7 ignores search\nRaw leads\n3\nTeam total \u00b7 open the Lead list\n\nScroll across for every stage. Open a card's actions to change its stage or owner.\n\nNew inquiry\n0\n+\n\nNo inquiries in this stage.\n\nIntro sent\n0\n+\n\nNo inquiries in this stage.\n\nDetails shared\n1\n+\nQA Admissions Details\n\nQA Child Details \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nCall requested\n0\n+\n\nNo inquiries in this stage.\n\nTour scheduled\n1\n+\nQA Admissions Support Tour\nHigh\n\nQA Child Tour \u00b7 Nursery\n\nWalk-in\nFollow-up 7 Dec \u00b7 11:50am\nActions QA Admissions Support\nSchool visited\n0\n+\n\nNo inquiries in this stage.\n\nApplication submitted\n1\n+\nQA Admissions Application\n\nQA Child Application \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nOffered\n0\n+\n\nNo inquiries in this stage.\n\nEnrolled\n1\n+\nQA Admissions Enrolled\n\nQA Child Enrolled \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nWaitlisted\n0\n+\n\nNo inquiries in this stage.\n\nFuture intake\n0\n+\n\nNo inquiries in this stage.\n\nLost\n0\n+\n\nNo inquiries in this stage.\n\nWhere these inquiries came from\n\nSource mix for 4 visible pipeline families.\n\nWebsite\n3 \u00b7 75%\nWalk-in\n1 \u00b7 25%\nMonthly revenue projection\n\n\u20b941,850\n\nProbability-weighted across 14 open records with expected fees.\n\nIf all those records convert\n\u20b9126,000/month\n\nWhole team, including raw leads. Owner and search filters do not apply.\n\nFollow-ups due\nToday\u2019s calls\n\nMine \u00b7 overdue and through 12 Dec. Includes raw leads; search does not apply.\n\nQA Admissions Support Tour\nNote \u00b7 7 Dec \u00b7 11:50am \u00b7 QA Admissions Support",
+      "cards": [
+        {
+          "id": "16",
+          "stage": "details_shared"
+        },
+        {
+          "id": "5",
+          "stage": "tour_scheduled"
+        },
+        {
+          "id": "7",
+          "stage": "application_submitted"
+        },
+        {
+          "id": "9",
+          "stage": "enrolled"
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-board-390.png"
+  },
+  {
+    "role": "crm-support",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (200)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\n4 families shown \u00b7 Mine \u00b7 raw leads are in the Lead list\n\nBoard\nLead list\nCalendar\nReports\n+ New inquiry\nFilters Mine\nMore tools\nOpen in this view\n3\nOwner and search filters applied\nFollow-ups through 12 Dec\n1\nMine \u00b7 includes overdue and raw leads \u00b7 ignores search\nRaw leads\n3\nTeam total \u00b7 open the Lead list\n\nScroll across for every stage. Open a card's actions to change its stage or owner.\n\nNew inquiry\n0\n+\n\nNo inquiries in this stage.\n\nIntro sent\n0\n+\n\nNo inquiries in this stage.\n\nDetails shared\n1\n+\nQA Admissions Details\n\nQA Child Details \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nCall requested\n0\n+\n\nNo inquiries in this stage.\n\nTour scheduled\n1\n+\nQA Admissions Support Tour\nHigh\n\nQA Child Tour \u00b7 Nursery\n\nWalk-in\nFollow-up 7 Dec \u00b7 11:50am\nActions QA Admissions Support\nSchool visited\n0\n+\n\nNo inquiries in this stage.\n\nApplication submitted\n1\n+\nQA Admissions Application\n\nQA Child Application \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nOffered\n0\n+\n\nNo inquiries in this stage.\n\nEnrolled\n1\n+\nQA Admissions Enrolled\n\nQA Child Enrolled \u00b7 Nursery\n\nWebsite\nActions QA Admissions Support\nWaitlisted\n0\n+\n\nNo inquiries in this stage.\n\nFuture intake\n0\n+\n\nNo inquiries in this stage.\n\nLost\n0\n+\n\nNo inquiries in this stage.\n\nWhere these inquiries came from\n\nSource mix for 4 visible pipeline families.\n\nWebsite\n3 \u00b7 75%\nWalk-in\n1 \u00b7 25%\nMonthly revenue projection\n\n\u20b941,850\n\nProbability-weighted across 14 open records with expected fees.\n\nIf all those records convert\n\u20b9126,000/month\n\nWhole team, including raw leads. Owner and search filters do not apply.\n\nFollow-ups due\nToday\u2019s calls\n\nMine \u00b7 overdue and through 12 Dec. Includes raw leads; search does not apply.\n\nQA Admissions Support Tour\nNote \u00b7 7 Dec \u00b7 11:50am \u00b7 QA Admissions Support",
+      "cards": [
+        {
+          "id": "16",
+          "stage": "details_shared"
+        },
+        {
+          "id": "5",
+          "stage": "tour_scheduled"
+        },
+        {
+          "id": "7",
+          "stage": "application_submitted"
+        },
+        {
+          "id": "9",
+          "stage": "enrolled"
+        }
+      ],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-board-1366.png"
+  },
+  {
+    "role": "crm-support",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (200)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\nLead list \u00b7 3 matches \u00b7 Leads only\n\nMore tools\n\u2304\n+ New lead\nBoard\nLead list\nCalendar\nReports\nSearch leads by name, phone or email\nSearch\nMore filters\nAdmissions leads matching your search and filters\nQA Admissions Teacher Lead\nNo contact details\nQA Admissions Website\nWebsite\nUrgent\nQA Admissions Teacher\nLeads\n5 Dec 2026\nOpen\nQA Admissions Support Lead\nNo contact details\nQA Admissions Referral\nReferral\nHigh\nQA Admissions Support\nLeads\n5 Dec 2026\nOpen\nQA Admissions Unassigned Lead\nNo contact details\nQA Admissions Website\nWebsite\nNormal\nUnassigned\nLeads\n5 Dec 2026\nOpen\nShowing all 3 matching families \u00b7 Sorted by priority, then newest first",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-leads-390.png"
+  },
+  {
+    "role": "crm-support",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (200)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions",
+      "text": "Admissions\n\nLead list \u00b7 3 matches \u00b7 Leads only\n\nMore tools\n\u2304\n+ New lead\nBoard\nLead list\nCalendar\nReports\nSearch leads by name, phone or email\nSearch\nMore filters\nAdmissions leads matching your search and filters\nNAME\tCONTACT\tCAMPAIGN\tPRIORITY\tOWNER\tSTAGE\tADDED\t\nACTIONS\n\n\nQA Admissions Teacher Lead\n\tNo contact details\tQA Admissions Website\nWebsite\n\tUrgent\tQA Admissions Teacher\tLeads\t5 Dec 2026\tOpen\n\nQA Admissions Support Lead\n\tNo contact details\tQA Admissions Referral\nReferral\n\tHigh\tQA Admissions Support\tLeads\t5 Dec 2026\tOpen\n\nQA Admissions Unassigned Lead\n\tNo contact details\tQA Admissions Website\nWebsite\n\tNormal\tUnassigned\tLeads\t5 Dec 2026\tOpen\nShowing all 3 matching families \u00b7 Sorted by priority, then newest first",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-leads-1366.png"
+  },
+  {
+    "role": "crm-support",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 390,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (200)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "heading": "Admissions dashboard",
+      "text": "Admissions dashboard\n\nThe funnel at a glance \u2014 every number links to where you act on it.\n\n\u2190 Pipeline board\nDetailed funnel report\nNEW THIS MONTH\n17\ninquiries created\nCONVERSION\n50%\n1 enrolled \u00b7 1 lost\nMEDIAN TIME TO ENROL\n\u2014\ninquiry \u2192 enrolled\nWEIGHTED PIPELINE\n\u20b941,850/mo\n14 open inquiries\nPipeline right now \u00b7 click a bar to open that stage on the board\nInquiries vs enrolments\n3m\n6m\n12m\nWhere families come from\nWhy we lose inquiries",
+      "cards": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-funnel",
+          "width": 304,
+          "height": 260,
+          "instance": true
+        },
+        {
+          "id": "chart-trend",
+          "width": 304,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-sources",
+          "width": 129,
+          "height": 200,
+          "instance": true
+        },
+        {
+          "id": "chart-lost",
+          "width": 129,
+          "height": 200,
+          "instance": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-dashboard-390.png"
+  },
+  {
+    "role": "crm-support",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 1366,
+    "expected_status": 200,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (200)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "heading": "Admissions dashboard",
+      "text": "Admissions dashboard\n\nThe funnel at a glance \u2014 every number links to where you act on it.\n\n\u2190 Pipeline board\nDetailed funnel report\nNEW THIS MONTH\n17\ninquiries created\nCONVERSION\n50%\n1 enrolled \u00b7 1 lost\nMEDIAN TIME TO ENROL\n\u2014\ninquiry \u2192 enrolled\nWEIGHTED PIPELINE\n\u20b941,850/mo\n14 open inquiries\nPipeline right now \u00b7 click a bar to open that stage on the board\nInquiries vs enrolments\n3m\n6m\n12m\nWhere families come from\nWhy we lose inquiries",
+      "cards": [],
+      "chartVersion": "4.4.3",
+      "canvases": [
+        {
+          "id": "chart-funnel",
+          "width": 1020,
+          "height": 320,
+          "instance": true
+        },
+        {
+          "id": "chart-trend",
+          "width": 1020,
+          "height": 240,
+          "instance": true
+        },
+        {
+          "id": "chart-sources",
+          "width": 481,
+          "height": 240,
+          "instance": true
+        },
+        {
+          "id": "chart-lost",
+          "width": 481,
+          "height": 240,
+          "instance": true
+        }
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase5-admissions-e2e/after-crm-support-dashboard-1366.png"
+  },
+  {
+    "role": "denied-teacher",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (403)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n[2026-12-05T11:54:24.788Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-teacher",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (403)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n[2026-12-05T11:54:25.029Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-teacher",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (403)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n[2026-12-05T11:54:25.371Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-teacher",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (403)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n[2026-12-05T11:54:25.750Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-teacher",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (403)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n[2026-12-05T11:54:26.018Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-teacher",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (403)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n[2026-12-05T11:54:26.263Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-support",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (403)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n[2026-12-05T11:54:39.375Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-support",
+    "page": "board",
+    "path": "/crm/index.php",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/index.php (403)",
+    "state": {
+      "path": "/crm/index.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/index.php) ---\n[2026-12-05T11:54:39.690Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-support",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (403)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n[2026-12-05T11:54:39.965Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-support",
+    "page": "leads",
+    "path": "/crm/leads.php",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/leads.php (403)",
+    "state": {
+      "path": "/crm/leads.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/leads.php) ---\n[2026-12-05T11:54:40.308Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-support",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 390,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (403)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n[2026-12-05T11:54:40.623Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  },
+  {
+    "role": "denied-support",
+    "page": "dashboard",
+    "path": "/crm/dashboard.php",
+    "width": 1366,
+    "expected_status": 403,
+    "navigation": "Navigated to http://127.0.0.1:3000/crm/dashboard.php (403)",
+    "state": {
+      "path": "/crm/dashboard.php",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false,
+      "text": "Forbidden \u2014 you do not have access to the crm module.",
+      "cards": [],
+      "chartVersion": null,
+      "canvases": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/crm/dashboard.php) ---\n[2026-12-05T11:54:40.869Z] [error] Failed to load resource: the server responded with a status of 403 (Forbidden)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": null
+  }
+]

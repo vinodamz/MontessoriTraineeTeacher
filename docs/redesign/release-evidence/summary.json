@@ -1,0 +1,74 @@
+{
+  "validation": "Final cumulative release pass",
+  "status": "passed",
+  "tested_source_sha": "c846ac0fbd12d9e3cf04a8a3ddaa62aa1929dadd",
+  "repository_changes_by_qa": false,
+  "publication": "Commands/counts/outcomes/limitations only; detailed results and screenshots remain private.",
+  "regression_suite": {
+    "configured_commands_run_count": 1,
+    "all_configured_commands": "passed",
+    "deployment_assertions": 14,
+    "assessment_unit_assertions": 17,
+    "assessment_database_assertions": 52,
+    "workspace_http_assertions": 108,
+    "workspace_javascript_bridge": "passed",
+    "student_overview_sqlite_assertions": 43,
+    "student_overview_mariadb_assertions": 43,
+    "materials_autosave_regression": "passed",
+    "additional_native_mariadb_search": "passed"
+  },
+  "scoped_http_auth_search": {
+    "total": 33,
+    "passed": 33
+  },
+  "browser": {
+    "viewports": [
+      390,
+      1366
+    ],
+    "route_matrix": {
+      "total": 52,
+      "passed": 52
+    },
+    "embedded": {
+      "total": 12,
+      "passed": 12,
+      "method": "Chromium native-bridge simulation"
+    },
+    "keyboard_navigation_search": {
+      "total": 8,
+      "passed": 8
+    },
+    "persisted_saves": {
+      "workflow_groups": 3,
+      "save_restore_checks": 6,
+      "passed": 6,
+      "areas": [
+        "attendance",
+        "materials",
+        "tasks"
+      ],
+      "original_synthetic_state_restored": true
+    },
+    "total_checks": 78,
+    "passed": 78,
+    "document_overflows": 0,
+    "php_diagnostics": 0,
+    "unexpected_console_errors": 0,
+    "dark_heading_contrast_failures": 0
+  },
+  "source_integrity": {
+    "pass": true,
+    "tracked_nondocumentation_files_checked": 464,
+    "unchanged": true,
+    "current_head": "c846ac0fbd12d9e3cf04a8a3ddaa62aa1929dadd"
+  },
+  "limits": [
+    "Representative redesigned routes and permission boundaries, not every legacy endpoint.",
+    "Embedded behavior is Chromium simulation; no physical-device claim.",
+    "Synthetic local writes only; no production requests performed.",
+    "Previously documented unchanged legacy staff-profile desktop overflow remains outside this matrix."
+  ],
+  "blocking_findings": [],
+  "active_commands_or_mutations": false
+}

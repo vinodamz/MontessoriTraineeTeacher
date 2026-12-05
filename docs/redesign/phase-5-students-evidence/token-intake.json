@@ -1,0 +1,47 @@
+[
+  {
+    "name": "admin-native-parent-link-generation",
+    "has_link": true
+  },
+  {
+    "name": "generated-local-parent-form-opens-correct-child"
+  },
+  {
+    "name": "native-revoke-invalidates-public-parent-form",
+    "expected_status": 404
+  },
+  {
+    "name": "native-intake-approval-persists-and-removes-active-link",
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/flow-intake-approved-390.png"
+  },
+  {
+    "name": "intake-approval-revokes-second-parent-link",
+    "expected_status": 404
+  },
+  {
+    "name": "approved-child-appears-in-default-enrolled-roster",
+    "ids": [
+      7
+    ]
+  },
+  {
+    "name": "native-add-child-to-new-intake-creates-draft-and-token",
+    "student_id": 8,
+    "persisted": {
+      "active": true,
+      "status": "intake_pending",
+      "teacher": "2",
+      "year": "2026-27"
+    }
+  },
+  {
+    "name": "new-draft-hidden-from-enrolled-visible-in-intake-filter",
+    "student_id": 8
+  },
+  {
+    "name": "new-intake-link-revoked-generic-404-draft-remains",
+    "student_id": 8,
+    "expected_status": 404,
+    "screenshot": "/workspace/scratch/mtt-phase5-students-e2e/flow-new-intake-revoked-390.png"
+  }
+]

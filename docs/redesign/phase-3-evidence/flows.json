@@ -1,0 +1,255 @@
+[
+  {
+    "name": "teacher-home-attendance-save-reload",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/flow-attendance.png"
+  },
+  {
+    "name": "all-apps-teacher",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "content": {
+      "heading": "Welcome, QA \ud83d\udc4b",
+      "links": [
+        "/students/index.php",
+        "/assessment/index.php",
+        "/tasks/index.php",
+        "/staff/leave.php",
+        "/duties/index.php",
+        "/materials/daily.php",
+        "/plans/index.php"
+      ]
+    }
+  },
+  {
+    "name": "all-apps-aya",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "content": {
+      "heading": "Welcome, QA \ud83d\udc4b",
+      "links": [
+        "/tasks/index.php",
+        "/staff/leave.php",
+        "/duties/index.php"
+      ]
+    }
+  },
+  {
+    "name": "all-apps-driver",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "content": {
+      "heading": "Welcome, QA \ud83d\udc4b",
+      "links": [
+        "/staff/leave.php",
+        "/duties/index.php",
+        "/transport/index.php"
+      ]
+    }
+  },
+  {
+    "name": "cover-class-chooser-existing-grant",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "content": {
+      "url": "/students/attendance.php?grade=Nursery",
+      "names": [
+        "Arun Demo",
+        "Asha Demo",
+        "Lina Restricted",
+        "Mira Demo"
+      ]
+    },
+    "target": {
+      "height": 70,
+      "width": 316
+    },
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/flow-cover-class.png"
+  },
+  {
+    "name": "unassigned-no-chooser-forged-teacher-remains-scoped",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "content": {
+      "names": [],
+      "text": "Attendance\n\nSaturday, 5 Dec 2026 \u00b7 0 students shown\n\n\u2190 Students\nDate\nGrade\nAll grades\nDaycare\nPlaygroup\nNursery\nLKG\nUKG\nShow\n\u2039 Prev day\nNext day \u203a\nToday\n\nNo active students matching this filter."
+    },
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/flow-unassigned-scope.png"
+  },
+  {
+    "name": "aya-home-check-in-reload",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "content": {
+      "op": "self_out",
+      "text": "Checked in at 4:32 PM\nCheck out"
+    },
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/flow-checkin.png"
+  },
+  {
+    "name": "aya-home-own-duty-complete-reload",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "content": {
+      "status": "pending",
+      "label": "Undo completion: Prepare afternoon snacks",
+      "isDone": true
+    },
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/flow-duty.png"
+  },
+  {
+    "name": "aya-home-leave-link",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "url": "http://127.0.0.1:3000/staff/leave.php"
+  },
+  {
+    "name": "driver-existing-trip-link",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false
+    },
+    "content": {
+      "heading": "QA Nursery route",
+      "text": "QA Nursery route\n\nMorning pickup \u00b7 Sat 5 Dec \u00b7 QA School Van (QA-LOCAL)\n\nNot started\n\u2190 Today\n\n2 children, in this order. Start when the cab leaves.\n\nStart trip\n1. Asha Demo \u00b7 Nursery\n2. Arun Demo \u00b7 Nursery\nCancel trip\n\nAlerts open WhatsApp on this phone with the message ready \u2014 tap send there."
+    },
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/flow-driver-trip.png"
+  },
+  {
+    "name": "admin-personal-today",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false
+    },
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after-admin-personal-today-390.png"
+  },
+  {
+    "name": "admin-personal-today-layout-390",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "content": {
+      "summaries": [],
+      "topbar": "none",
+      "tabs": "grid"
+    }
+  },
+  {
+    "name": "admin-personal-today-layout-1366",
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "phpWarning": false
+    },
+    "content": {
+      "summaries": [],
+      "topbar": "none",
+      "tabs": "none"
+    }
+  },
+  {
+    "name": "teacher-phone-touch-targets",
+    "content": {
+      "summaries": [
+        {
+          "text": "Covering another class?",
+          "height": 44
+        },
+        {
+          "text": "My class attendance Saved for today",
+          "height": 44
+        },
+        {
+          "text": "Add a note",
+          "height": 44
+        },
+        {
+          "text": "Add a note",
+          "height": 44
+        }
+      ],
+      "targets": [
+        {
+          "label": "Notifications",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Check in",
+          "width": 49.71875,
+          "height": 44
+        },
+        {
+          "label": "Review attendance",
+          "width": 314,
+          "height": 48
+        },
+        {
+          "label": "Note an observation",
+          "width": 110,
+          "height": 92
+        },
+        {
+          "label": "Apply for leave",
+          "width": 110,
+          "height": 92
+        },
+        {
+          "label": "My duties",
+          "width": 110,
+          "height": 92
+        }
+      ]
+    }
+  },
+  {
+    "name": "teacher-observation-chooser-link",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "url": "http://127.0.0.1:3000/assessment/index.php"
+  },
+  {
+    "name": "teacher-home-notifications-link",
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "phpWarning": false
+    },
+    "url": "http://127.0.0.1:3000/notifications.php"
+  }
+]

@@ -63,7 +63,17 @@
         return fd;
     }
 
+    // Keep one request in flight per material. A quick second choice waits for
+    // the first response, then saves the latest controls, so an older request
+    // cannot overwrite the newer choice on the server.
+    var rowSaves = {};
     function saveRow(tr) {
+        var id = tr.dataset.id;
+        if (rowSaves[id]) {
+            return rowSaves[id].then(function () {
+                return tr.dataset.lastSaved === serializeRow(tr) ? true : saveRow(tr);
+            });
+        }
         var el = rowEls(tr);
         if (!el.cond || el.cond.value === '') {
             el.status.innerHTML = '<span style="color:#b3261e">pick a condition — the note is kept until you do</span>';
@@ -75,13 +85,13 @@
             return Promise.resolve(true);
         }
         el.status.textContent = 'Saving…';
-        return fetch('/materials/daily.php', { method: 'POST', body: buildRowFormData(tr), credentials: 'same-origin' })
+        var request = fetch('/materials/daily.php', { method: 'POST', body: buildRowFormData(tr), credentials: 'same-origin' })
             .then(function (r) { return r.json(); })
             .then(function (d) {
                 if (!d.ok) throw new Error(d.error || 'save failed');
-                tr.dataset.saved = el.cond.value;
+                tr.dataset.saved = JSON.parse(state).c;
                 tr.dataset.lastSaved = state;
-                clearDraft(tr);
+                if (serializeRow(tr) === state) clearDraft(tr);
                 flushWaiting(tr);
                 var toneBg = { ok: '#dff1d3;color:#2d6526', warn: '#fcebc6;color:#6c4612', bad: '#fbdcd8;color:#8b1c14' }[d.tone] || '#eee';
                 el.status.innerHTML =
@@ -95,6 +105,11 @@
                 console.error('daily autosave failed:', err);
                 return false;
             });
+        rowSaves[id] = request.then(function (saved) {
+            delete rowSaves[id];
+            return saved;
+        });
+        return rowSaves[id];
     }
 
     form.querySelectorAll('.mm-item').forEach(function (item) {
@@ -157,7 +172,9 @@
     function flushPending() {
         Object.keys(pending).forEach(function (id) {
             var tr = document.getElementById('m' + id);
-            if (!tr) return;
+            // A beacon must not race an older in-flight save. Its latest draft
+            // stays on this device and is restored if navigation interrupts it.
+            if (!tr || rowSaves[id]) return;
             var el = rowEls(tr);
             if (!el.cond || el.cond.value === '') return;
             if (tr.dataset.lastSaved === serializeRow(tr)) return;

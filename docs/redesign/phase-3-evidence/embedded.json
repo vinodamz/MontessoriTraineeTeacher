@@ -1,0 +1,314 @@
+[
+  {
+    "version": "after",
+    "role": "admin",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        1
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-admin-390.png"
+  },
+  {
+    "version": "after",
+    "role": "admin",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        1
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/index.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-admin-1366.png"
+  },
+  {
+    "version": "after",
+    "role": "teacher",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        2
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-teacher-390.png"
+  },
+  {
+    "version": "after",
+    "role": "teacher",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        2
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-teacher-1366.png"
+  },
+  {
+    "version": "after",
+    "role": "cover",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        6
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-cover-390.png"
+  },
+  {
+    "version": "after",
+    "role": "cover",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        6
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-cover-1366.png"
+  },
+  {
+    "version": "after",
+    "role": "unassigned",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        7
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-unassigned-390.png"
+  },
+  {
+    "version": "after",
+    "role": "unassigned",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        7
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-unassigned-1366.png"
+  },
+  {
+    "version": "after",
+    "role": "aya",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        8
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-aya-390.png"
+  },
+  {
+    "version": "after",
+    "role": "aya",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        8
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": []
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-aya-1366.png"
+  },
+  {
+    "version": "after",
+    "role": "driver",
+    "width": 390,
+    "state": {
+      "width": 390,
+      "scrollWidth": 390,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        9
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-driver-390.png"
+  },
+  {
+    "version": "after",
+    "role": "driver",
+    "width": 1366,
+    "state": {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "header": "none",
+      "font": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "bg": "rgb(247, 246, 243)",
+      "workspace": true,
+      "ready": true,
+      "readyUserIds": [
+        9
+      ],
+      "htmlClass": true,
+      "sidebar": "none",
+      "tabs": "none",
+      "paddingLeft": "0px",
+      "paddingBottom": "32px",
+      "darkHeadingColors": [
+        "rgb(255, 255, 255)"
+      ]
+    },
+    "console": "--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:3000/today.php) ---\n(no console errors)\n--- END UNTRUSTED EXTERNAL CONTENT ---",
+    "screenshot": "/workspace/scratch/mtt-phase3-e2e/after/embedded-driver-1366.png"
+  }
+]
