@@ -120,3 +120,8 @@ including eight populated-fixture cases), [initial matrix](phase-1-browser-matri
 | Admin | [before](screenshots/before-embedded-admin-390.png) | [after](screenshots/after-embedded-admin-390.png) |
 | Teacher | [before](screenshots/before-embedded-teacher-390.png) | [after](screenshots/after-embedded-teacher-390.png) |
 | Support | [before](screenshots/before-embedded-support-390.png) | [after](screenshots/after-embedded-support-390.png) |
+
+Keyboard smoke check passed: Escape closes the PIN dialog; numeric keys plus
+Enter complete sign-in. Full-page workflow captures include the saved Late
+mark/note and the Approved leave state (the narrow request table is scrolled
+to its status column in the screenshot).
