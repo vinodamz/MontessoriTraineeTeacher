@@ -448,70 +448,107 @@ $wideLayout = ($view === 'board');
 // Subtask progress per visible task — one query, used by the row pills below.
 $subtaskProgress = task_subtask_progress_for(array_map(fn($t) => (int)$t['id'], $tasks));
 
+$bodyClass = 'page-tasks-board';
+$taskEditorOpen = $editing || !empty($_GET['new']);
+$taskArchiveRequested = (int)($_GET['confirm_delete'] ?? 0) > 0;
+$taskFiltersSet = $search !== '' || $filterAssn !== '' || $filterCol !== '' || $bucket !== '' || $assnExplicit !== '';
+$taskDatePresentation = static function (array $task): array {
+    $date = $task['card_date'] ?? null;
+    $dateBucket = date_bucket($date);
+    if ($dateBucket === 'no-date') return ['bucket' => 'no-date', 'label' => ''];
+    $columnDone = $task['column_done'] ?? null;
+    $completed = $columnDone !== null ? (bool)$columnDone : ($task['status'] ?? '') === 'done';
+    if ($completed) {
+        return ['bucket' => 'completed', 'label' => (!empty($task['due_date']) ? 'Due ' : 'Scheduled ') . date('j M Y', strtotime($date))];
+    }
+    return ['bucket' => $dateBucket, 'label' => (!empty($task['due_date']) ? '' : 'Scheduled · ') . date_label($date)];
+};
+
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="actionbar">
-    <h1>Tasks</h1>
-    <?php if ($hasKanban): ?>
-        <div class="view-toggle">
-            <?php $qs = $_GET; unset($qs['view']); $qs['view'] = 'board'; ?>
-            <a class="toggle <?= $view === 'board' ? 'active' : '' ?>" href="?<?= e(http_build_query($qs)) ?>">Board</a>
-            <?php $qs['view'] = 'list'; ?>
-            <a class="toggle <?= $view === 'list' ? 'active' : '' ?>" href="?<?= e(http_build_query($qs)) ?>">List</a>
-        </div>
-    <?php endif; ?>
+<div class="tasks-workspace">
+<div class="tasks-workspace-heading">
+    <div><h1>Tasks</h1><p><?= count($tasks) ?> matching <?= count($tasks) === 1 ? 'task' : 'tasks' ?> · One-off and recurring work</p></div>
+    <div class="tasks-workspace-actions">
+        <nav class="tasks-workspace-views" aria-label="Task views">
+            <?php if ($hasKanban): ?>
+                <?php $qs = $_GET; unset($qs['view']); $qs['view'] = 'board'; ?>
+                <a<?= $view === 'board' ? ' aria-current="page"' : '' ?> href="?<?= e(http_build_query($qs)) ?>">Board</a>
+                <?php $qs['view'] = 'list'; ?>
+                <a<?= $view === 'list' ? ' aria-current="page"' : '' ?> href="?<?= e(http_build_query($qs)) ?>">List</a>
+            <?php endif; ?>
+            <a href="/tasks/tasks.php?view=<?= e($view) ?>&amp;assignee=me">Mine</a>
+            <a href="/tasks/calendar.php">Calendar</a>
+        </nav>
+        <a class="btn<?= !$taskEditorOpen && !$taskArchiveRequested ? ' btn-primary' : '' ?>" href="/tasks/tasks.php?new=1#task-editor">+ New task</a>
+    </div>
 </div>
 
-<form class="filters" method="get">
-    <input type="hidden" name="view" value="<?= e($view) ?>">
-    <?php if ($bucket !== ''): ?>
-        <input type="hidden" name="bucket" value="<?= e($bucket) ?>">
-        <?php if (!empty($_GET['assigned_to_user_id'])): ?>
-            <input type="hidden" name="assigned_to_user_id" value="<?= (int)$_GET['assigned_to_user_id'] ?>">
-        <?php endif; ?>
-        <a class="pill" href="tasks.php?view=<?= e($view) ?>" title="Remove the dashboard filter">bucket: <?= e($bucket) ?> ×</a>
-    <?php endif; ?>
-    <input type="search" name="q" placeholder="Search tasks…" value="<?= e($search) ?>">
-    <?php if ($hasKanban): ?>
-        <select name="col">
-            <option value="">Any column</option>
-            <?php foreach ($cols as $col): ?>
-                <option value="<?= (int)$col['id'] ?>" <?= (string)$col['id'] === (string)$filterCol ? 'selected' : '' ?>><?= e($col['name']) ?></option>
-            <?php endforeach; ?>
-        </select>
-    <?php endif; ?>
-    <select name="assignee">
-        <option value="">Anyone</option>
-        <option value="me" <?= $filterAssn === 'me' ? 'selected' : '' ?>>Me</option>
-        <?php foreach ($users as $u): ?>
-            <option value="<?= (int)$u['id'] ?>" <?= (string)$u['id'] === (string)$filterAssn ? 'selected' : '' ?>><?= e($u['name']) ?></option>
-        <?php endforeach; ?>
-    </select>
-    <button class="btn">Filter</button>
-    <a class="btn btn-ghost" href="tasks.php?view=<?= e($view) ?>">Reset</a>
+<form class="tasks-quick-add" method="post">
+    <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+    <input type="hidden" name="op" value="create">
+    <label for="quick-task-title">Quick add</label>
+    <input id="quick-task-title" name="title" required maxlength="200" placeholder="Task title, e.g. Order sandpaper letters" aria-describedby="quick-task-help">
+    <button class="btn" type="submit">Add</button>
+    <p id="quick-task-help">Creates an unassigned task with normal priority. Use New task to set dates, an assignee or repeats.</p>
 </form>
 
-<details class="card card-form" <?= $editing ? 'open' : '' ?>>
-    <summary><?= $editing ? 'Edit task' : 'New task' ?></summary>
+<details class="tasks-workspace-filters"<?= $taskFiltersSet ? ' open' : '' ?>>
+    <summary>Search &amp; filters<span><?= $taskFiltersSet ? 'Filters applied' : 'All visible tasks' ?></span></summary>
+    <form class="tasks-filter-form" method="get">
+        <input type="hidden" name="view" value="<?= e($view) ?>">
+        <?php if ($bucket !== ''): ?>
+            <input type="hidden" name="bucket" value="<?= e($bucket) ?>">
+            <a class="tasks-filter-scope" href="tasks.php?view=<?= e($view) ?>" title="Remove the dashboard filter">Dashboard: <?= e($bucket) ?> ×</a>
+        <?php endif; ?>
+        <?php if ($assnExplicit !== '' && ctype_digit($assnExplicit)): ?>
+            <input type="hidden" name="assigned_to_user_id" value="<?= (int)$assnExplicit ?>">
+            <span class="tasks-filter-scope">Specific assignee filter applied</span>
+        <?php endif; ?>
+        <div class="field tasks-filter-search"><label for="task-search">Search tasks</label><input id="task-search" type="search" name="q" placeholder="Title or description" value="<?= e($search) ?>"></div>
+        <?php if ($hasKanban): ?>
+            <div class="field"><label for="task-filter-column">Column</label><select id="task-filter-column" name="col">
+                <option value="">Any column</option>
+                <?php foreach ($cols as $col): ?>
+                    <option value="<?= (int)$col['id'] ?>" <?= (string)$col['id'] === (string)$filterCol ? 'selected' : '' ?>><?= e($col['name']) ?></option>
+                <?php endforeach; ?>
+            </select></div>
+        <?php endif; ?>
+        <div class="field"><label for="task-filter-assignee">Assigned to</label><select id="task-filter-assignee" name="assignee">
+            <option value="">Anyone</option>
+            <option value="me" <?= $filterAssn === 'me' ? 'selected' : '' ?>>Me</option>
+            <?php foreach ($users as $u): ?>
+                <option value="<?= (int)$u['id'] ?>" <?= (string)$u['id'] === (string)$filterAssn ? 'selected' : '' ?>><?= e($u['name']) ?></option>
+            <?php endforeach; ?>
+        </select></div>
+        <div class="tasks-filter-actions">
+            <button class="btn" type="submit">Apply filters</button>
+            <a class="btn" href="tasks.php?view=<?= e($view) ?>">Reset</a>
+        </div>
+    </form>
+</details>
+
+<details class="card card-form task-editor" id="task-editor" <?= $taskEditorOpen ? 'open' : '' ?>>
+    <summary><?= $editing ? 'Edit task' : 'Full task editor' ?></summary>
     <form method="post">
         <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
         <input type="hidden" name="op" value="<?= $editing ? 'update' : 'create' ?>">
         <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif; ?>
 
         <div class="field">
-            <label>Title</label>
-            <input name="title" required maxlength="200" value="<?= e($editing['title'] ?? '') ?>">
+            <label for="task-title">Title</label>
+            <input id="task-title" name="title" required maxlength="200" value="<?= e($editing['title'] ?? '') ?>">
         </div>
         <div class="field">
-            <label>Description</label>
-            <textarea name="description" rows="3"><?= e($editing['description'] ?? '') ?></textarea>
+            <label for="task-description">Description</label>
+            <textarea id="task-description" name="description" rows="3"><?= e($editing['description'] ?? '') ?></textarea>
         </div>
         <div class="row">
             <?php if ($hasKanban): ?>
             <div class="field">
-                <label>Column</label>
-                <select name="column_id">
+                <label for="task-column">Column</label>
+                <select id="task-column" name="column_id">
                     <?php foreach ($cols as $col): ?>
                         <option value="<?= (int)$col['id'] ?>"
                             <?= isset($editing['column_id']) && (int)$editing['column_id'] === (int)$col['id'] ? 'selected' : '' ?>>
@@ -522,20 +559,20 @@ include __DIR__ . '/../includes/header.php';
             </div>
             <?php endif; ?>
             <div class="field">
-                <label>Priority</label>
-                <select name="priority">
+                <label for="task-priority">Priority</label>
+                <select id="task-priority" name="priority">
                     <?php foreach (['low','normal','high'] as $p): ?>
                         <option value="<?= $p ?>" <?= ($editing['priority'] ?? 'normal') === $p ? 'selected' : '' ?>><?= ucfirst($p) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
             <div class="field">
-                <label>Due date</label>
-                <input type="date" name="due_date" value="<?= e($editing['due_date'] ?? '') ?>">
+                <label for="task-due-date">Due date</label>
+                <input id="task-due-date" type="date" name="due_date" value="<?= e($editing['due_date'] ?? '') ?>">
             </div>
             <div class="field">
-                <label>Assigned to</label>
-                <select name="assigned_to_user_id">
+                <label for="task-assignee">Assigned to</label>
+                <select id="task-assignee" name="assigned_to_user_id">
                     <option value="">— Unassigned —</option>
                     <?php foreach ($users as $u): ?>
                         <option value="<?= (int)$u['id'] ?>"
@@ -551,7 +588,7 @@ include __DIR__ . '/../includes/header.php';
                     <span>Repeat this task</span>
                 </label>
 
-                <div class="repeat-fields" id="rep-fields" hidden>
+                <div class="repeat-fields" id="rep-fields">
                     <div class="row">
                         <div class="field">
                             <label>Frequency</label>
@@ -580,7 +617,7 @@ include __DIR__ . '/../includes/header.php';
                                 <?php endforeach; ?>
                             </div>
                         </div>
-                        <div class="field" id="rep-monthly" hidden>
+                        <div class="field" id="rep-monthly">
                             <label>Day of the month</label>
                             <input type="number" name="rec_dom" min="1" max="28" value="<?= e((string)(int)date('j')) ?>">
                         </div>
@@ -603,7 +640,7 @@ include __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <div class="actions">
-            <button class="btn btn-primary"><?= $editing ? 'Save' : 'Create task' ?></button>
+            <button class="btn<?= $taskEditorOpen && !$taskArchiveRequested ? ' btn-primary' : '' ?>" type="submit"><?= $editing ? 'Save task' : 'Create task' ?></button>
             <?php if ($editing): ?><a class="btn btn-ghost" href="tasks.php?view=<?= e($view) ?>">Cancel</a><?php endif; ?>
         </div>
     </form>
@@ -638,7 +675,7 @@ include __DIR__ . '/../includes/header.php';
                         <input type="hidden" name="id" value="<?= (int)$sub['id'] ?>">
                         <input type="hidden" name="task_id" value="<?= (int)$editing['id'] ?>">
                         <input type="hidden" name="done" value="<?= (int)$sub['done'] === 1 ? '0' : '1' ?>">
-                        <button type="submit" style="background:transparent; border:0; cursor:pointer; font-size:1.1rem; padding:0;">
+                        <button type="submit" aria-label="<?= e(((int)$sub['done'] === 1 ? 'Mark incomplete: ' : 'Complete: ') . $sub['title']) ?>" style="background:transparent; border:0; cursor:pointer; font-size:1.1rem; padding:0;">
                             <?= (int)$sub['done'] === 1 ? '☑' : '☐' ?>
                         </button>
                     </form>
@@ -653,7 +690,7 @@ include __DIR__ . '/../includes/header.php';
                         <input type="hidden" name="op" value="subtask_delete">
                         <input type="hidden" name="id" value="<?= (int)$sub['id'] ?>">
                         <input type="hidden" name="task_id" value="<?= (int)$editing['id'] ?>">
-                        <button class="link-btn" type="submit">×</button>
+                        <button class="link-btn" type="submit" aria-label="Remove subtask <?= e($sub['title']) ?>">×</button>
                     </form>
                 </li>
             <?php endforeach; ?>
@@ -697,7 +734,7 @@ include __DIR__ . '/../includes/header.php';
                             <input type="hidden" name="op" value="attachment_delete">
                             <input type="hidden" name="id" value="<?= (int)$att['id'] ?>">
                             <input type="hidden" name="task_id" value="<?= (int)$editing['id'] ?>">
-                            <button class="link-btn" type="submit">×</button>
+                            <button class="link-btn" type="submit" aria-label="Remove attachment <?= e($att['original_filename']) ?>">×</button>
                         </form>
                     </li>
                 <?php endforeach; ?>
@@ -765,7 +802,7 @@ if ($confirmDeleteId > 0):
     $dStmt->execute([':id' => $confirmDeleteId]);
     $dRow = $dStmt->fetch();
     if ($dRow): ?>
-<div class="card" style="border-left: 4px solid #f5b342; background:#fff8e7;">
+<div class="card tasks-archive-confirm" style="border-left: 4px solid #f5b342; background:#fff8e7;">
     <h2 style="margin-top:0;">Archive “<?= e($dRow['title']) ?>”?</h2>
     <p class="muted">The task moves to the Trash. You can restore it from there at any time — no data is lost. The delete is recorded in the audit log with your name + today's date.</p>
     <form method="post" style="display:flex; gap:.5rem; flex-wrap:wrap;">
@@ -781,6 +818,7 @@ if ($confirmDeleteId > 0):
 endif;
 ?>
 <?php if (!$editing && recurrence_available()): ?>
+<noscript><style>.page-tasks-board .task-editor .dow-presets{display:none}</style></noscript>
 <script>
 (function(){
   const t = document.getElementById('rep-toggle');
@@ -812,41 +850,45 @@ endif;
 
 <?php if ($view === 'board' && $hasKanban): ?>
     <!-- ============================ BOARD VIEW ============================ -->
-    <div class="board" data-csrf="<?= e(csrf_token()) ?>">
+    <p class="tasks-board-help" id="tasks-board-help">Open a task to change its column or details. Scroll across to see every column.</p>
+    <?php if (!$tasks): ?><div class="tasks-empty">No tasks match this view. Adjust the filters or add a task.</div><?php endif; ?>
+    <div class="board" data-csrf="<?= e(csrf_token()) ?>" tabindex="0" role="region" aria-label="Task board" aria-describedby="tasks-board-help">
         <?php foreach ($cols as $col):
             $list = $byColumn[$col['id']] ?? [];
         ?>
             <section class="board-col" data-col-id="<?= (int)$col['id'] ?>" style="--col: <?= e($col['color']) ?>;">
                 <header class="board-col-head">
-                    <span class="board-col-dot"></span>
-                    <span class="board-col-name"><?= e($col['name']) ?></span>
+                    <span class="board-col-dot" aria-hidden="true"></span>
+                    <h2 class="board-col-name"><?= e($col['name']) ?></h2>
                     <span class="board-col-count"><?= count($list) ?></span>
                 </header>
                 <ul class="board-col-list" data-col-id="<?= (int)$col['id'] ?>">
                     <?php foreach ($list as $t):
-                        $cardDate = $t['card_date'] ?? null;
-                        $bucket   = date_bucket($cardDate);
-                        $label    = date_label($cardDate);
+                        $datePresentation = $taskDatePresentation($t);
+                        $progressRow = $subtaskProgress[(int)$t['id']] ?? null;
                     ?>
-                        <li class="board-card date-<?= e($bucket) ?>" data-task-id="<?= (int)$t['id'] ?>">
+                        <li class="board-card date-<?= e($datePresentation['bucket']) ?>" data-task-id="<?= (int)$t['id'] ?>">
+                            <h3 class="board-card-title">
+                                <a href="tasks.php?view=<?= e($view) ?>&amp;edit=<?= (int)$t['id'] ?>#task-editor"><?= e($t['title']) ?></a>
+                            </h3>
                             <div class="board-card-pills">
-                                <?php if ($label !== ''): ?>
-                                    <span class="board-card-date date-<?= e($bucket) ?>"><?= e($label) ?></span>
-                                <?php endif; ?>
-                                <span class="task-priority <?= e(priority_class($t['priority'])) ?>"><?= e($t['priority']) ?></span>
+                                <span class="task-priority <?= e(priority_class($t['priority'])) ?>"><?= e(ucfirst($t['priority'])) ?></span>
+                                <?php if ($datePresentation['label'] !== ''): ?>
+                                    <span class="board-card-date date-<?= e($datePresentation['bucket']) ?>"><?= e($datePresentation['label']) ?></span>
+                                <?php else: ?><span class="board-card-date">No date</span><?php endif; ?>
                                 <?php if (!empty($t['recurrence_id'])): ?>
-                                    <span class="recurring-pill" title="Recurring task">↻</span>
+                                    <span class="recurring-pill" title="Recurring task" aria-label="Recurring task">↻</span>
                                 <?php endif; ?>
                             </div>
-                            <h3 class="board-card-title">
-                                <a href="tasks.php?view=<?= e($view) ?>&edit=<?= (int)$t['id'] ?>"><?= e($t['title']) ?></a>
-                            </h3>
                             <?php if (!empty($t['description'])): ?>
                                 <p class="board-card-desc"><?= e(mb_strimwidth($t['description'], 0, 110, '…')) ?></p>
                             <?php endif; ?>
                             <p class="board-card-foot">
-                                <span><?= e($t['assignee_name'] ?: 'Unassigned') ?></span>
+                                <span><?= e($t['assignee_name'] ? 'Assigned to ' . $t['assignee_name'] : 'Unassigned') ?></span>
                             </p>
+                            <?php if ($progressRow && $progressRow['total'] > 0): ?>
+                                <div class="tasks-subtask-progress"><progress value="<?= (int)$progressRow['done'] ?>" max="<?= (int)$progressRow['total'] ?>" aria-label="Completed subtasks"></progress><span><?= (int)$progressRow['done'] ?> of <?= (int)$progressRow['total'] ?> done</span></div>
+                            <?php endif; ?>
                         </li>
                     <?php endforeach; ?>
                 </ul>
@@ -860,24 +902,21 @@ endif;
 <?php else: ?>
     <!-- ============================ LIST VIEW ============================= -->
     <?php if (!$tasks): ?>
-        <div class="empty">No tasks match your filters.</div>
+        <div class="tasks-empty">No tasks match your filters. Adjust the filters or add a task.</div>
     <?php else: ?>
         <ul class="task-list">
-            <?php foreach ($tasks as $t): $colColor = $t['column_color'] ?? '#EC407A'; ?>
-                <li class="task" style="border-left-color: <?= e($colColor) ?>;">
+            <?php foreach ($tasks as $t): $datePresentation = $taskDatePresentation($t); ?>
+                <li class="task" data-task-id="<?= (int)$t['id'] ?>">
                     <div class="task-head">
-                        <span class="task-status-pill" style="background: <?= e($colColor) ?>22; color: <?= e($colColor) ?>;">
+                        <span class="task-status-pill">
                             <?= e($t['column_name'] ?? $t['status']) ?>
                         </span>
-                        <span class="task-priority <?= e(priority_class($t['priority'])) ?>"><?= e($t['priority']) ?></span>
-                        <?php if (!empty($t['due_date'])): ?><span class="task-due">Due <?= e($t['due_date']) ?></span><?php endif; ?>
+                        <span class="task-priority <?= e(priority_class($t['priority'])) ?>"><?= e(ucfirst($t['priority'])) ?></span>
+                        <span class="task-due date-<?= e($datePresentation['bucket']) ?>"><?= e($datePresentation['label'] ?: 'No date') ?></span>
+                        <?php if (!empty($t['recurrence_id'])): ?><span class="recurring-pill" aria-label="Recurring task" title="Recurring task">↻</span><?php endif; ?>
                     </div>
                     <h3 class="task-title">
-                        <a href="tasks.php?view=<?= e($view) ?>&edit=<?= (int)$t['id'] ?>"><?= e($t['title']) ?></a>
-                        <?php $progressRow = $subtaskProgress[(int)$t['id']] ?? null;
-                              if ($progressRow && $progressRow['total'] > 0): ?>
-                            <span class="pill" style="font-size:.72rem; margin-left:.4rem;">☐ <?= (int)$progressRow['done'] ?>/<?= (int)$progressRow['total'] ?></span>
-                        <?php endif; ?>
+                        <a href="tasks.php?view=<?= e($view) ?>&amp;edit=<?= (int)$t['id'] ?>#task-editor"><?= e($t['title']) ?></a>
                     </h3>
                     <?php if (!empty($t['description'])): ?>
                         <p class="task-desc"><?= nl2br(e($t['description'])) ?></p>
@@ -886,6 +925,10 @@ endif;
                         <?= e($t['assignee_name'] ? 'Assigned to ' . $t['assignee_name'] : 'Unassigned') ?>
                         · created by <?= e($t['creator_name'] ?? '—') ?>
                     </p>
+                    <?php $progressRow = $subtaskProgress[(int)$t['id']] ?? null;
+                          if ($progressRow && $progressRow['total'] > 0): ?>
+                        <div class="tasks-subtask-progress"><progress value="<?= (int)$progressRow['done'] ?>" max="<?= (int)$progressRow['total'] ?>" aria-label="Completed subtasks"></progress><span><?= (int)$progressRow['done'] ?> of <?= (int)$progressRow['total'] ?> done</span></div>
+                    <?php endif; ?>
                     <div class="task-actions">
                         <?php if ($hasKanban): ?>
                         <form method="post" class="inline">
@@ -893,21 +936,23 @@ endif;
                             <input type="hidden" name="op" value="quick_status">
                             <input type="hidden" name="id" value="<?= (int)$t['id'] ?>">
                             <input type="hidden" name="return" value="<?= e(http_build_query($_GET)) ?>">
-                            <select name="column_id" onchange="this.form.submit()">
+                            <label class="sr-only" for="list-task-column-<?= (int)$t['id'] ?>">Column for <?= e($t['title']) ?></label>
+                            <select id="list-task-column-<?= (int)$t['id'] ?>" name="column_id">
                                 <?php foreach ($cols as $col): ?>
                                     <option value="<?= (int)$col['id'] ?>" <?= (int)($t['column_id'] ?? 0) === (int)$col['id'] ? 'selected' : '' ?>>
                                         <?= e($col['name']) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
+                            <button class="btn" type="submit">Save column</button>
                         </form>
                         <?php endif; ?>
-                        <a class="btn btn-ghost" href="tasks.php?view=<?= e($view) ?>&edit=<?= (int)$t['id'] ?>">Edit</a>
+                        <a class="btn" href="tasks.php?view=<?= e($view) ?>&amp;edit=<?= (int)$t['id'] ?>#task-editor">Edit</a>
                         <form method="post" class="inline">
                             <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
                             <input type="hidden" name="op" value="delete">
                             <input type="hidden" name="id" value="<?= (int)$t['id'] ?>">
-                            <button class="link-btn">Delete</button>
+                            <button class="link-btn" type="submit">Archive…</button>
                         </form>
                     </div>
                 </li>
@@ -916,4 +961,5 @@ endif;
     <?php endif; ?>
 <?php endif; ?>
 
+</div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

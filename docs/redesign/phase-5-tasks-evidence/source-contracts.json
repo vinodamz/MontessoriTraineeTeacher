@@ -1,0 +1,7 @@
+{
+  "home_auth_recurrence_queries_sort_and_limit_unchanged": true,
+  "board_auth_all_post_handlers_queries_filters_and_progress_query_unchanged": true,
+  "recurrence_helpers_unchanged": true,
+  "subtask_helpers_unchanged": true,
+  "kanban_move_request_contract_unchanged_with_success_reload": true
+}
