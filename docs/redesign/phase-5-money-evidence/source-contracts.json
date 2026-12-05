@@ -1,0 +1,8 @@
+{
+  "expenses_access_filters_queries_and_totals_unchanged": true,
+  "fee_tools_access_configuration_math_and_url_unchanged": true,
+  "money_canFees_access_expression_unchanged": true,
+  "money_canExpenses_access_expression_unchanged": true,
+  "money_payment_and_expense_aggregate_sql_unchanged": true,
+  "money_dues_only_equivalent_order_expression_changed": true
+}

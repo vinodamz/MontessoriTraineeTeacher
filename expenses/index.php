@@ -81,142 +81,129 @@ if ($isAdmin) {
 }
 
 $money     = fn(float $v) => '₹' . number_format($v, 2);
+$expenseFilterCount = (int)($fStatus !== '') + (int)($fCat > 0) + (int)($fMonth !== '') + (int)($isAdmin && $fUser > 0);
+$bodyClass = 'page-expenses-ledger';
+$wideLayout = true;
 $pageTitle = 'Expenses';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="page-head">
-    <div>
-        <h1>Expenses</h1>
-        <p class="muted">
-            <?= $isAdmin ? 'All staff submissions.' : 'Your receipts and reimbursements.' ?>
-            Snap a receipt and the OCR pre-fills the form.
-        </p>
+<div class="expenses-ledger">
+    <div class="expenses-ledger-heading">
+        <div>
+            <h1>Expenses</h1>
+            <p><?= $isAdmin ? 'Staff receipts and reimbursements' : 'Your receipts and reimbursements' ?><?= $fMonth !== '' ? ' · ' . e(date('F Y', strtotime($fMonth . '-01'))) : ' · All months' ?></p>
+        </div>
+        <div class="expenses-ledger-actions">
+            <?php if ($isAdmin): ?><a class="btn" href="/expenses/admin.php">Categories</a><?php endif; ?>
+            <a class="btn btn-primary" href="/expenses/edit.php">+ New expense</a>
+        </div>
     </div>
-    <div class="page-head-actions">
-        <a class="btn btn-primary" href="/expenses/edit.php"><span class="plus">+</span> New expense</a>
-        <?php if ($isAdmin): ?>
-            <a class="btn" href="/expenses/admin.php">Categories</a>
+
+    <details class="expenses-ledger-filters"<?= $expenseFilterCount ? ' open' : '' ?>>
+        <summary><span>Filters</span><span><?= $expenseFilterCount ? $expenseFilterCount . ' set' : 'Status, category or month' ?></span></summary>
+        <form method="get" class="expenses-ledger-filter-form">
+            <div class="field">
+                <label for="expense-status">Status</label>
+                <select id="expense-status" name="status">
+                    <option value="">Any status</option>
+                    <?php foreach (EXPENSE_STATUSES as $k => $v): ?>
+                        <option value="<?= e($k) ?>" <?= $fStatus === $k ? 'selected' : '' ?>><?= e($v) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="field">
+                <label for="expense-category">Category</label>
+                <select id="expense-category" name="cat">
+                    <option value="0">Any category</option>
+                    <?php foreach ($cats as $c): ?>
+                        <option value="<?= (int)$c['id'] ?>" <?= $fCat === (int)$c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="field">
+                <label for="expense-month">Month</label>
+                <input id="expense-month" type="month" name="month" value="<?= e($fMonth) ?>">
+            </div>
+            <?php if ($isAdmin && $users): ?>
+                <div class="field">
+                    <label for="expense-user">Submitted by</label>
+                    <select id="expense-user" name="user">
+                        <option value="0">Anyone</option>
+                        <?php foreach ($users as $u): ?>
+                            <option value="<?= (int)$u['id'] ?>" <?= $fUser === (int)$u['id'] ? 'selected' : '' ?>><?= e($u['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            <?php endif; ?>
+            <div class="expenses-ledger-filter-actions"><button class="btn" type="submit">Apply filters</button><a class="btn" href="/expenses/index.php">Reset</a></div>
+        </form>
+    </details>
+
+    <div class="expenses-ledger-summary" aria-label="Totals for the current filters">
+        <dl>
+            <div><dt>Filtered total</dt><dd><strong><?= e($money((float)$sum['total'])) ?></strong><span><?= (int)$sum['n'] ?> matching expense<?= (int)$sum['n'] === 1 ? '' : 's' ?></span></dd></div>
+            <div><dt>Pending review</dt><dd><strong><?= e($money((float)$sum['pending'])) ?></strong><span>Submitted expenses</span></dd></div>
+            <div><dt>Approved</dt><dd><strong><?= e($money((float)$sum['approved'])) ?></strong><span>Awaiting reimbursement</span></dd></div>
+            <div><dt>Reimbursed</dt><dd><strong><?= e($money((float)$sum['reimbursed'])) ?></strong><span>Paid out</span></dd></div>
+        </dl>
+        <p>All totals follow the current filters<?= $isAdmin ? '' : ' and include only your expenses' ?>.</p>
+    </div>
+
+    <section class="expenses-ledger-register" aria-labelledby="expenses-ledger-title">
+        <div class="expenses-ledger-register-heading">
+            <h2 id="expenses-ledger-title">Expense ledger</h2>
+            <span><?= count($rows) ?> shown · Newest first</span>
+        </div>
+        <?php if (!$rows): ?>
+        <div class="expenses-ledger-empty">
+            <h3>No expenses match</h3>
+            <p>Try another month or clear your filters. Use New expense to add a receipt.</p>
+            <a class="btn" href="/expenses/index.php">Reset filters</a>
+        </div>
+        <?php else: ?>
+        <div class="expenses-ledger-table-wrap">
+            <table class="expenses-ledger-table">
+                <caption class="sr-only">Expenses matching your current filters, ordered by expense date, newest first</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Merchant</th><th scope="col">Date</th><th scope="col">Category</th>
+                        <?php if ($isAdmin): ?><th scope="col">Submitted by</th><?php endif; ?>
+                        <th scope="col">Payment</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Receipt</th><th scope="col"><span class="sr-only">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($rows as $r): ?>
+                        <tr data-expense-id="<?= (int)$r['id'] ?>">
+                            <th scope="row" class="expenses-ledger-merchant"><?= e($r['merchant'] ?: 'Merchant not recorded') ?></th>
+                            <td data-label="Date" class="expenses-ledger-date"><time datetime="<?= e($r['expense_date']) ?>"><?= e(date('j M Y', strtotime($r['expense_date']))) ?></time></td>
+                            <td data-label="Category"><?= e($r['category_name'] ?: 'Not recorded') ?></td>
+                            <?php if ($isAdmin): ?><td data-label="Submitted by"><?= e($r['user_name']) ?></td><?php endif; ?>
+                            <td data-label="Payment"><?= e(expense_payment_label($r['payment_method'])) ?></td>
+                            <td data-label="Amount" class="expenses-ledger-amount"><?= e($money((float)$r['amount'])) ?></td>
+                            <td data-label="Status"><span class="<?= e(expense_status_class($r['status'])) ?>"><?= e(expense_status_label($r['status'])) ?></span></td>
+                            <td data-label="Receipt" class="expenses-ledger-receipt">
+                                <?php if (!empty($r['receipt_filename'])): ?>
+                                    <a href="/expenses/receipt.php?id=<?= (int)$r['id'] ?>" target="_blank" rel="noopener" aria-label="View receipt for <?= e($r['merchant'] ?: 'expense ' . (int)$r['id']) ?> (opens in a new tab)">View receipt</a>
+                                <?php else: ?>
+                                    <span class="expenses-ledger-muted">Not attached</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="expenses-ledger-open"><a class="btn" href="/expenses/edit.php?id=<?= (int)$r['id'] ?>" aria-label="Open <?= e($r['merchant'] ?: 'expense ' . (int)$r['id']) ?>">Open</a></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <div class="expenses-ledger-foot">
+            <?php if ((int)$sum['n'] > count($rows)): ?>
+                Showing the newest <?= count($rows) ?> of <?= (int)$sum['n'] ?> matching expenses. Narrow the filters to find older records; totals include every match.
+            <?php else: ?>
+                Showing all <?= count($rows) ?> matching expense<?= count($rows) === 1 ? '' : 's' ?>.
+            <?php endif; ?>
+        </div>
         <?php endif; ?>
-    </div>
+    </section>
 </div>
-
-<ul class="admin-tiles" role="list">
-    <li>
-        <div class="admin-tile">
-            <span class="tile-label">Filtered total</span>
-            <span class="tile-value"><?= e($money((float)$sum['total'])) ?></span>
-            <span class="tile-sub"><?= (int)$sum['n'] ?> expense<?= (int)$sum['n'] === 1 ? '' : 's' ?></span>
-        </div>
-    </li>
-    <li>
-        <div class="admin-tile <?= (float)$sum['pending'] > 0 ? 'tile-warn' : '' ?>">
-            <span class="tile-label">Pending review</span>
-            <span class="tile-value"><?= e($money((float)$sum['pending'])) ?></span>
-            <span class="tile-sub">Status = Submitted</span>
-        </div>
-    </li>
-    <li>
-        <div class="admin-tile tile-ok">
-            <span class="tile-label">Approved</span>
-            <span class="tile-value"><?= e($money((float)$sum['approved'])) ?></span>
-            <span class="tile-sub">Awaiting reimbursement</span>
-        </div>
-    </li>
-    <li>
-        <div class="admin-tile tile-ok">
-            <span class="tile-label">Reimbursed</span>
-            <span class="tile-value"><?= e($money((float)$sum['reimbursed'])) ?></span>
-            <span class="tile-sub">Paid out</span>
-        </div>
-    </li>
-</ul>
-
-<form class="filter-bar" method="get">
-    <div class="field">
-        <label>Status</label>
-        <select name="status">
-            <option value="">Any</option>
-            <?php foreach (EXPENSE_STATUSES as $k => $v): ?>
-                <option value="<?= e($k) ?>" <?= $fStatus === $k ? 'selected' : '' ?>><?= e($v) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-    <div class="field">
-        <label>Category</label>
-        <select name="cat">
-            <option value="0">Any</option>
-            <?php foreach ($cats as $c): ?>
-                <option value="<?= (int)$c['id'] ?>" <?= $fCat === (int)$c['id'] ? 'selected' : '' ?>>
-                    <?= e($c['name']) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-    <div class="field">
-        <label>Month</label>
-        <input type="month" name="month" value="<?= e($fMonth) ?>">
-    </div>
-    <?php if ($isAdmin && $users): ?>
-        <div class="field">
-            <label>Submitted by</label>
-            <select name="user">
-                <option value="0">Anyone</option>
-                <?php foreach ($users as $u): ?>
-                    <option value="<?= (int)$u['id'] ?>" <?= $fUser === (int)$u['id'] ? 'selected' : '' ?>>
-                        <?= e($u['name']) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-    <?php endif; ?>
-    <div class="actions">
-        <button class="btn">Filter</button>
-        <a class="link-btn" href="/expenses/index.php">Reset</a>
-    </div>
-</form>
-
-<?php if (!$rows): ?>
-    <div class="empty">
-        No expenses match. <a href="/expenses/edit.php">Add one →</a>
-    </div>
-<?php else: ?>
-    <table class="data-table">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Merchant</th>
-                <th>Category</th>
-                <?php if ($isAdmin): ?><th>By</th><?php endif; ?>
-                <th>Payment</th>
-                <th class="num">Amount</th>
-                <th>Status</th>
-                <th>Receipt</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($rows as $r): ?>
-                <tr>
-                    <td><?= e($r['expense_date']) ?></td>
-                    <td><?= e($r['merchant'] ?: '—') ?></td>
-                    <td><?= e($r['category_name'] ?: '—') ?></td>
-                    <?php if ($isAdmin): ?><td><?= e($r['user_name']) ?></td><?php endif; ?>
-                    <td><?= e(expense_payment_label($r['payment_method'])) ?></td>
-                    <td class="num"><?= e($money((float)$r['amount'])) ?></td>
-                    <td><span class="<?= e(expense_status_class($r['status'])) ?>"><?= e(expense_status_label($r['status'])) ?></span></td>
-                    <td>
-                        <?php if (!empty($r['receipt_filename'])): ?>
-                            <a href="/expenses/receipt.php?id=<?= (int)$r['id'] ?>" target="_blank">View</a>
-                        <?php else: ?>
-                            <span class="muted">—</span>
-                        <?php endif; ?>
-                    </td>
-                    <td><a href="/expenses/edit.php?id=<?= (int)$r['id'] ?>">Open</a></td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-<?php endif; ?>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
