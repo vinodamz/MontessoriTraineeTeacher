@@ -1,0 +1,6 @@
+{
+  "test": "Checkout timestamp with missing checkin still offers self_in",
+  "pass": true,
+  "fixture_user": 7,
+  "fixture_restored": true
+}

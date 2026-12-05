@@ -2,8 +2,8 @@
 /**
  * index.php — unified home / module picker.
  *
- * If the user has only one module, redirect straight into it.
- * If they have both (or are admin), show a picker with quick stats.
+ * Admins see school operations; teachers and support staff see Today.
+ * The original module picker remains available at ?all=1.
  */
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
@@ -88,9 +88,213 @@ if ($inStaffRoster) {
     } catch (Throwable $e) {}
 }
 
+// Persona homes take precedence over single-module shortcuts. All apps remains
+// available to every signed-in user, including people with just one module.
+$showAllApps = isset($_GET['all']);
+if (!$showAllApps && in_array($user['role'], ['teacher', 'non_teaching'], true)) {
+    redirect('/today.php');
+}
+
+if ($user['role'] === 'admin' && !$showAllApps) {
+    $homeDate = date('Y-m-d');
+    $homeMonthStart = date('Y-m-01');
+    $homeNextMonth = date('Y-m-01', strtotime('first day of next month'));
+    // Optional modules can be awaiting a migration. A failed query is unknown,
+    // not a zero; keep the remaining dashboard available in that case.
+    $homeRows = static function (string $sql, array $params = []): ?array {
+        try {
+            $q = db()->prepare($sql);
+            $q->execute($params);
+            return $q->fetchAll();
+        } catch (Throwable $e) {
+            return null;
+        }
+    };
+    $homeOne = static function (string $sql, array $params = []) use ($homeRows): ?array {
+        $rows = $homeRows($sql, $params);
+        return $rows === null ? null : ($rows[0] ?? []);
+    };
+    $homeMoney = static fn($amount): string => '₹' . number_format((float)$amount, 0);
+    $homeClasses = $homeRows("SELECT s.grade, s.section, s.teacher_id, u.name AS teacher_name,
+            COUNT(*) AS total,
+            SUM(a.status = 'present') AS present_count,
+            SUM(a.status = 'late') AS late_count,
+            SUM(a.status = 'absent') AS absent_count,
+            SUM(a.status IN ('excused', 'holiday')) AS other_count,
+            COUNT(a.id) AS marked
+        FROM students s
+        LEFT JOIN users u ON u.id = s.teacher_id
+        LEFT JOIN attendance a ON a.student_id = s.id AND a.attendance_date = :day
+        WHERE COALESCE(s.is_active, 1) = 1
+          AND COALESCE(s.enrollment_status, 'enrolled') = 'enrolled'
+        GROUP BY s.grade, s.section, s.teacher_id, u.name ORDER BY s.grade, s.section, u.name", [':day' => $homeDate]);
+    $homeChildrenIn = $homeChildrenTotal = $homeUnmarkedClasses = 0;
+    foreach ($homeClasses ?? [] as $class) {
+        $homeChildrenIn += (int)$class['present_count'] + (int)$class['late_count'];
+        $homeChildrenTotal += (int)$class['total'];
+        if ((int)$class['marked'] < (int)$class['total']) $homeUnmarkedClasses++;
+    }
+    $homeFees = $homeOne('SELECT COALESCE(SUM(amount), 0) AS collected, COUNT(*) AS payments
+        FROM fee_payments WHERE paid_on >= :start AND paid_on < :end',
+        [':start' => $homeMonthStart, ':end' => $homeNextMonth]);
+    $homeDues = $homeOne("SELECT COUNT(DISTINCT fi.student_id) AS children,
+            COALESCE(SUM(fi.amount - COALESCE(p.paid, 0)), 0) AS amount
+        FROM fee_invoices fi
+        LEFT JOIN (SELECT invoice_id, SUM(amount) AS paid FROM fee_payments GROUP BY invoice_id) p ON p.invoice_id = fi.id
+        WHERE fi.status IN ('open', 'partial') AND fi.due_date < :day
+          AND fi.amount - COALESCE(p.paid, 0) > 0.009", [':day' => $homeDate]);
+    $homeAdmissions = $homeFollowups = null;
+    try {
+        require_once __DIR__ . '/includes/crm.php';
+        $homeOpenStatuses = crm_open_statuses();
+        $homeOpenParams = implode(',', array_fill(0, count($homeOpenStatuses), '?'));
+        $homeAdmissions = $homeOne("SELECT COUNT(*) AS total FROM inquiry_families WHERE status IN ($homeOpenParams)", $homeOpenStatuses);
+        $homeFollowups = $homeOne("SELECT COUNT(*) AS total FROM inquiry_touchpoints t
+            JOIN inquiry_families f ON f.id = t.family_id
+            WHERE t.follow_up_at IS NOT NULL AND t.follow_up_at <= NOW()
+              AND f.status IN ($homeOpenParams)", $homeOpenStatuses);
+    } catch (Throwable $e) { /* Admissions summary remains unavailable. */ }
+    $homeStaff = $homeOne("SELECT COUNT(*) AS total,
+            SUM(a.check_in IS NOT NULL) AS checked_in,
+            SUM(a.status = 'leave') AS on_leave
+        FROM users u LEFT JOIN staff_attendance a ON a.user_id = u.id AND a.att_date = :day
+        WHERE u.active = 1 AND (u.role IN ('admin','teacher','non_teaching') OR FIND_IN_SET('staff', u.modules) > 0)", [':day' => $homeDate]);
+    $homeLeave = $homeOne("SELECT COUNT(*) AS total FROM staff_leave_requests WHERE status = 'pending'");
+    $homePlans = $homeOne("SELECT COUNT(*) AS total FROM weekly_plans WHERE status = 'submitted'");
+    $homeExpenses = $homeOne("SELECT COUNT(*) AS total, COALESCE(SUM(amount), 0) AS amount FROM expenses WHERE status = 'submitted'");
+    $homeInbox = $homeOne('SELECT COUNT(*) AS total FROM notifications WHERE user_id = :uid AND read_at IS NULL', [':uid' => (int)$user['id']]);
+    $homeTrips = $homeOne("SELECT COUNT(*) AS total, SUM(status = 'running') AS running,
+        SUM(status = 'completed') AS completed, SUM(status = 'scheduled') AS scheduled
+        FROM transport_trips WHERE trip_date = :day", [':day' => $homeDate]);
+    $homeTasks = $homeRows("SELECT t.id, t.title, t.due_date FROM tasks t
+        JOIN task_columns c ON c.id = t.column_id
+        WHERE c.is_done = 0 AND t.deleted_at IS NULL AND t.due_date >= :day
+        ORDER BY t.due_date, t.id LIMIT 3", [':day' => $homeDate]);
+    $homeQueues = [
+        ['tag' => 'LV', 'tone' => 'info', 'count' => $homeLeave['total'] ?? null, 'title' => 'Leave requests', 'meta' => 'Pending your decision', 'href' => '/staff/leave.php', 'action' => 'Review'],
+        ['tag' => 'PL', 'tone' => 'ok', 'count' => $homePlans['total'] ?? null, 'title' => 'Weekly plans', 'meta' => 'Submitted for review', 'href' => '/plans/index.php', 'action' => 'Review'],
+        ['tag' => 'AD', 'tone' => 'info', 'count' => $homeFollowups['total'] ?? null, 'title' => 'Admissions follow-ups', 'meta' => 'Due now or earlier', 'href' => '/crm/index.php', 'action' => 'Open'],
+        ['tag' => '₹', 'tone' => 'warn', 'count' => $homeDues['children'] ?? null, 'title' => 'Children with overdue fees', 'meta' => $homeDues === null ? 'Summary unavailable' : $homeMoney($homeDues['amount']) . ' outstanding past its due date', 'href' => '/money.php', 'action' => 'View'],
+        ['tag' => 'EX', 'tone' => 'warn', 'count' => $homeExpenses['total'] ?? null, 'title' => 'Expense claims', 'meta' => $homeExpenses === null ? 'Summary unavailable' : $homeMoney($homeExpenses['amount']) . ' submitted for review', 'href' => '/expenses/index.php?status=submitted', 'action' => 'Review'],
+    ];
+    $homeWaiting = array_values(array_filter($homeQueues, static fn(array $queue): bool => $queue['count'] === null || (int)$queue['count'] > 0));
+    $homeHour = (int)date('G');
+    $homeGreeting = $homeHour < 12 ? 'Good morning' : ($homeHour < 17 ? 'Good afternoon' : 'Good evening');
+    $pageTitle = 'School today — Little Graduates';
+    require __DIR__ . '/includes/header.php';
+    ?>
+    <div class="home-admin">
+        <div class="home-admin-head">
+            <div>
+                <p class="home-admin-date"><?= e(date('l, j F')) ?></p>
+                <h1><span class="home-admin-desktop-title"><?= e($homeGreeting) ?>, <?= e(first_name($user['name'])) ?></span><span class="home-admin-phone-title">School today</span></h1>
+            </div>
+            <div class="home-admin-actions"><a class="btn" href="/index.php?all=1">All apps</a><a class="btn btn-primary" href="/students/edit.php">+ New child</a></div>
+        </div>
+        <div class="home-admin-kpis" aria-label="School summary">
+            <a class="home-admin-kpi" href="/students/attendance.php">
+                <span class="home-admin-label">Children in today</span>
+                <strong class="home-admin-value"><?= $homeClasses === null ? '—' : $homeChildrenIn ?><small><?= $homeClasses === null ? '' : ' / ' . $homeChildrenTotal ?></small></strong>
+                <span class="home-admin-note <?= $homeUnmarkedClasses > 0 ? 'home-admin-warn' : '' ?>"><?= $homeClasses === null ? 'Summary unavailable' : ($homeUnmarkedClasses > 0 ? $homeUnmarkedClasses . ' class' . ($homeUnmarkedClasses === 1 ? '' : 'es') . ' not fully marked' : ($homeChildrenTotal > 0 ? 'All classes marked' : 'No enrolled children')) ?></span>
+            </a>
+            <a class="home-admin-kpi" href="/money.php">
+                <span class="home-admin-label">Fees collected, <?= e(date('F')) ?></span>
+                <strong class="home-admin-value home-admin-money"><?= $homeFees === null ? '—' : e($homeMoney($homeFees['collected'])) ?></strong>
+                <span class="home-admin-note <?= (float)($homeDues['amount'] ?? 0) > 0 ? 'home-admin-danger' : '' ?>"><?= $homeDues === null ? 'Overdue summary unavailable' : e($homeMoney($homeDues['amount'])) . ' overdue' ?></span>
+            </a>
+            <a class="home-admin-kpi" href="/crm/index.php">
+                <span class="home-admin-label">Admissions open</span>
+                <strong class="home-admin-value"><?= $homeAdmissions === null ? '—' : (int)$homeAdmissions['total'] ?></strong>
+                <span class="home-admin-note"><?= $homeFollowups === null ? 'Follow-ups unavailable' : (int)$homeFollowups['total'] . ' follow-up' . ((int)$homeFollowups['total'] === 1 ? '' : 's') . ' due' ?></span>
+            </a>
+            <a class="home-admin-kpi" href="/staff/attendance.php">
+                <span class="home-admin-label">Staff in today</span>
+                <strong class="home-admin-value"><?= $homeStaff === null ? '—' : (int)$homeStaff['checked_in'] ?><small><?= $homeStaff === null ? '' : ' / ' . (int)$homeStaff['total'] ?></small></strong>
+                <span class="home-admin-note"><?= $homeStaff === null ? 'Summary unavailable' : (int)$homeStaff['on_leave'] . ' marked on leave' ?></span>
+            </a>
+        </div>
+        <div class="home-admin-main-grid">
+            <section class="home-admin-panel" aria-labelledby="home-waiting-title">
+                <div class="home-admin-section-head"><h2 id="home-waiting-title">Waiting on you</h2><span class="home-admin-note">Review and decide</span></div>
+                <?php if (!$homeWaiting): ?><p class="home-admin-empty">Nothing waiting for review. Your queues are clear.</p><?php endif; ?>
+                <ul class="home-admin-queue">
+                    <?php foreach ($homeWaiting as $queue): ?>
+                        <li>
+                            <span class="home-admin-tag home-admin-tag-<?= e($queue['tone']) ?>" aria-hidden="true"><?= e($queue['tag']) ?></span>
+                            <div class="home-admin-queue-copy"><strong><?= $queue['count'] === null ? '—' : (int)$queue['count'] ?> <?= e($queue['title']) ?></strong><span><?= e($queue['count'] === null ? 'Summary unavailable' : $queue['meta']) ?></span></div>
+                            <a class="btn" href="<?= e($queue['href']) ?>" aria-label="<?= e($queue['action'] . ' ' . strtolower($queue['title'])) ?>"><?= e($queue['action']) ?></a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </section>
+            <section class="home-admin-panel" aria-labelledby="home-attendance-title">
+                <div class="home-admin-section-head"><h2 id="home-attendance-title">Attendance by class</h2><a href="/students/attendance.php">Open register</a></div>
+                <?php if ($homeClasses === null): ?><p class="home-admin-empty">Attendance summary is unavailable. Open the register to check the latest records.</p>
+                <?php elseif (!$homeClasses): ?><p class="home-admin-empty">No active enrolled children yet.</p>
+                <?php else: ?>
+                    <div class="home-admin-classes">
+                        <?php foreach ($homeClasses as $class):
+                            $classTotal = (int)$class['total'];
+                            $classPresent = (int)$class['present_count'];
+                            $classLate = (int)$class['late_count'];
+                            $classAbsent = (int)$class['absent_count'];
+                            $classOther = (int)$class['other_count'];
+                            $classUnmarked = max(0, $classTotal - (int)$class['marked']);
+                        ?>
+                            <div class="home-admin-class">
+                                <div class="home-admin-class-head"><strong><?= e(($class['grade'] ?: 'Unassigned grade') . (!empty($class['section']) ? ' · ' . $class['section'] : '')) ?> <span>· <?= e($class['teacher_name'] ?: 'Unassigned teacher') ?></span></strong><span class="home-admin-note<?= $classUnmarked ? ' home-admin-warn' : '' ?>"><?= $classUnmarked ? $classUnmarked . ' unmarked' : 'All marked' ?></span></div>
+                                <div class="home-admin-attendance-bar" aria-hidden="true">
+                                    <span class="home-admin-bar-present" style="width:<?= round($classPresent / $classTotal * 100, 2) ?>%"></span><span class="home-admin-bar-late" style="width:<?= round($classLate / $classTotal * 100, 2) ?>%"></span><span class="home-admin-bar-absent" style="width:<?= round($classAbsent / $classTotal * 100, 2) ?>%"></span><span class="home-admin-bar-other" style="width:<?= round($classOther / $classTotal * 100, 2) ?>%"></span>
+                                </div>
+                                <p class="home-admin-note"><?= $classPresent ?> present · <?= $classLate ?> late · <?= $classAbsent ?> absent<?php if ($classOther): ?> · <?= $classOther ?> excused / holiday<?php endif; ?> · <?= $classTotal ?> total</p>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </section>
+        </div>
+        <div class="home-admin-operations">
+            <section class="home-admin-panel home-admin-inbox" aria-labelledby="home-inbox-title">
+                <p class="home-admin-eyebrow">Your inbox</p>
+                <h2 id="home-inbox-title"><?= $homeInbox === null ? 'Inbox summary unavailable' : (int)$homeInbox['total'] . ' unread notification' . ((int)$homeInbox['total'] === 1 ? '' : 's') ?></h2>
+                <p>School updates and requests sent to you.</p>
+                <a class="btn" href="/notifications.php">Open inbox</a>
+            </section>
+            <section class="home-admin-panel" aria-labelledby="home-transport-title">
+                <p class="home-admin-eyebrow">Transport today</p>
+                <h2 id="home-transport-title"><?= $homeTrips === null ? 'Trip summary unavailable' : ((int)$homeTrips['total'] === 0 ? 'No trips created today' : (int)$homeTrips['running'] . ' trip' . ((int)$homeTrips['running'] === 1 ? '' : 's') . ' running') ?></h2>
+                <p class="home-admin-note"><?= $homeTrips === null ? 'Open the board for route details.' : (int)$homeTrips['completed'] . ' completed · ' . (int)$homeTrips['scheduled'] . ' scheduled · ' . (int)$homeTrips['total'] . ' total' ?></p>
+                <a class="home-admin-link" href="/transport/index.php">Open transport board <span aria-hidden="true">→</span></a>
+            </section>
+            <section class="home-admin-panel" aria-labelledby="home-upcoming-title">
+                <p class="home-admin-eyebrow">Coming up</p><h2 id="home-upcoming-title">Tasks due next</h2>
+                <?php if ($homeTasks === null): ?><p class="home-admin-note">Task summary unavailable.</p>
+                <?php elseif (!$homeTasks): ?><p class="home-admin-note">No open tasks with an upcoming due date.</p>
+                <?php else: ?><ul class="home-admin-upcoming"><?php foreach ($homeTasks as $task): ?><li><a href="/tasks/tasks.php?edit=<?= (int)$task['id'] ?>"><time datetime="<?= e($task['due_date']) ?>"><?= e(date('D j M', strtotime($task['due_date']))) ?></time><span><?= e($task['title']) ?></span></a></li><?php endforeach; ?></ul><?php endif; ?>
+                <a class="home-admin-link" href="/tasks/tasks.php">All tasks <span aria-hidden="true">→</span></a>
+            </section>
+        </div>
+        <?php if ($inStaffRoster):
+            $homeCheckIn = $todayAttendance['check_in'] ?? null;
+            $homeCheckOut = $todayAttendance['check_out'] ?? null;
+        ?>
+            <section class="home-admin-self" aria-label="My attendance">
+                <div><strong>My attendance</strong><p class="home-admin-note"><?php if (!$homeCheckIn): ?>Not checked in yet<?php else: ?>In <?= e(substr($homeCheckIn, 0, 5)) ?><?= $homeCheckOut ? ' · Out ' . e(substr($homeCheckOut, 0, 5)) : '' ?><?php endif; ?></p></div>
+                <form method="post" action="/staff/attendance.php">
+                    <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="return_to" value="/index.php">
+                    <?php if (!$homeCheckIn || !$homeCheckOut): ?><input type="hidden" name="op" value="<?= $homeCheckIn ? 'self_out' : 'self_in' ?>"><button class="btn" type="submit"><?= $homeCheckIn ? 'Check out' : 'Check in' ?></button><?php else: ?><a class="btn" href="/staff/attendance.php">View attendance</a><?php endif; ?>
+                </form>
+            </section>
+        <?php endif; ?>
+    </div>
+    <?php
+    require __DIR__ . '/includes/footer.php';
+    return;
+}
+
 // Single-module users go straight in.
 $moduleCount = (int)$hasTasks + (int)$hasMontess + (int)$hasStudents + (int)$hasCrm + (int)$hasRecruit + (int)$hasStaff + (int)$hasExpenses + (int)$hasFees + (int)$hasLogbook + (int)$hasInventory + (int)$hasMaterials + (int)$hasWacrm + (int)$hasN8n + (int)$hasDaycare + (int)$hasPlans + (int)$hasTransport;
-if ($moduleCount === 1) {
+if ($moduleCount === 1 && !$showAllApps) {
     if ($hasTasks)     redirect('/tasks/index.php');
     if ($hasMontess)   redirect('/assessment/index.php');
     if ($hasStudents)  redirect('/students/index.php');
@@ -109,15 +313,6 @@ if ($moduleCount === 1) {
     if ($hasTransport) redirect('/transport/index.php');
 }
 // 0 or 2+ modules → render the picker below.
-
-// Role-based landing: teachers go straight to My Day (check-in, class
-// attendance, observations) instead of the module picker. The header nav
-// still links every module they hold, and ?all=1 shows the picker.
-if ($user['role'] === 'teacher' && !isset($_GET['all'])) {
-    if ($hasStudents || $hasMontess) {
-        redirect('/today.php');
-    }
-}
 
 // ---------- Stats for the picker tiles ------------------------------------
 $tasksStats = ['todo' => 0, 'today' => 0, 'overdue' => 0];

@@ -35,7 +35,7 @@ if ($user) {
     $isNavTeacher = $user['role'] === 'teacher';
     $hasClass = user_has_module($user, 'students') || user_has_module($user, 'montessori');
     $canNavSearch = $hasClass || user_has_module($user, 'staff');
-    $navHome = $isNavTeacher && $hasClass ? '/today.php' : '/index.php';
+    $navHome = ($isNavTeacher || $user['role'] === 'non_teaching') ? '/today.php' : '/index.php';
     $navClass = user_has_module($user, 'students') ? '/students/index.php' : '/assessment/index.php';
     // Build every module link through the original gate, including the duty-based Plans exception.
     $moduleLinks = [];

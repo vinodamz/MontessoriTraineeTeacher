@@ -3,6 +3,7 @@
    consistent in the browser and in the staff app's embedded workspace. */
 html.lg-workspace body { background: var(--bg); color: var(--ink); font-family: var(--font-body); }
 html.lg-workspace :is(h1, h2, h3) { color: var(--ink); font-family: var(--font-display); }
+html.lg-workspace :is(.today-hero, .home-admin-inbox) h2 { color: inherit; }
 html.lg-workspace .topbar, html.lg-workspace body > .footer { display: none; }
 html.lg-workspace main.container { margin-top: 0; padding-top: 16px; padding-bottom: 32px; }
 html.lg-workspace .lg-table-scroll { max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
