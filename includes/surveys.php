@@ -32,11 +32,16 @@
  * streamed only by surveys/photo.php after the same admin check as the
  * responses grid. See includes/survey_photos.php.
  *
+ * A spec may opt in with fill_missing_student_photo so a submitted photo is
+ * copied onto a child who has no admission photo yet. Surveys without that
+ * flag never touch students.photo_path. See includes/survey_student_photo.php.
+ *
  * Schema: sql/migrate_054_parent_surveys.sql
  */
 declare(strict_types=1);
 
 require_once __DIR__ . '/survey_photos.php';
+require_once __DIR__ . '/survey_student_photo.php';
 
 const SURVEY_TEXT_MAX  = 2000;   // per free-text answer
 const SURVEY_NAME_MAX  = 120;
@@ -1646,6 +1651,75 @@ function survey_definition_get(string $key): ?array
 }
 
 /**
+ * Read the opt-in that copies a survey photo onto a child with no admission
+ * photo. Absent, null and false mean "not opted in". A present object must
+ * name a real person question and a real photo question, or validation fails
+ * — a half-set flag would look like it was on when it could never match.
+ *
+ * Appends to $errors and returns null when the flag is missing or invalid.
+ * Returns person_key and photo_key, plus admission_fallback when that is
+ * explicitly true. admission_fallback only changes the admin ID card list;
+ * it never writes students.photo_path.
+ */
+function survey_definition_fill_photo_flag($raw, array $questionsByKey, array &$errors): ?array
+{
+    if (!is_array($raw) || !array_key_exists('fill_missing_student_photo', $raw)) return null;
+    $flag = $raw['fill_missing_student_photo'];
+    if ($flag === null || $flag === false) return null;
+    if (!is_array($flag)) {
+        $errors[] = 'fill_missing_student_photo must be an object with person_key and photo_key.';
+        return null;
+    }
+
+    $personKey = trim((string)($flag['person_key'] ?? ''));
+    $photoKey  = trim((string)($flag['photo_key'] ?? ''));
+    $ok = true;
+    if ($personKey === '' || $photoKey === '') {
+        $errors[] = 'fill_missing_student_photo needs person_key and photo_key.';
+        $ok = false;
+    }
+    if ($personKey !== '' && $personKey === $photoKey) {
+        $errors[] = 'fill_missing_student_photo person_key and photo_key must be different questions.';
+        $ok = false;
+    }
+
+    $person = $personKey !== '' ? ($questionsByKey[$personKey] ?? null) : null;
+    $photo  = $photoKey !== '' ? ($questionsByKey[$photoKey] ?? null) : null;
+    if ($personKey !== '' && $person === null) {
+        $errors[] = "fill_missing_student_photo.person_key '$personKey' is not a question on this survey.";
+        $ok = false;
+    } elseif (is_array($person)) {
+        $personType = (string)($person['type'] ?? 'text');
+        if (!in_array($personType, ['select', 'radio', 'text'], true)) {
+            $errors[] = "fill_missing_student_photo.person_key '$personKey' must be a select, radio or text question.";
+            $ok = false;
+        }
+    }
+    if ($photoKey !== '' && $photo === null) {
+        $errors[] = "fill_missing_student_photo.photo_key '$photoKey' is not a question on this survey.";
+        $ok = false;
+    } elseif (is_array($photo) && (string)($photo['type'] ?? '') !== 'photo') {
+        $errors[] = "fill_missing_student_photo.photo_key '$photoKey' must be a photo question.";
+        $ok = false;
+    }
+
+    $fallback = false;
+    if (array_key_exists('admission_fallback', $flag)) {
+        if (!is_bool($flag['admission_fallback'])) {
+            $errors[] = 'fill_missing_student_photo.admission_fallback must be true or false.';
+            $ok = false;
+        } else {
+            $fallback = $flag['admission_fallback'];
+        }
+    }
+
+    if (!$ok) return null;
+    $out = ['person_key' => $personKey, 'photo_key' => $photoKey];
+    if ($fallback) $out['admission_fallback'] = true;
+    return $out;
+}
+
+/**
  * Validate a JSON spec. Returns ['ok' => bool, 'errors' => string[], 'spec' => ?array].
  * Does not check PHP-key reservation (callers do that on upsert).
  */
@@ -1674,6 +1748,7 @@ function survey_definition_validate($raw): array
     }
 
     $seenKeys = [];
+    $questionsByKey = [];
     foreach ($sections as $si => $sec) {
         if (!is_array($sec)) {
             $errors[] = "sections[$si] must be an object.";
@@ -1699,6 +1774,7 @@ function survey_definition_validate($raw): array
                 $errors[] = "Duplicate question key '$qk'.";
             } else {
                 $seenKeys[$qk] = true;
+                $questionsByKey[$qk] = $q;
             }
             $type = (string)($q['type'] ?? 'text');
             if (!in_array($type, SURVEY_DEF_ALLOWED_TYPES, true)) {
@@ -1731,6 +1807,8 @@ function survey_definition_validate($raw): array
         }
     }
 
+    $fillFlag = survey_definition_fill_photo_flag($raw, $questionsByKey, $errors);
+
     if ($errors) {
         return ['ok' => false, 'errors' => $errors, 'spec' => null];
     }
@@ -1748,6 +1826,7 @@ function survey_definition_validate($raw): array
         $spec['roster'] = true;
         $spec['roster_consent_key'] = (string)($raw['roster_consent_key'] ?? 'consent');
     }
+    if ($fillFlag !== null) $spec['fill_missing_student_photo'] = $fillFlag;
 
     return ['ok' => true, 'errors' => [], 'spec' => $spec];
 }

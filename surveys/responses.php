@@ -46,6 +46,55 @@ if (!$spec) {
 
 $cols = survey_columns($spec);
 $rows = survey_responses((int)$survey['id'], $q);
+$idCardOn = survey_id_card_fallback_enabled($spec);
+$idCardRows = $idCardOn ? survey_id_card_photo_roster((int)$survey['id'], $spec) : [];
+$idCardCfg = $idCardOn ? survey_fill_missing_student_photo_config($spec) : null;
+
+// ---- ID card list (read-only) -------------------------------------------
+// A survey photo wins. An admission photo fills in only when the survey has
+// none. This download is the set to print; it does not change photo_path.
+$idCardExport = (string)($_GET['idcards'] ?? '');
+if ($idCardOn && ($idCardExport === 'csv' || $idCardExport === 'zip')) {
+    while (ob_get_level() > 0) { ob_end_clean(); }
+    $safeKey = preg_replace('/[^a-z0-9_-]+/i', '-', (string)$survey['spec_key']) ?: 'survey';
+    $dated = $safeKey . '-' . date('Y-m-d');
+    if ($idCardExport === 'csv') {
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="id-cards-' . $dated . '.csv"');
+        echo survey_id_card_photo_csv($idCardRows);
+        exit;
+    }
+    if (!class_exists('ZipArchive')) {
+        http_response_code(503);
+        header('Content-Type: text/plain; charset=utf-8');
+        echo "ZIP support is not installed on this server.\n";
+        exit;
+    }
+    $tmp = tempnam(sys_get_temp_dir(), 'idcard');
+    if ($tmp === false) {
+        http_response_code(500);
+        header('Content-Type: text/plain; charset=utf-8');
+        echo "The ID card photos could not be packed.\n";
+        exit;
+    }
+    // tempnam creates an empty file, which ZipArchive will not overwrite
+    // into a valid archive. Pack into a sibling .zip path instead.
+    @unlink($tmp);
+    $zipPath = $tmp . '.zip';
+    if (!survey_id_card_photo_zip($idCardRows, $zipPath)) {
+        if (is_file($zipPath)) @unlink($zipPath);
+        http_response_code(500);
+        header('Content-Type: text/plain; charset=utf-8');
+        echo "The ID card photos could not be packed.\n";
+        exit;
+    }
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="id-cards-' . $dated . '.zip"');
+    header('Content-Length: ' . (string)filesize($zipPath));
+    readfile($zipPath);
+    @unlink($zipPath);
+    exit;
+}
 
 // ---- CSV -----------------------------------------------------------------
 // Written with a UTF-8 BOM so Excel on Windows opens names and the ★ ratings
@@ -116,6 +165,70 @@ require __DIR__ . '/../includes/header.php';
         </a>
     </div>
 </div>
+
+<?php if ($idCardOn): ?>
+<?php $idCardCounts = survey_id_card_photo_counts($idCardRows); ?>
+<div class="card" id="id-cards">
+    <h3 style="margin-top:0;">ID card photos</h3>
+    <p class="muted small" style="margin-top:0;">
+        Every active enrolled child. A survey upload is used when there is one;
+        otherwise the admission photo. Children with neither are marked missing.
+        This list does not change the admission record. Staff responses stay in
+        the table below.
+    </p>
+    <div class="actionbar" style="margin:0 0 1rem;">
+        <span class="pill pill-ok"><?= (int)$idCardCounts['survey'] ?> survey upload</span>
+        <span class="pill"><?= (int)$idCardCounts['admission'] ?> admission form</span>
+        <span class="pill <?= $idCardCounts['missing'] ? 'pill-warn' : '' ?>">
+            <?= (int)$idCardCounts['missing'] ?> missing</span>
+        <a class="btn" href="/surveys/responses.php?id=<?= (int)$survey['id'] ?>&amp;idcards=csv">Download ID card list</a>
+        <?php if (class_exists('ZipArchive')): ?>
+            <a class="btn btn-primary" href="/surveys/responses.php?id=<?= (int)$survey['id'] ?>&amp;idcards=zip">Download ID card photos</a>
+        <?php endif; ?>
+    </div>
+    <?php if (!$idCardRows): ?>
+        <p class="muted">No active enrolled children yet, so there is no one to print a card for.</p>
+    <?php else: ?>
+    <div style="overflow-x:auto;">
+    <table class="admin-table">
+        <thead><tr>
+            <th>Child</th><th>Class</th><th>Photo</th><th>Source</th><th>Submitted</th><th></th>
+        </tr></thead>
+        <tbody>
+        <?php foreach ($idCardRows as $card): ?>
+            <tr>
+                <td><a href="/students/view.php?id=<?= (int)$card['student_id'] ?>"><?= e((string)$card['name']) ?></a></td>
+                <td class="small"><?= e((string)$card['grade']) ?></td>
+                <td><?php survey_id_card_photo_render($card, (string)($idCardCfg['photo_key'] ?? 'photo')); ?></td>
+                <td>
+                    <?php if ($card['source'] === 'survey'): ?>
+                        <span class="pill pill-ok"><?= e((string)$card['source_label']) ?></span>
+                    <?php elseif ($card['source'] === 'admission'): ?>
+                        <span class="pill"><?= e((string)$card['source_label']) ?></span>
+                    <?php else: ?>
+                        <span class="pill pill-warn"><?= e((string)$card['source_label']) ?></span>
+                    <?php endif; ?>
+                </td>
+                <td class="muted small" style="white-space:nowrap;">
+                    <?php if ((string)$card['submitted_at'] !== ''): ?>
+                        <?= e(date('j M, g:i a', strtotime((string)$card['submitted_at']))) ?>
+                    <?php else: ?>
+                        <span class="muted">—</span>
+                    <?php endif; ?>
+                </td>
+                <td class="small">
+                    <?php if ((int)$card['response_id'] > 0): ?>
+                        <a href="/surveys/view.php?id=<?= (int)$card['response_id'] ?>">Open</a>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+    </div>
+    <?php endif; ?>
+</div>
+<?php endif; ?>
 
 <?php if (!empty($spec['roster'])): ?>
 <?php

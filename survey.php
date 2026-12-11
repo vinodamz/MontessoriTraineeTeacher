@@ -109,6 +109,15 @@ if ($spec && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         }
                         survey_photos_discard_pending($answers);
                         unset($_SESSION['survey_photo_staged'][$token]);
+                        // The response row is already stored. Copying a photo
+                        // onto a child who has none is optional and must not
+                        // turn a saved submission into an error page, or the
+                        // parent would submit again.
+                        try {
+                            survey_maybe_fill_missing_student_photo($spec, $stored);
+                        } catch (Throwable $e) {
+                            error_log('[survey-photo] fill missing student photo failed after a saved response: ' . $e->getMessage());
+                        }
                     } catch (PDOException $e) {
                         $topErr = 'Something went wrong saving your response. Please try again.';
                     } catch (SurveyDuplicateError $dup) {
