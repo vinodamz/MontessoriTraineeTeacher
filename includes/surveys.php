@@ -1657,7 +1657,9 @@ function survey_definition_get(string $key): ?array
  * — a half-set flag would look like it was on when it could never match.
  *
  * Appends to $errors and returns null when the flag is missing or invalid.
- * Returns ['person_key' => string, 'photo_key' => string] when it is valid.
+ * Returns person_key and photo_key, plus admission_fallback when that is
+ * explicitly true. admission_fallback only changes the admin ID card list;
+ * it never writes students.photo_path.
  */
 function survey_definition_fill_photo_flag($raw, array $questionsByKey, array &$errors): ?array
 {
@@ -1701,8 +1703,20 @@ function survey_definition_fill_photo_flag($raw, array $questionsByKey, array &$
         $ok = false;
     }
 
+    $fallback = false;
+    if (array_key_exists('admission_fallback', $flag)) {
+        if (!is_bool($flag['admission_fallback'])) {
+            $errors[] = 'fill_missing_student_photo.admission_fallback must be true or false.';
+            $ok = false;
+        } else {
+            $fallback = $flag['admission_fallback'];
+        }
+    }
+
     if (!$ok) return null;
-    return ['person_key' => $personKey, 'photo_key' => $photoKey];
+    $out = ['person_key' => $personKey, 'photo_key' => $photoKey];
+    if ($fallback) $out['admission_fallback'] = true;
+    return $out;
 }
 
 /**

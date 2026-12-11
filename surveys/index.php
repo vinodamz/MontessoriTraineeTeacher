@@ -163,6 +163,11 @@ require __DIR__ . '/../includes/header.php';
                     Fill missing admission photos copies the latest survey photo onto a child
                     whose admission record has none. It never replaces a photo already there,
                     and it is safe to run more than once.
+                    <?php if (survey_id_card_fallback_enabled($spec)): ?>
+                        The responses page also lists every enrolled child and the photo to
+                        print on an ID card: the survey upload when there is one, otherwise
+                        the admission photo. That list does not change the admission record.
+                    <?php endif; ?>
                 </p>
             <?php endif; ?>
         <?php endif; ?>

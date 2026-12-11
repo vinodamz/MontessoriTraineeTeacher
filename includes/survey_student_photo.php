@@ -5,7 +5,11 @@
  *
  * Opt-in, per spec:
  *
- *     "fill_missing_student_photo": { "person_key": "person", "photo_key": "photo" }
+ *     "fill_missing_student_photo": {
+ *         "person_key": "person",
+ *         "photo_key": "photo",
+ *         "admission_fallback": true
+ *     }
  *
  * Surveys without that flag are untouched. When it is set, a successful
  * submit (and the admin backfill) may COPY the survey file into
@@ -30,6 +34,12 @@
  * copied anyway: this path is server-side, not the browser upload, and a
  * child with no photo is worse than a photo the form would have refused.
  * That choice is logged.
+ *
+ * admission_fallback is the other direction, and it is read-only. On the
+ * responses page the school sees every active enrolled child and the photo
+ * to print on an ID card: the survey upload when one exists, otherwise the
+ * admission photo, otherwise missing. It never updates students.photo_path.
+ * Staff responses stay in the ordinary response list.
  */
 declare(strict_types=1);
 
@@ -45,7 +55,7 @@ function survey_student_photo_log(string $message): void
  * The opt-in on a spec, or null when this survey does not fill admission photos.
  * A malformed flag is treated as off so a bad edit cannot break submit.
  *
- * @return array{person_key:string, photo_key:string}|null
+ * @return array{person_key:string, photo_key:string, admission_fallback:bool}|null
  */
 function survey_fill_missing_student_photo_config(array $spec): ?array
 {
@@ -56,7 +66,20 @@ function survey_fill_missing_student_photo_config(array $spec): ?array
     if ($person === '' || $photo === '' || $person === $photo) return null;
     if (!preg_match('/^[a-z][a-z0-9_]{0,62}$/', $person)) return null;
     if (!preg_match('/^[a-z][a-z0-9_]{0,62}$/', $photo)) return null;
-    return ['person_key' => $person, 'photo_key' => $photo];
+    return [
+        'person_key' => $person,
+        'photo_key'  => $photo,
+        // Only a real boolean true opts in. A missing key, false, or a
+        // string left in a hand-edited spec stays off.
+        'admission_fallback' => ($flag['admission_fallback'] ?? false) === true,
+    ];
+}
+
+/** True when this survey should list ID card photos, including the admission fallback. */
+function survey_id_card_fallback_enabled(array $spec): bool
+{
+    $cfg = survey_fill_missing_student_photo_config($spec);
+    return $cfg !== null && $cfg['admission_fallback'];
 }
 
 /** student_13 → 13. staff_4, student_0 and anything else → null. */
@@ -653,4 +676,328 @@ function survey_backfill_missing_student_photos_summary(array $report): string
         . (int)($report['already'] ?? 0) . ' already on file, '
         . (int)($report['skipped'] ?? 0) . ' skipped, '
         . (int)($report['failed'] ?? 0) . ' failed.';
+}
+
+// ---- ID card list (read-only) -------------------------------------------
+//
+// admission_fallback lists every active enrolled child and the photo to
+// print. A survey upload wins. An admission photo is used only when the
+// survey has no usable photo. Nothing here writes students.photo_path.
+
+const SURVEY_ID_CARD_SOURCE_SURVEY    = 'Survey upload';
+const SURVEY_ID_CARD_SOURCE_ADMISSION = 'Admission form';
+const SURVEY_ID_CARD_SOURCE_MISSING   = 'Missing';
+
+function survey_id_card_source_label(string $source): string
+{
+    if ($source === 'survey') return SURVEY_ID_CARD_SOURCE_SURVEY;
+    if ($source === 'admission') return SURVEY_ID_CARD_SOURCE_ADMISSION;
+    return SURVEY_ID_CARD_SOURCE_MISSING;
+}
+
+/** Absolute path of an admission photo, or null when the file is not ours. */
+function survey_admission_photo_path(?string $stored): ?string
+{
+    if ($stored === null) return null;
+    $name = basename(str_replace('\\', '/', trim($stored)));
+    if ($name === '' || $name === '.' || $name === '..') return null;
+    if (!preg_match('/^[A-Za-z0-9._-]+$/', $name)) return null;
+    $dir = realpath(student_photos_dir());
+    if ($dir === false) return null;
+    $path = $dir . DIRECTORY_SEPARATOR . $name;
+    if (is_link($path)) return null;
+    $real = realpath($path);
+    if ($real === false || !is_file($real)) return null;
+    if (!str_starts_with($real, $dir . DIRECTORY_SEPARATOR)) return null;
+    return $real;
+}
+
+/** Answers array from a response row, or from a bare answers array. */
+function survey_id_card_answers(array $response): array
+{
+    if (isset($response['answers']) && is_array($response['answers'])) return $response['answers'];
+    if (isset($response['_a']) && is_array($response['_a'])) return $response['_a'];
+    return $response;
+}
+
+/**
+ * Newest first. Rows without a submitted_at keep the order they arrived in,
+ * which the caller must already have made newest-first.
+ *
+ * @param list<array> $responses
+ * @return list<array>
+ */
+function survey_id_card_responses_newest_first(array $responses): array
+{
+    $dated = false;
+    foreach ($responses as $response) {
+        if (is_array($response) && (string)($response['submitted_at'] ?? '') !== '') {
+            $dated = true;
+            break;
+        }
+    }
+    if (!$dated) return array_values(array_filter($responses, 'is_array'));
+    $rows = array_values(array_filter($responses, 'is_array'));
+    usort($rows, static function (array $a, array $b): int {
+        $byTime = strcmp((string)($b['submitted_at'] ?? ''), (string)($a['submitted_at'] ?? ''));
+        if ($byTime !== 0) return $byTime;
+        return ((int)($b['id'] ?? 0)) <=> ((int)($a['id'] ?? 0));
+    });
+    return $rows;
+}
+
+/**
+ * The latest usable survey photo for one child, or null.
+ *
+ * @param list<array> $responses newest first
+ * @return array{ref:array, response_id:int, submitted_at:string, path:string}|null
+ */
+function survey_id_card_survey_photo(int $studentId, string $personKey, string $photoKey, array $responses): ?array
+{
+    foreach ($responses as $response) {
+        if (!is_array($response)) continue;
+        $answers = survey_id_card_answers($response);
+        if (survey_person_student_id($answers[$personKey] ?? null) !== $studentId) continue;
+        $ref = survey_photo_ref($answers[$photoKey] ?? null);
+        if ($ref === null) continue;
+        $path = survey_photo_stored_path($ref);
+        if ($path === null) continue;
+        return [
+            'ref'          => $ref,
+            'response_id'  => (int)($response['id'] ?? 0),
+            'submitted_at' => (string)($response['submitted_at'] ?? ''),
+            'path'         => $path,
+        ];
+    }
+    return null;
+}
+
+function survey_id_card_zip_filename(string $name, int $studentId, string $path): string
+{
+    $base = trim($name) !== '' ? trim($name) : ('child ' . $studentId);
+    $base = preg_replace('/[^\p{L}\p{N}_ -]+/u', '', $base) ?? '';
+    $base = trim((string)preg_replace('/\s+/u', '_', $base));
+    $base = str_replace(['/', '\\'], '', $base);
+    if ($base === '' || $base === '.' || $base === '..') $base = 'child';
+    $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+    if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif'], true)) $ext = 'img';
+    if (function_exists('mb_substr')) $base = mb_substr($base, 0, 60);
+    else                              $base = substr($base, 0, 60);
+    return $base . '_' . $studentId . '.' . $ext;
+}
+
+/**
+ * One row per active enrolled child. Survey photo wins over the admission
+ * photo. Staff responses are ignored. Does not read or write the database;
+ * pass the rows in.
+ *
+ * @param list<array> $students
+ * @param list<array> $responses newest first when they have no submitted_at
+ * @return list<array>
+ */
+function survey_id_card_photo_rows(array $spec, array $students, array $responses): array
+{
+    $cfg = survey_fill_missing_student_photo_config($spec);
+    if ($cfg === null || !$cfg['admission_fallback']) return [];
+
+    $responses = survey_id_card_responses_newest_first($responses);
+    $rows = [];
+    foreach ($students as $student) {
+        if (!is_array($student)) continue;
+        if ((int)($student['is_active'] ?? 0) !== 1) continue;
+        if ((string)($student['enrollment_status'] ?? '') !== 'enrolled') continue;
+        $id = (int)($student['id'] ?? 0);
+        if ($id < 1) continue;
+
+        $name = trim((string)($student['first_name'] ?? '') . ' ' . (string)($student['last_name'] ?? ''));
+        $surveyPhoto = survey_id_card_survey_photo($id, $cfg['person_key'], $cfg['photo_key'], $responses);
+        $admissionPath = survey_admission_photo_path(
+            isset($student['photo_path']) ? (string)$student['photo_path'] : null
+        );
+
+        $source = 'missing';
+        $photoAbs = null;
+        $photoUrl = '';
+        $photoRef = null;
+        $responseId = 0;
+        $submitted = '';
+        $zipFile = '';
+        if ($surveyPhoto !== null) {
+            $source = 'survey';
+            $photoAbs = $surveyPhoto['path'];
+            $photoRef = $surveyPhoto['ref'];
+            $responseId = $surveyPhoto['response_id'];
+            $submitted = $surveyPhoto['submitted_at'];
+            if ($responseId > 0) {
+                $photoUrl = survey_photo_staff_link($responseId, $cfg['photo_key']);
+            }
+        } elseif ($admissionPath !== null) {
+            $source = 'admission';
+            $photoAbs = $admissionPath;
+            $photoUrl = student_photo_url(basename($admissionPath));
+        }
+        if ($photoAbs !== null) {
+            $zipFile = 'photos/' . survey_id_card_zip_filename($name, $id, $photoAbs);
+        }
+
+        $rows[] = [
+            'student_id'       => $id,
+            'name'             => $name,
+            'grade'            => (string)($student['grade'] ?? ''),
+            'admission_number' => (string)($student['admission_number'] ?? ''),
+            'source'           => $source,
+            'source_label'     => survey_id_card_source_label($source),
+            'photo_url'        => $photoUrl,
+            'photo_ref'        => $photoRef,
+            'photo_abs'        => $photoAbs,
+            'zip_file'         => $zipFile,
+            'response_id'      => $responseId,
+            'submitted_at'     => $submitted,
+        ];
+    }
+
+    usort($rows, static function (array $a, array $b): int {
+        $rank = ['missing' => 0, 'admission' => 1, 'survey' => 2];
+        $bySource = ($rank[$a['source']] ?? 9) <=> ($rank[$b['source']] ?? 9);
+        if ($bySource !== 0) return $bySource;
+        $byGrade = strcasecmp($a['grade'], $b['grade']);
+        if ($byGrade !== 0) return $byGrade;
+        return strcasecmp($a['name'], $b['name']);
+    });
+    return $rows;
+}
+
+/** @return array{survey:int, admission:int, missing:int} */
+function survey_id_card_photo_counts(array $rows): array
+{
+    $counts = ['survey' => 0, 'admission' => 0, 'missing' => 0];
+    foreach ($rows as $row) {
+        $source = (string)($row['source'] ?? '');
+        if (isset($counts[$source])) $counts[$source]++;
+    }
+    return $counts;
+}
+
+/** Spreadsheet of the ID card set. UTF-8 BOM so Excel keeps the names. */
+function survey_id_card_photo_csv(array $rows): string
+{
+    $fh = fopen('php://temp', 'r+');
+    if ($fh === false) return '';
+    fwrite($fh, "\xEF\xBB\xBF");
+    fputcsv($fh, ['Child', 'Class', 'Admission number', 'Source', 'Photo', 'Submitted']);
+    foreach ($rows as $row) {
+        $when = (string)($row['submitted_at'] ?? '');
+        $parsed = $when !== '' ? strtotime($when) : false;
+        $stamp = $parsed !== false ? date('Y-m-d H:i', $parsed) : '';
+        fputcsv($fh, [
+            (string)($row['name'] ?? ''),
+            (string)($row['grade'] ?? ''),
+            (string)($row['admission_number'] ?? ''),
+            (string)($row['source_label'] ?? ''),
+            (string)($row['photo_url'] ?? ''),
+            $stamp,
+        ]);
+    }
+    rewind($fh);
+    $csv = stream_get_contents($fh);
+    fclose($fh);
+    return is_string($csv) ? $csv : '';
+}
+
+/**
+ * ZIP of the photos to print, plus a manifest. Reads the files; does not
+ * move or rewrite them. Returns false when ZipArchive is unavailable or the
+ * archive cannot be opened.
+ */
+function survey_id_card_photo_zip(array $rows, string $dest): bool
+{
+    if (!class_exists('ZipArchive')) return false;
+    $zip = new ZipArchive();
+    if ($zip->open($dest, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) return false;
+
+    $fh = fopen('php://temp', 'r+');
+    $manifest = '';
+    if ($fh !== false) {
+        fwrite($fh, "\xEF\xBB\xBF");
+        fputcsv($fh, ['Child', 'Class', 'Admission number', 'Source', 'File']);
+        foreach ($rows as $row) {
+            fputcsv($fh, [
+                (string)($row['name'] ?? ''),
+                (string)($row['grade'] ?? ''),
+                (string)($row['admission_number'] ?? ''),
+                (string)($row['source_label'] ?? ''),
+                (string)($row['zip_file'] ?? ''),
+            ]);
+        }
+        rewind($fh);
+        $manifest = (string)stream_get_contents($fh);
+        fclose($fh);
+    }
+    $zip->addFromString('manifest.csv', $manifest);
+    foreach ($rows as $row) {
+        $path = (string)($row['photo_abs'] ?? '');
+        $name = (string)($row['zip_file'] ?? '');
+        if ($path === '' || $name === '' || !is_file($path) || is_link($path)) continue;
+        if (!str_starts_with($name, 'photos/') || str_contains($name, '..')) continue;
+        $zip->addFile($path, $name);
+    }
+    return $zip->close();
+}
+
+/**
+ * The ID card list for one live survey. Read-only.
+ *
+ * @return list<array>
+ */
+function survey_id_card_photo_roster(int $surveyId, array $spec): array
+{
+    if (!survey_id_card_fallback_enabled($spec)) return [];
+    try {
+        $students = db()->query(
+            "SELECT id, first_name, last_name, grade, admission_number, photo_path,
+                    is_active, enrollment_status
+               FROM students
+              WHERE is_active = 1 AND enrollment_status = 'enrolled'
+              ORDER BY grade, first_name, last_name"
+        )->fetchAll();
+        if (!is_array($students)) $students = [];
+        $st = db()->prepare(
+            "SELECT id, answers, submitted_at
+               FROM survey_responses
+              WHERE survey_id = :s
+              ORDER BY submitted_at DESC, id DESC"
+        );
+        $st->execute([':s' => $surveyId]);
+        $responses = [];
+        while ($row = $st->fetch()) {
+            $decoded = json_decode((string)($row['answers'] ?? ''), true);
+            $responses[] = [
+                'id'           => (int)$row['id'],
+                'submitted_at' => (string)$row['submitted_at'],
+                'answers'      => is_array($decoded) ? $decoded : [],
+            ];
+        }
+    } catch (Throwable $e) {
+        survey_student_photo_log('id card roster failed: ' . $e->getMessage());
+        return [];
+    }
+    return survey_id_card_photo_rows($spec, $students, $responses);
+}
+
+/** Thumbnail for one ID card row. Output is escaped. */
+function survey_id_card_photo_render(array $row, string $photoKey): void
+{
+    if (($row['source'] ?? '') === 'survey' && (int)($row['response_id'] ?? 0) > 0) {
+        survey_photo_render((int)$row['response_id'], $photoKey, $row['photo_ref'] ?? null);
+        return;
+    }
+    if (($row['source'] ?? '') === 'admission' && (string)($row['photo_url'] ?? '') !== '') {
+        $href = e((string)$row['photo_url']);
+        $style = 'width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #eadfe5;display:block;background:#fff5fa;';
+        echo '<a href="' . $href . '" target="_blank" rel="noopener">';
+        echo '<img src="' . $href . '" alt="" style="' . $style . '" loading="lazy">';
+        echo '</a>';
+        return;
+    }
+    echo '<span class="muted">—</span>';
 }
