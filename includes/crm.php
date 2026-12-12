@@ -1253,13 +1253,13 @@ function crm_views_nav(string $active): string
 }
 
 /**
- * SQL fragment (WHERE on inquiry_families aliased $alias) that keeps a family
- * out of the admissions numbers when it is tagged as a teacher / job
- * application. Matches the Board's rule; harmless when no such tag exists.
+ * SQL fragment (WHERE on inquiry_families aliased $alias) that keeps teacher
+ * job enquiries out of the admissions numbers: the "Teacher enquiry" stage
+ * (as the Board hides it) and, for older records, the "Teacher application" tag.
  */
 function crm_not_teacher_application_sql(string $alias = 'f'): string
 {
-    return " AND NOT EXISTS (
+    return " AND {$alias}.status <> 'teacher_enquiry' AND NOT EXISTS (
         SELECT 1 FROM inquiry_family_tags nta_ft
         JOIN crm_tags nta_t ON nta_t.id = nta_ft.tag_id
         WHERE nta_ft.family_id = {$alias}.id AND nta_t.name = 'Teacher application'

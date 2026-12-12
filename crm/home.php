@@ -110,7 +110,7 @@ $futureCount = $safeCount("SELECT COUNT(*) FROM inquiry_families f WHERE f.statu
                            AND (f.status = 'future_intake' OR f.expected_start > CURDATE())");
 $stageRows = [];
 foreach (crm_pipeline_statuses() as $code => $meta) {
-    if (!$meta['open'] || $code === 'future_intake') continue;
+    if (!$meta['open'] || in_array($code, ['future_intake', 'teacher_enquiry'], true)) continue;
     $stageRows[$code] = ['label' => $meta['label'], 'n' => $stageCounts[$code] ?? 0];
 }
 $openTotal = array_sum(array_column($stageRows, 'n'));
