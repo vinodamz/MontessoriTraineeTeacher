@@ -212,7 +212,10 @@
             var fromList   = sel.closest('.crm-col-list');
             var targetList = board.querySelector('.crm-col-list[data-status="' + newStatus + '"]');
             var oldStatus  = fromList ? fromList.dataset.status : '';
-            if (!li || !targetList) { sel.value = ''; return; }
+            // targetList is absent when the stage is hidden (e.g. Lost on the
+            // default open-applications view); the move still saves and the
+            // reload below drops the card from the board.
+            if (!li) { sel.value = ''; return; }
 
             sel.disabled = true;
             moveCard(li, newStatus, oldStatus, function () {
@@ -220,7 +223,7 @@
                 sel.value = '';
             }, sel).then(function (ok) {
                 if (ok) {
-                    targetList.appendChild(li);
+                    if (targetList) targetList.appendChild(li); else li.remove();
                     syncSelect(li, newStatus);
                     sel.disabled = false;
                     updateColumnCounts();
