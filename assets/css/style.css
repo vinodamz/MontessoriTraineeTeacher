@@ -3856,3 +3856,31 @@ tr.timesheet-leave-pending { background: #f7f5f2; }
 }
 .adm-views-row { display:flex; justify-content:flex-start; margin:0 0 14px; }
 .adm-views-row .admissions-views { max-width:100%; overflow-x:auto; flex-wrap:nowrap; }
+
+/* ---- Simplified Admissions board ------------------------------------------ */
+.adm-board-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:14px; }
+.adm-board-search { display:flex; gap:8px; flex:1 1 320px; }
+.adm-board-search input[type=search] { flex:1; min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:var(--bg-card); font:inherit; }
+.adm-board-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.adm-chip { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--bg-card); color:var(--ink-soft); font-size:13px; font-weight:600; text-decoration:none; }
+.adm-chip span { color:var(--muted); font-weight:700; }
+.adm-chip.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+.adm-chip.on span { color:#fff; opacity:.8; }
+.adm-chip-toggle { border-style:dashed; }
+.adm-card-simple { display:flex; flex-direction:column; gap:4px; }
+.adm-card-kid { margin:0; font-size:13px; color:var(--ink-soft); }
+.adm-card-next { display:flex; justify-content:space-between; gap:8px; margin:0; font-size:12px; color:var(--muted); }
+.adm-card-next .is-due { color:var(--danger); font-weight:700; }
+.adm-card-btns { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px; }
+.adm-card-btns .phone-text, .adm-card-btns .phone-btn-save { display:none; }
+.adm-card-btns .wa-tpl-btn, .adm-card-btns .wa-template-btn { display:none; }
+.adm-card-move { margin-left:auto; }
+.adm-card-move > summary { font-size:12px; }
+.adm-card-move[open] { flex-basis:100%; margin-left:0; }
+.adm-board-tip { font-size:12px; color:var(--muted); margin:10px 0 0; }
+.admissions-future > summary { cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+.admissions-future > summary h2 { display:inline; margin:0; }
+.admissions-future > summary::before { content:'▸'; color:var(--muted); }
+.admissions-future[open] > summary::before { content:'▾'; }
+.page-admissions-board .adm-board .crm-col.is-empty { flex:0 0 150px; }
+.adm-board .crm-col.is-empty .crm-col-head h2 { white-space:normal; }

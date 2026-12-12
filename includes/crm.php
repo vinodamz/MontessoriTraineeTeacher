@@ -167,6 +167,9 @@ function crm_move_stage(int $familyId, string $to, array $opts = []): array
     return ['ok' => true, 'error' => null];
 }
 
+/** Stage that holds teacher job applicants (not admissions); hidden by default. */
+const CRM_TEACHER_ENQUIRY_STAGE = 'teacher_enquiry';
+
 /** Statuses still in the funnel (everything except enrolled/lost). */
 function crm_open_statuses(): array
 {
