@@ -167,6 +167,9 @@ function crm_move_stage(int $familyId, string $to, array $opts = []): array
     return ['ok' => true, 'error' => null];
 }
 
+/** Stage that holds teacher job applicants (not admissions); hidden by default. */
+const CRM_TEACHER_ENQUIRY_STAGE = 'teacher_enquiry';
+
 /** Statuses still in the funnel (everything except enrolled/lost). */
 function crm_open_statuses(): array
 {
@@ -1228,4 +1231,40 @@ function crm_bot_direct_chat_link(string $phone, string $parentName = ''): strin
          . 'I\'m following up on your WhatsApp chat with our assistant, and I\'m happy to help you personally. '
          . 'You can reply to me here.';
     return 'https://wa.me/' . $wa . '?text=' . rawurlencode($msg);
+}
+
+/**
+ * One shared row of view tabs for the Admissions pages, so every screen
+ * offers the same few places to go: Home (dashboard), Board, Leads, Calls,
+ * Visits and Reports. $active is the key of the current page.
+ */
+function crm_views_nav(string $active): string
+{
+    $views = [
+        'home'     => ['Home',    '/crm/home.php'],
+        'board'    => ['Board',   '/crm/index.php'],
+        'leads'    => ['Leads',   '/crm/leads.php'],
+        'calls'    => ['Calls',   '/crm/today.php'],
+        'visits'   => ['Visits',  '/crm/calendar.php'],
+        'reports'  => ['Reports', '/crm/dashboard.php'],
+    ];
+    $html = '<nav class="admissions-board-views admissions-views" aria-label="Admissions views">';
+    foreach ($views as $key => [$label, $href]) {
+        $html .= '<a href="' . $href . '"' . ($key === $active ? ' aria-current="page"' : '') . '>' . $label . '</a>';
+    }
+    return $html . '</nav>';
+}
+
+/**
+ * SQL fragment (WHERE on inquiry_families aliased $alias) that keeps teacher
+ * job enquiries out of the admissions numbers: the "Teacher enquiry" stage
+ * (as the Board hides it) and, for older records, the "Teacher application" tag.
+ */
+function crm_not_teacher_application_sql(string $alias = 'f'): string
+{
+    return " AND {$alias}.status <> 'teacher_enquiry' AND NOT EXISTS (
+        SELECT 1 FROM inquiry_family_tags nta_ft
+        JOIN crm_tags nta_t ON nta_t.id = nta_ft.tag_id
+        WHERE nta_ft.family_id = {$alias}.id AND nta_t.name = 'Teacher application'
+    )";
 }

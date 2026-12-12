@@ -88,6 +88,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="admissions-leads">
+    <div class="adm-views-row"><?= crm_views_nav('leads') ?></div>
     <div class="admissions-leads-heading">
         <div><h1>Admissions</h1><p>Lead list · <?= count($leads) ?> <?= count($leads) === 1 ? 'match' : 'matches' ?> · <?= e($leadStageLabel) ?></p></div>
         <div class="admissions-leads-actions">

@@ -173,7 +173,7 @@ if ($user['role'] === 'admin' && !$showAllApps) {
     $homeQueues = [
         ['tag' => 'LV', 'tone' => 'info', 'count' => $homeLeave['total'] ?? null, 'title' => 'Leave requests', 'meta' => 'Pending your decision', 'href' => '/staff/leave.php', 'action' => 'Review'],
         ['tag' => 'PL', 'tone' => 'ok', 'count' => $homePlans['total'] ?? null, 'title' => 'Weekly plans', 'meta' => 'Submitted for review', 'href' => '/plans/index.php', 'action' => 'Review'],
-        ['tag' => 'AD', 'tone' => 'info', 'count' => $homeFollowups['total'] ?? null, 'title' => 'Admissions follow-ups', 'meta' => 'Due now or earlier', 'href' => '/crm/index.php', 'action' => 'Open'],
+        ['tag' => 'AD', 'tone' => 'info', 'count' => $homeFollowups['total'] ?? null, 'title' => 'Admissions follow-ups', 'meta' => 'Due now or earlier', 'href' => '/crm/today.php', 'action' => 'Open'],
         ['tag' => '₹', 'tone' => 'warn', 'count' => $homeDues['children'] ?? null, 'title' => 'Children with overdue fees', 'meta' => $homeDues === null ? 'Summary unavailable' : $homeMoney($homeDues['amount']) . ' outstanding past its due date', 'href' => '/money.php', 'action' => 'View'],
         ['tag' => 'EX', 'tone' => 'warn', 'count' => $homeExpenses['total'] ?? null, 'title' => 'Expense claims', 'meta' => $homeExpenses === null ? 'Summary unavailable' : $homeMoney($homeExpenses['amount']) . ' submitted for review', 'href' => '/expenses/index.php?status=submitted', 'action' => 'Review'],
     ];
@@ -202,7 +202,7 @@ if ($user['role'] === 'admin' && !$showAllApps) {
                 <strong class="home-admin-value home-admin-money"><?= $homeFees === null ? '—' : e($homeMoney($homeFees['collected'])) ?></strong>
                 <span class="home-admin-note <?= (float)($homeDues['amount'] ?? 0) > 0 ? 'home-admin-danger' : '' ?>"><?= $homeDues === null ? 'Overdue summary unavailable' : e($homeMoney($homeDues['amount'])) . ' overdue' ?></span>
             </a>
-            <a class="home-admin-kpi" href="/crm/index.php">
+            <a class="home-admin-kpi" href="/crm/home.php">
                 <span class="home-admin-label">Admissions open</span>
                 <strong class="home-admin-value"><?= $homeAdmissions === null ? '—' : (int)$homeAdmissions['total'] ?></strong>
                 <span class="home-admin-note"><?= $homeFollowups === null ? 'Follow-ups unavailable' : (int)$homeFollowups['total'] . ' follow-up' . ((int)$homeFollowups['total'] === 1 ? '' : 's') . ' due' ?></span>
@@ -298,7 +298,7 @@ if ($moduleCount === 1 && !$showAllApps) {
     if ($hasTasks)     redirect('/tasks/index.php');
     if ($hasMontess)   redirect('/assessment/index.php');
     if ($hasStudents)  redirect('/students/index.php');
-    if ($hasCrm)       redirect('/crm/index.php');
+    if ($hasCrm)       redirect('/crm/home.php');
     if ($hasRecruit)   redirect('/recruitment/index.php');
     if ($hasStaff)     redirect('/staff/index.php');
     if ($hasExpenses)  redirect('/expenses/index.php');
