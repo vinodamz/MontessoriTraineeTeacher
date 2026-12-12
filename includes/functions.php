@@ -170,6 +170,14 @@ function external_apps_registry(): array
             'tile_gradient' => 'linear-gradient(135deg, #ea4b71 0%, #b3164b 100%)',
             'svg'         => '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M8.5 6h7M8.5 18h7M6 8.5v7M18 8.5v7M8.3 7.7l2.4 2.4M15.7 7.7l-2.4 2.4M8.3 16.3l2.4-2.4M15.7 16.3l-2.4-2.4"/>',
         ],
+        'postiz' => [
+            'name'        => 'Social Media',
+            'subtitle'    => 'Write and schedule posts for the school pages',
+            'settings_key'=> 'postiz_url',
+            'route'       => '/postiz/index.php',
+            'tile_gradient' => 'linear-gradient(135deg, #8b5cf6 0%, #612ad5 100%)',
+            'svg'         => '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14l3 2 5-4"/>',
+        ],
     ];
 }
 

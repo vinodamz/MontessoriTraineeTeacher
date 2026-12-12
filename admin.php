@@ -27,7 +27,7 @@ function modules_from_post(array $post): string
 {
     $picked = $post['modules'] ?? [];
     if (!is_array($picked)) $picked = [];
-    $valid = array_intersect($picked, ['tasks', 'montessori', 'students', 'crm', 'recruitment', 'staff', 'expenses', 'fees', 'logbook', 'inventory', 'materials', 'wacrm', 'n8n', 'daycare', 'plans', 'transport']);
+    $valid = array_intersect($picked, ['tasks', 'montessori', 'students', 'crm', 'recruitment', 'staff', 'expenses', 'fees', 'logbook', 'inventory', 'materials', 'wacrm', 'n8n', 'postiz', 'daycare', 'plans', 'transport']);
     return implode(',', $valid);
 }
 
@@ -161,6 +161,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach (external_apps_registry() as $appKey => $appMeta) {
             $url = trim((string)($_POST[$appMeta['settings_key']] ?? ''));
             $upsert->execute([':k' => $appMeta['settings_key'], ':v' => substr($url, 0, 255)]);
+        }
+        // Postiz Public API key (Social media page). Blank keeps the saved
+        // key so the masked field never wipes it; "clear" removes it.
+        $pzKey = trim((string)($_POST['postiz_api_key'] ?? ''));
+        if ($pzKey !== '') {
+            $upsert->execute([':k' => 'postiz_api_key', ':v' => strtolower($pzKey) === 'clear' ? '' : substr($pzKey, 0, 200)]);
         }
         // WACRM single-sign-on secret — must match the CRM's MTT_SSO_SECRET.
         $ssoSecret = trim((string)($_POST['wacrm_sso_secret'] ?? ''));
@@ -350,6 +356,16 @@ require __DIR__ . '/includes/header.php';
                 </div>
             <?php endforeach; ?>
         </div>
+        <h3 style="margin:.8rem 0 .4rem;">Social media (Postiz)</h3>
+        <p class="muted small" style="margin-top:0;">Put the Postiz address in <strong>Social Media URL</strong> above, save, then press <strong>Set up Social media</strong> on the <a href="/postiz/index.php">Social media</a> page: MTT creates the school's Postiz account and key by itself. Only paste a key here if Postiz already had an account.</p>
+        <div class="row">
+            <div class="field" style="flex: 2 1 360px;">
+                <label>Postiz API key</label>
+                <input type="password" name="postiz_api_key" value=""
+                       placeholder="<?= app_setting('postiz_api_key', '') !== '' ? 'Saved. Paste a new key to replace it, or type clear' : 'paste the Postiz Public API key' ?>"
+                       maxlength="200" autocomplete="off" spellcheck="false">
+            </div>
+        </div>
         <h3 style="margin:.8rem 0 .4rem;">WACRM single sign-on</h3>
         <p class="muted small" style="margin-top:0;">Paste the shared secret from the CRM server (its <code>MTT_SSO_SECRET</code>). When set, opening WACRM logs the user straight in — no second login. Leave blank to disable SSO.</p>
         <div class="row">
@@ -408,6 +424,7 @@ require __DIR__ . '/includes/header.php';
                 <label class="checkbox" title="Transport — daily cab trips, pickup order, WhatsApp alerts to parents"><input type="checkbox" name="modules[]" value="transport"><span>Transport</span></label>
                 <label class="checkbox"><input type="checkbox" name="modules[]" value="wacrm"><span>WACRM</span></label>
                 <label class="checkbox"><input type="checkbox" name="modules[]" value="n8n"><span>n8n</span></label>
+                <label class="checkbox" title="Social media — Postiz post scheduler (external app)"><input type="checkbox" name="modules[]" value="postiz"><span>Social media</span></label>
             </div>
         </div>
         <div class="actions">
@@ -452,6 +469,7 @@ require __DIR__ . '/includes/header.php';
         $hasTrans= in_array('transport', $mods, true);
         $hasWa   = in_array('wacrm',     $mods, true);
         $hasN8n  = in_array('n8n',       $mods, true);
+        $hasPz   = in_array('postiz',    $mods, true);
     ?>
         <li class="team-row" style="--card: <?= e(user_color((int)$u['id'])) ?>;">
             <div class="team-dot"><?= e(user_initials($u['name'])) ?></div>
@@ -538,6 +556,10 @@ require __DIR__ . '/includes/header.php';
                 <label class="checkbox" title="n8n — workflow automation (external app)">
                     <input form="<?= $fid ?>" type="checkbox" name="modules[]" value="n8n" <?= $hasN8n ? 'checked' : '' ?>>
                     <span>n8n</span>
+                </label>
+                <label class="checkbox" title="Social media — Postiz post scheduler (external app)">
+                    <input form="<?= $fid ?>" type="checkbox" name="modules[]" value="postiz" <?= $hasPz ? 'checked' : '' ?>>
+                    <span>Social media</span>
                 </label>
                 <label class="checkbox" title="Active">
                     <input form="<?= $fid ?>" type="checkbox" name="active" value="1" <?= $u['active'] ? 'checked' : '' ?>>

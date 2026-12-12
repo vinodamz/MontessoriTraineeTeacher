@@ -183,6 +183,7 @@ function api_app_modules_for_access(array $user, string $base, bool $materialsAl
         'recruitment'=> ['Recruitment', '/recruitment/index.php', false],
         'wacrm'      => ['WhatsApp CRM', '/wacrm/index.php', false],
         'n8n'        => ['Automations', '/n8n/index.php', false],
+        'postiz'     => ['Social Media', '/postiz/index.php', false],
         'my_day'     => ['My Day', '/today.php', false],
         'duties'     => ['My duties', '/duties/index.php', false],
         'my_leave'   => ['My leave', '/staff/leave.php', false],

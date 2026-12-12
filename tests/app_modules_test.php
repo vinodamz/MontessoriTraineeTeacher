@@ -18,7 +18,7 @@ $byKey = array_column($admin, null, 'key');
 set_error_handler(static function (int $severity, string $message): never {
     throw new ErrorException($message, 0, $severity);
 });
-foreach (['wacrm', 'n8n'] as $key) {
+foreach (['wacrm', 'n8n', 'postiz'] as $key) {
     if (($byKey[$key]['web_url'] ?? '') !== "https://school.example/$key/index.php") {
         throw new RuntimeException('Missing workspace route for ' . $key);
     }
@@ -27,7 +27,7 @@ foreach (['wacrm', 'n8n'] as $key) {
     }
 }
 $restricted = api_app_modules(['id' => 2, 'role' => 'staff', 'modules' => ['materials']]);
-if (array_intersect(['wacrm', 'n8n'], array_column($restricted, 'key'))) {
+if (array_intersect(['wacrm', 'n8n', 'postiz'], array_column($restricted, 'key'))) {
     throw new RuntimeException('Unauthorized external module exposed');
 }
 $allowed = api_app_modules(['id' => 2, 'role' => 'staff', 'modules' => ['materials', 'wacrm']]);
