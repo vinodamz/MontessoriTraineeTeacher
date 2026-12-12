@@ -1,4 +1,4 @@
-name: Deploy to Hostgator (cPanel pull)
+name: Deploy school-platform to cPanel
 
 # Unified Little Graduates app — cPanel pulls main directly. No build step,
 # no deploy branch — PHP runs from source.
@@ -61,7 +61,7 @@ jobs:
           echo "::add-mask::${HOST}"
           echo "CPANEL_HOST_CLEAN=${HOST}" >> "$GITHUB_ENV"
 
-      # Hostgator fronts cPanel with bot protection that intermittently serves
+      # HostingRaja fronts cPanel with bot protection that intermittently serves
       # a JS "Please wait while your request is being verified..." challenge
       # page instead of the UAPI JSON — the runner IP simply looks like a bot
       # that minute. A single unlucky call used to fail the whole deploy while
