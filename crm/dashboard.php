@@ -144,13 +144,14 @@ $pageTitle = 'Admissions dashboard';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="adm-views-row"><?= crm_views_nav('reports') ?></div>
 <div class="page-head">
     <div>
         <h1>Admissions dashboard</h1>
         <p class="muted">The funnel at a glance — every number links to where you act on it.</p>
     </div>
     <div class="actionbar">
-        <a class="btn" href="/crm/index.php">← Pipeline board</a>
+        <a class="btn" href="/crm/home.php">← Admissions home</a>
         <a class="btn" href="/crm/funnel.php">Detailed funnel report</a>
     </div>
 </div>

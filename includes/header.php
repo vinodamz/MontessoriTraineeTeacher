@@ -43,7 +43,7 @@ if ($user) {
         'tasks' => ['Tasks', '/tasks/index.php', 'list'],
         'montessori' => ['Assessment', '/assessment/index.php', 'book'],
         'students' => ['Students', '/students/index.php', 'users'],
-        'crm' => ['Admissions', '/crm/index.php', 'users'],
+        'crm' => ['Admissions', '/crm/home.php', 'users'],
         'recruitment' => ['Recruitment', '/recruitment/index.php', 'person'],
         'staff' => ['Staff', '/staff/index.php', 'person'],
         'expenses' => ['Expenses', '/expenses/index.php', 'money'],
@@ -112,8 +112,10 @@ if ($user) {
                 $activeNavLink = $link;
                 break 2;
             }
-            if (substr($link[1], -10) !== '/index.php') continue;
-            $prefix = substr($link[1], 0, -9);
+            // Section homes (…/index.php, or …/home.php for Admissions) also
+            // light up for every other page in their folder.
+            if (!preg_match('~^(/.+/)(?:index|home)\.php$~', $link[1], $section)) continue;
+            $prefix = $section[1];
             if ($prefix === '/' || strpos($navPath, $prefix) !== 0) continue;
             if (strlen($prefix) > $activePrefixLength) {
                 $activeNavLink = $link;

@@ -165,6 +165,7 @@ $pageTitle = "Today — Admissions";
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="adm-views-row"><?= crm_views_nav('calls') ?></div>
 <div class="page-head">
     <div>
         <h1>Today</h1>
@@ -176,7 +177,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
     <div class="actionbar">
         <a class="btn" href="/crm/book_visit.php" target="_blank" title="The public booking page — open it to book on a parent's behalf">+ Book a visit</a>
-        <a class="btn" href="/crm/index.php">Pipeline →</a>
+        <a class="btn" href="/crm/home.php">Admissions home</a>
     </div>
 </div>
 

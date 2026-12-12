@@ -152,6 +152,7 @@ $pageTitle = 'Calendar — Admissions';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="adm-views-row"><?= crm_views_nav('visits') ?></div>
 <div class="page-head">
     <div>
         <h1>Calendar</h1>

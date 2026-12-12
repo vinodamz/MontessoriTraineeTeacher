@@ -1229,3 +1229,39 @@ function crm_bot_direct_chat_link(string $phone, string $parentName = ''): strin
          . 'You can reply to me here.';
     return 'https://wa.me/' . $wa . '?text=' . rawurlencode($msg);
 }
+
+/**
+ * One shared row of view tabs for the Admissions pages, so every screen
+ * offers the same few places to go: Home (dashboard), Board, Leads, Calls,
+ * Visits and Reports. $active is the key of the current page.
+ */
+function crm_views_nav(string $active): string
+{
+    $views = [
+        'home'     => ['Home',    '/crm/home.php'],
+        'board'    => ['Board',   '/crm/index.php'],
+        'leads'    => ['Leads',   '/crm/leads.php'],
+        'calls'    => ['Calls',   '/crm/today.php'],
+        'visits'   => ['Visits',  '/crm/calendar.php'],
+        'reports'  => ['Reports', '/crm/dashboard.php'],
+    ];
+    $html = '<nav class="admissions-board-views admissions-views" aria-label="Admissions views">';
+    foreach ($views as $key => [$label, $href]) {
+        $html .= '<a href="' . $href . '"' . ($key === $active ? ' aria-current="page"' : '') . '>' . $label . '</a>';
+    }
+    return $html . '</nav>';
+}
+
+/**
+ * SQL fragment (WHERE on inquiry_families aliased $alias) that keeps a family
+ * out of the admissions numbers when it is tagged as a teacher / job
+ * application. Matches the Board's rule; harmless when no such tag exists.
+ */
+function crm_not_teacher_application_sql(string $alias = 'f'): string
+{
+    return " AND NOT EXISTS (
+        SELECT 1 FROM inquiry_family_tags nta_ft
+        JOIN crm_tags nta_t ON nta_t.id = nta_ft.tag_id
+        WHERE nta_ft.family_id = {$alias}.id AND nta_t.name = 'Teacher application'
+    )";
+}
