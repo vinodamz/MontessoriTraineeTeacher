@@ -264,6 +264,25 @@ function crm_family_tag_ids(int $familyId): array
 }
 
 /** Batch-load tags for a set of family IDs. Returns [family_id => [{id,name,color},...]] */
+/**
+ * Name of the CRM tag that marks a job / teaching-position applicant who came
+ * in through the admissions funnel. The Admissions board hides these.
+ */
+const CRM_TEACHER_APPLICATION_TAG = 'Teacher application';
+
+/**
+ * SQL fragment (for a WHERE on inquiry_families aliased $alias) that leaves
+ * out families tagged as teacher applications.
+ */
+function crm_exclude_teacher_applications_sql(string $alias = 'f'): string
+{
+    return " AND NOT EXISTS (
+        SELECT 1 FROM inquiry_family_tags xft
+        JOIN crm_tags xt ON xt.id = xft.tag_id
+        WHERE xft.family_id = {$alias}.id AND xt.name = " . db()->quote(CRM_TEACHER_APPLICATION_TAG) . "
+    )";
+}
+
 function crm_tags_for_families(array $familyIds): array
 {
     $familyIds = array_values(array_unique(array_filter(array_map('intval', $familyIds))));
