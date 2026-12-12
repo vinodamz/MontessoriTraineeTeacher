@@ -27,6 +27,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $action = (string)($_POST['action'] ?? '');
     try {
+        if ($action === 'setup' && $isAdmin) {
+            postiz_auto_setup((string)app_setting('app_name', 'Little Graduates'));
+            flash_set('ok', 'Social media is set up. Now connect the school\'s pages below.');
+            redirect($self);
+        }
+        if ($action === 'connect' && $isAdmin) {
+            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+            $back   = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $self . '?connected=1';
+            header('Location: ' . postiz_connect_link((string)($_POST['provider'] ?? ''), $back), true, 303);
+            exit;
+        }
         if ($action === 'delete') {
             postiz_delete_post((string)($_POST['post_id'] ?? ''));
             flash_set('ok', 'Post removed from the schedule.');
@@ -132,12 +143,18 @@ $stateLabel = static function (string $s): array {
 
 <?php if (!postiz_configured()): ?>
     <div class="empty">
-        <p>Social media isn't set up yet.
-        <?php if ($isAdmin): ?>
-            Add the Postiz address and its API key in <a href="/admin.php#app-settings">App settings</a>.
+        <?php if (!$isAdmin): ?>
+            <p>Social media isn't set up yet. Ask an admin to set it up.</p>
+        <?php elseif (postiz_base_url() === ''): ?>
+            <p>Social media isn't set up yet. Add the Postiz address as <strong>Social Media URL</strong> in <a href="/admin.php#app-settings">App settings</a>, then come back here.</p>
         <?php else: ?>
-            Ask an admin to set it up.
-        <?php endif; ?></p>
+            <p>One step left: MTT sets up the school's social media account by itself. Nobody needs to sign up anywhere.</p>
+            <form method="post">
+                <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="action" value="setup">
+                <button class="btn btn-primary" type="submit">Set up Social media</button>
+            </form>
+        <?php endif; ?>
     </div>
 <?php elseif ($error !== ''): ?>
     <div class="empty"><p><?= e($error) ?></p></div>
@@ -145,12 +162,7 @@ $stateLabel = static function (string $s): array {
 
 <?php if (!$channels): ?>
     <div class="empty">
-        <p>No social accounts are connected yet.
-        <?php if ($isAdmin): ?>
-            <a href="<?= e(postiz_base_url()) ?>" target="_blank" rel="noopener noreferrer">Connect the school's pages ↗</a> once, then come back here.
-        <?php else: ?>
-            Ask an admin to connect the school's pages.
-        <?php endif; ?></p>
+        <p>No social pages are connected yet.<?= $isAdmin ? ' Connect the school\'s pages below.' : ' Ask an admin to connect the school\'s pages.' ?></p>
     </div>
 <?php else: ?>
 <form method="post" class="card social-compose" enctype="multipart/form-data">
@@ -231,7 +243,18 @@ $stateLabel = static function (string $s): array {
 <?php endif; ?>
 
 <?php if ($isAdmin): ?>
-    <p class="muted small">Admins: to add or reconnect a page, <a href="<?= e(postiz_base_url()) ?>" target="_blank" rel="noopener noreferrer">open Postiz ↗</a>.</p>
+    <h2 class="section-h-spaced">Connect a page</h2>
+    <p class="muted small">Admins only. You sign in to the network once and come straight back here.</p>
+    <div class="social-connect">
+        <?php foreach (postiz_connectable() as $prov => $label): ?>
+            <form method="post">
+                <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="action" value="connect">
+                <input type="hidden" name="provider" value="<?= e($prov) ?>">
+                <button class="btn btn-ghost" type="submit">+ <?= e($label) ?></button>
+            </form>
+        <?php endforeach; ?>
+    </div>
 <?php endif; ?>
 <?php endif; ?>
 

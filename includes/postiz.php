@@ -205,3 +205,125 @@ function postiz_delete_post(string $id): void
     if (!preg_match('/^[A-Za-z0-9_-]{1,64}$/', $id)) throw new RuntimeException('Unknown post.');
     postiz_request('DELETE', '/posts/' . $id);
 }
+
+/* ------------------------------------------------------------------ *
+ * One-click setup. Postiz needs one owner account to hold the school's
+ * page connections and issue the API key. MTT creates it itself (sign-up
+ * on Postiz closes after the first account), so nobody signs up by hand.
+ * The generated login is kept in app_settings for emergencies only.
+ * ------------------------------------------------------------------ */
+
+/** Raw call to Postiz's own (non-public) API. Returns [status, body, headers]. */
+function postiz_raw(string $method, string $path, ?array $json = null, array $extraHeaders = []): array
+{
+    $url = postiz_base_url() . '/api' . $path;
+    if (isset($GLOBALS['postiz_test_transport']) && is_callable($GLOBALS['postiz_test_transport'])) {
+        $r = ($GLOBALS['postiz_test_transport'])($method, $url, $json, $extraHeaders);
+        return [(int)$r[0], (string)$r[1], (array)($r[2] ?? [])];
+    }
+    $headers = ['Accept: application/json'];
+    foreach ($extraHeaders as $k => $v) $headers[] = $k . ': ' . $v;
+    $respHeaders = [];
+    $ch = curl_init($url);
+    $opts = [
+        CURLOPT_CUSTOMREQUEST  => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 60,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_PROTOCOLS      => CURLPROTO_HTTPS,
+        CURLOPT_HEADERFUNCTION => static function ($c, string $line) use (&$respHeaders) {
+            $parts = explode(':', $line, 2);
+            if (count($parts) === 2) $respHeaders[strtolower(trim($parts[0]))][] = trim($parts[1]);
+            return strlen($line);
+        },
+    ];
+    if ($json !== null) {
+        $headers[] = 'Content-Type: application/json';
+        $opts[CURLOPT_POSTFIELDS] = json_encode($json, JSON_UNESCAPED_SLASHES);
+    }
+    $opts[CURLOPT_HTTPHEADER] = $headers;
+    curl_setopt_array($ch, $opts);
+    $raw  = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $err  = curl_error($ch);
+    curl_close($ch);
+    if ($raw === false) throw new RuntimeException('Could not reach Postiz (' . $err . ').');
+    return [$code, (string)$raw, $respHeaders];
+}
+
+/** A named value from Postiz's response header, or from its Set-Cookie. */
+function postiz_header_or_cookie(array $headers, string $name): string
+{
+    if (!empty($headers[$name][0])) return (string)$headers[$name][0];
+    foreach ($headers['set-cookie'] ?? [] as $c) {
+        if (preg_match('/^' . preg_quote($name, '/') . '=([^;]+)/', (string)$c, $m)) return rawurldecode($m[1]);
+    }
+    return '';
+}
+
+/**
+ * Create the school's Postiz owner account and save its API key.
+ * Needs postiz_url set; does nothing if a key is already saved.
+ */
+function postiz_auto_setup(string $schoolName): void
+{
+    $base = postiz_base_url();
+    if ($base === '' || !preg_match('~^https://~i', $base)) throw new RuntimeException('Add the Postiz address (https://…) in App settings first.');
+    if (postiz_api_key() !== '') return;
+
+    $domain = substr(strrchr((string)app_setting('email_from_address', 'no-reply@thelittlegraduates.in'), '@') ?: '@thelittlegraduates.in', 1);
+    $email  = 'social-mtt@' . $domain;
+    $pass   = bin2hex(random_bytes(16));
+
+    [$code, $body, $h] = postiz_raw('POST', '/auth/register', [
+        'email' => $email, 'password' => $pass, 'provider' => 'LOCAL',
+        'company' => mb_substr($schoolName !== '' ? $schoolName : 'School', 0, 100),
+    ]);
+    if ($code === 400 && stripos($body, 'exist') !== false || $code === 403 || $code === 401) {
+        throw new RuntimeException('Postiz already has an owner account, so MTT can\'t create one. Paste its API key (Postiz → Settings → Public API) in App settings instead.');
+    }
+    if ($code < 200 || $code >= 300) throw new RuntimeException('Postiz refused the setup (error ' . $code . ').');
+    if (!empty($h['activate']) || str_contains($body, '"activate"')) {
+        throw new RuntimeException('Postiz wants an email confirmation for new accounts. Remove its email settings on Railway, or paste an API key by hand.');
+    }
+    $jwt = postiz_header_or_cookie($h, 'auth');
+    if ($jwt === '') throw new RuntimeException('Postiz created the account but did not return a session.');
+    $extra = ['auth' => $jwt];
+    $org = postiz_header_or_cookie($h, 'showorg');
+    if ($org !== '') $extra['showorg'] = $org;
+
+    [$code, $body] = postiz_raw('GET', '/user/self', null, $extra);
+    $self = json_decode($body, true);
+    $key  = is_array($self) ? (string)($self['publicApi'] ?? '') : '';
+    if ($code !== 200 || $key === '') throw new RuntimeException('Postiz did not hand over an API key (error ' . $code . ').');
+
+    $up = db()->prepare("INSERT INTO app_settings (setting_key, setting_value) VALUES (:k, :v) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");
+    $up->execute([':k' => 'postiz_api_key',        ':v' => $key]);
+    $up->execute([':k' => 'postiz_owner_email',    ':v' => $email]);
+    $up->execute([':k' => 'postiz_owner_password', ':v' => $pass]);
+    app_setting_clear_cache();
+}
+
+/** Pages an admin can connect from MTT: Postiz provider id => label. */
+function postiz_connectable(): array
+{
+    return [
+        'facebook'             => 'Facebook page',
+        'instagram'            => 'Instagram (business, via Facebook)',
+        'instagram-standalone' => 'Instagram (standalone)',
+        'youtube'              => 'YouTube',
+        'linkedin-page'        => 'LinkedIn page',
+        'x'                    => 'X',
+    ];
+}
+
+/** A one-hour Postiz link that connects a page and comes back to MTT. */
+function postiz_connect_link(string $provider, string $returnUrl): string
+{
+    if (!array_key_exists($provider, postiz_connectable())) throw new RuntimeException('Unknown network.');
+    $res = postiz_request('POST', '/integrations/connect', ['integration' => $provider, 'redirectUrl' => $returnUrl]);
+    $url = (string)($res['url'] ?? '');
+    if (!preg_match('~^https://~i', $url)) throw new RuntimeException('Postiz did not return a connect link.');
+    return $url;
+}
+

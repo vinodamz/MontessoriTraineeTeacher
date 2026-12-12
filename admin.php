@@ -357,7 +357,7 @@ require __DIR__ . '/includes/header.php';
             <?php endforeach; ?>
         </div>
         <h3 style="margin:.8rem 0 .4rem;">Social media (Postiz)</h3>
-        <p class="muted small" style="margin-top:0;">Put the Postiz address in <strong>Social Media URL</strong> above, then paste its API key (Postiz → Settings → Public API). Staff then post from <a href="/postiz/index.php">Social media</a> without signing in to Postiz.</p>
+        <p class="muted small" style="margin-top:0;">Put the Postiz address in <strong>Social Media URL</strong> above, save, then press <strong>Set up Social media</strong> on the <a href="/postiz/index.php">Social media</a> page: MTT creates the school's Postiz account and key by itself. Only paste a key here if Postiz already had an account.</p>
         <div class="row">
             <div class="field" style="flex: 2 1 360px;">
                 <label>Postiz API key</label>

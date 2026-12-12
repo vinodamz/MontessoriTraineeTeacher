@@ -1385,6 +1385,7 @@ a.admin-tile:hover {
 .social-compose input[type="datetime-local"] { display: block; width: 100%; max-width: 280px; height: auto; }
 .social-channel img { border-radius: 50%; }
 .social-list { list-style: none; padding: 0; }
+.social-connect { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
 .social-item { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; padding: .7rem 0; border-bottom: 1px solid var(--bg-soft); }
 .social-item:last-child { border-bottom: 0; }
 .social-text { margin: .3rem 0 0; white-space: normal; overflow-wrap: anywhere; }
