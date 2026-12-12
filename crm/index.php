@@ -93,21 +93,17 @@ $hasOwnerParam = isset($_GET['owner']) && $_GET['owner'] !== '';
 $ownerFilter = $hasOwnerParam ? (string)$_GET['owner'] : 'all';
 
 // ---- Stage scope -----------------------------------------------------------
-// Default to open applications only; closed stages (Enrolled, Lost) are
-// one click away with ?stages=all.
+// Default to open applications only: closed stages (Enrolled, Lost) and the
+// "Teacher enquiry" stage (job applicants, not admissions) are one click
+// away with ?stages=all.
+const CRM_TEACHER_ENQUIRY_STAGE = 'teacher_enquiry';
 $stageScope = ($_GET['stages'] ?? '') === 'all' ? 'all' : 'open';
 $boardStatuses = $stageScope === 'all'
     ? crm_pipeline_statuses()
-    : array_filter(crm_pipeline_statuses(), fn($m) => $m['open']);
+    : array_filter(crm_pipeline_statuses(), fn($m, $code) => $m['open'] && $code !== CRM_TEACHER_ENQUIRY_STAGE, ARRAY_FILTER_USE_BOTH);
 $stageWhere = $stageScope === 'all'
     ? ''
     : " AND f.status IN ('" . implode("','", array_keys($boardStatuses)) . "')";
-
-// Teacher / job applicants tagged "Teacher application" are not admissions,
-// so the board leaves them out. A search still finds them (searching the tag
-// name lists them all).
-$hasSearch    = isset($_GET['q']) && trim((string)$_GET['q']) !== '';
-$teacherWhere = $hasSearch ? '' : crm_exclude_teacher_applications_sql('f');
 $ownerWhere  = '';
 $ownerParam  = null;
 if ($ownerFilter === 'mine') {
@@ -228,7 +224,6 @@ $sql = "
     LEFT JOIN users         u ON u.id = f.owner_id
     WHERE f.status <> 'lead'
     $stageWhere
-    $teacherWhere
     $ownerWhere
     $qWhere
     ORDER BY FIELD(f.priority,'urgent','high','normal','low'), f.updated_at DESC
@@ -258,10 +253,9 @@ usort($futureRows, fn($a, $b) => strcmp((string)($a['expected_start'] ?: '9999')
 
 $teacherAppCount = 0;
 try {
-    $teacherAppCount = (int)db()->query("
-        SELECT COUNT(DISTINCT ft.family_id) FROM inquiry_family_tags ft
-        JOIN crm_tags t ON t.id = ft.tag_id
-        WHERE t.name = " . db()->quote(CRM_TEACHER_APPLICATION_TAG))->fetchColumn();
+    $tst = db()->prepare("SELECT COUNT(*) FROM inquiry_families WHERE status = ?");
+    $tst->execute([CRM_TEACHER_ENQUIRY_STAGE]);
+    $teacherAppCount = (int)$tst->fetchColumn();
 } catch (Throwable $e) {}
 
 // Batch-load substitution vars for the WhatsApp template picker so the
@@ -290,7 +284,7 @@ try {
             SUM(owner_id IS NULL)                 AS unassigned,
             COUNT(*)                              AS total
         FROM inquiry_families f
-        WHERE f.status <> 'lead' $stageWhere $teacherWhere
+        WHERE f.status <> 'lead' $stageWhere
     ")->fetch();
     $ownerCounts = [
         'mine'       => (int)($cstmt['mine'] ?? 0),
@@ -390,10 +384,10 @@ require __DIR__ . '/../includes/header.php';
                     <?php foreach (['mine'=>'Mine','all'=>'Team','unassigned'=>'Unassigned'] as $ownerKey=>$ownerLabel): ?><a class="crm-pipe-chip<?= $ownerFilter === $ownerKey ? ' on' : '' ?>" href="<?= e($filterUrl($ownerKey)) ?>"<?= $ownerFilter === $ownerKey ? ' aria-current="true"' : '' ?>><?= e($ownerLabel) ?> <span class="pill"><?= (int)$ownerCounts[$ownerKey] ?></span></a><?php endforeach; ?>
                 </nav>
                 <nav class="crm-pipe-chips" aria-label="Stage filter">
-                    <?php foreach (['open'=>'Open applications','all'=>'Include enrolled & lost'] as $stageKey=>$stageLabel): ?><a class="crm-pipe-chip<?= $stageScope === $stageKey ? ' on' : '' ?>" href="<?= e($filterUrl($ownerFilter, $stageKey)) ?>"<?= $stageScope === $stageKey ? ' aria-current="true"' : '' ?>><?= e($stageLabel) ?></a><?php endforeach; ?>
+                    <?php foreach (['open'=>'Open applications','all'=>'Include enrolled, lost & teacher enquiries'] as $stageKey=>$stageLabel): ?><a class="crm-pipe-chip<?= $stageScope === $stageKey ? ' on' : '' ?>" href="<?= e($filterUrl($ownerFilter, $stageKey)) ?>"<?= $stageScope === $stageKey ? ' aria-current="true"' : '' ?>><?= e($stageLabel) ?></a><?php endforeach; ?>
                 </nav>
                 <form method="get" class="admissions-owner-filter"><input type="hidden" name="q" value="<?= e($q) ?>"><?php if ($stageScope === 'all'): ?><input type="hidden" name="stages" value="all"><?php endif; ?><label for="crm-owner">Owner</label><select class="crm-pipe-owner-select" id="crm-owner" name="owner"><option value="mine"<?= $ownerFilter === 'mine' ? ' selected' : '' ?>>My inquiries</option><option value="all"<?= $ownerFilter === 'all' ? ' selected' : '' ?>>Whole team</option><option value="unassigned"<?= $ownerFilter === 'unassigned' ? ' selected' : '' ?>>Unassigned</option><?php foreach ($team as $tu): $tid=(int)$tu['id']; if($tid===$userId)continue; ?><option value="<?= $tid ?>"<?= $ownerFilter === (string)$tid ? ' selected' : '' ?>><?= e($tu['name']) ?></option><?php endforeach; ?></select><button class="btn" type="submit">Apply owner</button></form>
-                <p class="crm-pipe-hint">The board opens on the whole team's open applications. Owner totals cover the stages shown, before search. Families tagged “<?= e(CRM_TEACHER_APPLICATION_TAG) ?>” are left out<?php if ($teacherAppCount): ?> (<a href="<?= e('/crm/index.php?' . http_build_query(['owner' => 'all', 'stages' => 'all', 'q' => CRM_TEACHER_APPLICATION_TAG])) ?>"><?= $teacherAppCount ?> to see</a>)<?php endif; ?>.</p>
+                <p class="crm-pipe-hint">The board opens on the whole team's open applications. Owner totals cover the stages shown, before search. Teacher enquiries are left out of the default board<?php if ($teacherAppCount): ?> (<a href="<?= e($filterUrl($ownerFilter, 'all')) ?>#col-<?= e(CRM_TEACHER_ENQUIRY_STAGE) ?>"><?= $teacherAppCount ?> to see</a>)<?php endif; ?>.</p>
             </div>
         </details>
         <details class="admissions-board-tools"><summary>More tools</summary><nav aria-label="Admissions tools"><a href="/crm/today.php">Today's calls</a><a href="/crm/bot_chats.php">Bot chats</a><a href="/crm/funnel.php">Funnel report</a><a href="/crm/campaigns.php">Campaigns</a><a href="/crm/tags.php">Tags</a><?php if ($user['role'] === 'admin'): ?><a href="/crm/stages.php">Stages</a><a href="/crm/probability_rules.php">Probability rules</a><a href="/crm/wa_templates.php">WhatsApp templates</a><a href="/crm/audit.php">Audit log</a><?php if (is_readable(__DIR__ . '/../sql/odoo_dump/leads.csv')): ?><a href="/crm/import_odoo.php">Import Odoo</a><?php endif; ?><?php endif; ?></nav></details>
