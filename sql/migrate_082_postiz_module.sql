@@ -32,6 +32,10 @@ BEGIN
     END IF;
 
     INSERT IGNORE INTO app_settings (setting_key, setting_value) VALUES ('postiz_url', ''), ('postiz_api_key', '');
+    -- The school's Postiz on Railway (caring-heart). Only fills a blank value,
+    -- so an address an admin set on /admin.php is never overwritten.
+    UPDATE app_settings SET setting_value = 'https://postiz-production-c257f849.up.railway.app'
+     WHERE setting_key = 'postiz_url' AND (setting_value IS NULL OR setting_value = '');
 END //
 DELIMITER ;
 CALL pr_lg_postiz_module();

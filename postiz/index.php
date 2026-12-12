@@ -97,6 +97,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+// First admin visit sets Postiz up by itself: no button, no sign-up.
+if ($isAdmin && !postiz_configured() && postiz_base_url() !== '' && empty($_SESSION['postiz_setup_tried'])) {
+    $_SESSION['postiz_setup_tried'] = true;
+    try {
+        postiz_auto_setup((string)app_setting('app_name', 'Little Graduates'));
+        flash_set('ok', 'Social media is set up. Now connect the school\'s pages below.');
+    } catch (RuntimeException $ex) {
+        flash_set('error', $ex->getMessage());
+    }
+    redirect($self);
+}
+
 $draft = $_SESSION['postiz_draft'] ?? ['content' => '', 'channels' => []];
 unset($_SESSION['postiz_draft']);
 
