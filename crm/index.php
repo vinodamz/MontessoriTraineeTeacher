@@ -87,17 +87,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['op'] ?? '') === 'reassign'
 }
 
 // ---- Owner filter --------------------------------------------------------
-// Default to "mine" so each user sees their pipeline first; toggle to "all"
-// for the team-wide view or "unassigned" to triage.
-//
-// When the user types a search term without picking an owner chip, expand
-// to the whole team — otherwise a search for someone you don't own returns
-// "nothing found" and feels broken.
+// Default to the whole team (no owner filter) so the board opens on every
+// open application; "Mine", "Unassigned" or a teammate narrow it down.
 $hasOwnerParam = isset($_GET['owner']) && $_GET['owner'] !== '';
-$hasSearch     = isset($_GET['q']) && trim((string)$_GET['q']) !== '';
-$ownerFilter = $hasOwnerParam
-    ? (string)$_GET['owner']
-    : ($hasSearch ? 'all' : 'mine');
+$ownerFilter = $hasOwnerParam ? (string)$_GET['owner'] : 'all';
+
+// ---- Stage scope -----------------------------------------------------------
+// Default to open applications only: closed stages (Enrolled, Lost) and the
+// "Teacher enquiry" stage (job applicants, not admissions) are one click
+// away with ?stages=all.
+const CRM_TEACHER_ENQUIRY_STAGE = 'teacher_enquiry';
+$stageScope = ($_GET['stages'] ?? '') === 'all' ? 'all' : 'open';
+$boardStatuses = $stageScope === 'all'
+    ? crm_pipeline_statuses()
+    : array_filter(crm_pipeline_statuses(), fn($m, $code) => $m['open'] && $code !== CRM_TEACHER_ENQUIRY_STAGE, ARRAY_FILTER_USE_BOTH);
+$stageWhere = $stageScope === 'all'
+    ? ''
+    : " AND f.status IN ('" . implode("','", array_keys($boardStatuses)) . "')";
 $ownerWhere  = '';
 $ownerParam  = null;
 if ($ownerFilter === 'mine') {
@@ -217,6 +223,7 @@ $sql = "
     LEFT JOIN crm_campaigns c ON c.id = f.campaign_id
     LEFT JOIN users         u ON u.id = f.owner_id
     WHERE f.status <> 'lead'
+    $stageWhere
     $ownerWhere
     $qWhere
     ORDER BY FIELD(f.priority,'urgent','high','normal','low'), f.updated_at DESC
@@ -227,15 +234,40 @@ foreach ($qParams as $k => $v) $stmt->bindValue($k, $v);
 $stmt->execute();
 $rows = $stmt->fetchAll();
 
+// Future intake: families parked in the "Future intake" stage, and open
+// families whose expected start date is still ahead, sit in their own list
+// below the board. They join the board once the expected start date arrives
+// (a Future-intake family with no date stays in the list until one is set).
+$today = date('Y-m-d');
+$futureRows = [];
+$rows = array_values(array_filter($rows, function ($r) use ($today, &$futureRows) {
+    $start = (string)($r['expected_start'] ?? '');
+    $isFuture = $r['status'] === 'future_intake'
+        ? ($start === '' || $start > $today)
+        : ($start !== '' && $start > $today && (crm_statuses()[$r['status']]['open'] ?? false));
+    if ($isFuture) $futureRows[] = $r;
+    return !$isFuture;
+}));
+// Dated ones first, soonest first; undated at the end.
+usort($futureRows, fn($a, $b) => strcmp((string)($a['expected_start'] ?: '9999'), (string)($b['expected_start'] ?: '9999')));
+
+$teacherAppCount = 0;
+try {
+    $tst = db()->prepare("SELECT COUNT(*) FROM inquiry_families WHERE status = ?");
+    $tst->execute([CRM_TEACHER_ENQUIRY_STAGE]);
+    $teacherAppCount = (int)$tst->fetchColumn();
+} catch (Throwable $e) {}
+
 // Batch-load substitution vars for the WhatsApp template picker so the
 // kanban doesn't go N+1 (one parent + child lookup per card).
 $waVarsByFam = crm_wa_vars_for_families(array_column($rows, 'id'));
+// (future-intake rows are listed without card actions, so no WA vars needed)
 $waTemplates = crm_wa_templates_active();
 $tagsByFam   = crm_tags_for_families(array_column($rows, 'id'));
 
 // Group by status for the kanban columns (pipeline only — leads excluded).
 $byStatus = [];
-foreach (array_keys(crm_pipeline_statuses()) as $code) $byStatus[$code] = [];
+foreach (array_keys($boardStatuses) as $code) $byStatus[$code] = [];
 foreach ($rows as $r) {
     $byStatus[$r['status']][] = $r;
 }
@@ -251,8 +283,8 @@ try {
             SUM(owner_id = $userId)               AS mine,
             SUM(owner_id IS NULL)                 AS unassigned,
             COUNT(*)                              AS total
-        FROM inquiry_families
-        WHERE status <> 'lead'
+        FROM inquiry_families f
+        WHERE f.status <> 'lead' $stageWhere
     ")->fetch();
     $ownerCounts = [
         'mine'       => (int)($cstmt['mine'] ?? 0),
@@ -264,9 +296,11 @@ try {
 }
 
 // Build the filter querystring helper so each chip preserves the search term.
-$filterUrl = function (string $ownerVal) use ($q): string {
+$filterUrl = function (string $ownerVal, ?string $stagesVal = null) use ($q, $stageScope): string {
     $params = ['owner' => $ownerVal];
     if ($q !== '') $params['q'] = $q;
+    $stagesVal ??= $stageScope;
+    if ($stagesVal === 'all') $params['stages'] = 'all';
     return '/crm/index.php?' . http_build_query($params);
 };
 
@@ -321,8 +355,8 @@ foreach ($rows as $row) {
 }
 arsort($sourceMix);
 $childrenByFamily = [];
-if ($rows) {
-    $familyIds = array_map('intval', array_column($rows, 'id'));
+if ($rows || $futureRows) {
+    $familyIds = array_map('intval', array_merge(array_column($rows, 'id'), array_column($futureRows, 'id')));
     $childStatement = db()->prepare('SELECT family_id, first_name, last_name, target_grade FROM inquiry_children WHERE family_id IN (' . implode(',', array_fill(0, count($familyIds), '?')) . ') ORDER BY id');
     $childStatement->execute($familyIds);
     foreach ($childStatement as $child) $childrenByFamily[(int)$child['family_id']][] = $child;
@@ -336,21 +370,24 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="admissions-board-workspace">
     <div class="admissions-board-heading">
-        <div><h1>Admissions</h1><p><?= count($rows) ?> <?= count($rows) === 1 ? 'family' : 'families' ?> shown · <?= e($followupScope) ?><?= $q !== '' ? ' · filtered by search' : '' ?> · raw leads are in the Lead list</p></div>
+        <div><h1>Admissions</h1><p><?= count($rows) ?> <?= count($rows) === 1 ? 'family' : 'families' ?> shown · <?= e($followupScope) ?> · <?= $stageScope === 'all' ? 'all stages' : 'open applications' ?><?= $q !== '' ? ' · filtered by search' : '' ?><?= $futureRows ? ' · ' . count($futureRows) . ' future intake below' : '' ?> · raw leads are in the Lead list</p></div>
         <div class="admissions-board-actions"><nav class="admissions-board-views" aria-label="Admissions views"><a href="/crm/index.php" aria-current="page">Board</a><a href="/crm/leads.php">Lead list</a><a href="/crm/calendar.php">Calendar</a><a href="/crm/dashboard.php">Reports</a></nav><a class="btn btn-primary" href="/crm/edit.php">+ New inquiry</a></div>
     </div>
 
     <div class="admissions-board-toolbar">
         <details class="admissions-board-filters"<?= $q !== '' ? ' open' : '' ?>>
-            <summary>Filters <span><?= e($followupScope) ?><?= $q !== '' ? ' · ' . e($q) : '' ?></span></summary>
+            <summary>Filters <span><?= e($followupScope) ?> · <?= $stageScope === 'all' ? 'All stages' : 'Open only' ?><?= $q !== '' ? ' · ' . e($q) : '' ?></span></summary>
             <div class="crm-pipe-filter">
-                <form method="get" class="crm-pipe-search" role="search"><?php if ($hasOwnerParam): ?><input type="hidden" name="owner" value="<?= e($ownerFilter) ?>"><?php endif; ?><label for="crm-q">Search inquiries</label><input id="crm-q" type="search" name="q" value="<?= e($q) ?>" placeholder="Name, phone, child, tag, source or stage…" autocomplete="off"><button class="btn" type="submit">Search</button><?php if ($q !== ''): ?><a class="btn btn-ghost" href="/crm/index.php">Clear</a><?php endif; ?></form>
-                <?php if ($q !== ''): ?><p class="crm-pipe-hint"><?= count($rows) ?> matches for “<?= e($q) ?>”<?php if (!$hasOwnerParam): ?> · searched the whole team<?php endif; ?>. All search words must match.</p><?php endif; ?>
+                <form method="get" class="crm-pipe-search" role="search"><?php if ($hasOwnerParam): ?><input type="hidden" name="owner" value="<?= e($ownerFilter) ?>"><?php endif; ?><?php if ($stageScope === 'all'): ?><input type="hidden" name="stages" value="all"><?php endif; ?><label for="crm-q">Search inquiries</label><input id="crm-q" type="search" name="q" value="<?= e($q) ?>" placeholder="Name, phone, child, tag, source or stage…" autocomplete="off"><button class="btn" type="submit">Search</button><?php if ($q !== ''): ?><a class="btn btn-ghost" href="<?= e('/crm/index.php?' . http_build_query(['owner' => $ownerFilter] + ($stageScope === 'all' ? ['stages' => 'all'] : []))) ?>">Clear</a><?php endif; ?></form>
+                <?php if ($q !== ''): ?><p class="crm-pipe-hint"><?= count($rows) ?> matches for “<?= e($q) ?>”<?php if ($ownerFilter === 'all'): ?> · searched the whole team<?php endif; ?>. All search words must match.</p><?php endif; ?>
                 <nav class="crm-pipe-chips" aria-label="Owner filter">
                     <?php foreach (['mine'=>'Mine','all'=>'Team','unassigned'=>'Unassigned'] as $ownerKey=>$ownerLabel): ?><a class="crm-pipe-chip<?= $ownerFilter === $ownerKey ? ' on' : '' ?>" href="<?= e($filterUrl($ownerKey)) ?>"<?= $ownerFilter === $ownerKey ? ' aria-current="true"' : '' ?>><?= e($ownerLabel) ?> <span class="pill"><?= (int)$ownerCounts[$ownerKey] ?></span></a><?php endforeach; ?>
                 </nav>
-                <form method="get" class="admissions-owner-filter"><input type="hidden" name="q" value="<?= e($q) ?>"><label for="crm-owner">Owner</label><select class="crm-pipe-owner-select" id="crm-owner" name="owner"><option value="mine"<?= $ownerFilter === 'mine' ? ' selected' : '' ?>>My inquiries</option><option value="all"<?= $ownerFilter === 'all' ? ' selected' : '' ?>>Whole team</option><option value="unassigned"<?= $ownerFilter === 'unassigned' ? ' selected' : '' ?>>Unassigned</option><?php foreach ($team as $tu): $tid=(int)$tu['id']; if($tid===$userId)continue; ?><option value="<?= $tid ?>"<?= $ownerFilter === (string)$tid ? ' selected' : '' ?>><?= e($tu['name']) ?></option><?php endforeach; ?></select><button class="btn" type="submit">Apply owner</button></form>
-                <p class="crm-pipe-hint">Owner totals cover the full pipeline before search. A search without an explicit owner searches the whole team.</p>
+                <nav class="crm-pipe-chips" aria-label="Stage filter">
+                    <?php foreach (['open'=>'Open applications','all'=>'Include enrolled, lost & teacher enquiries'] as $stageKey=>$stageLabel): ?><a class="crm-pipe-chip<?= $stageScope === $stageKey ? ' on' : '' ?>" href="<?= e($filterUrl($ownerFilter, $stageKey)) ?>"<?= $stageScope === $stageKey ? ' aria-current="true"' : '' ?>><?= e($stageLabel) ?></a><?php endforeach; ?>
+                </nav>
+                <form method="get" class="admissions-owner-filter"><input type="hidden" name="q" value="<?= e($q) ?>"><?php if ($stageScope === 'all'): ?><input type="hidden" name="stages" value="all"><?php endif; ?><label for="crm-owner">Owner</label><select class="crm-pipe-owner-select" id="crm-owner" name="owner"><option value="mine"<?= $ownerFilter === 'mine' ? ' selected' : '' ?>>My inquiries</option><option value="all"<?= $ownerFilter === 'all' ? ' selected' : '' ?>>Whole team</option><option value="unassigned"<?= $ownerFilter === 'unassigned' ? ' selected' : '' ?>>Unassigned</option><?php foreach ($team as $tu): $tid=(int)$tu['id']; if($tid===$userId)continue; ?><option value="<?= $tid ?>"<?= $ownerFilter === (string)$tid ? ' selected' : '' ?>><?= e($tu['name']) ?></option><?php endforeach; ?></select><button class="btn" type="submit">Apply owner</button></form>
+                <p class="crm-pipe-hint">The board opens on the whole team's open applications. Owner totals cover the stages shown, before search. Teacher enquiries are left out of the default board<?php if ($teacherAppCount): ?> (<a href="<?= e($filterUrl($ownerFilter, 'all')) ?>#col-<?= e(CRM_TEACHER_ENQUIRY_STAGE) ?>"><?= $teacherAppCount ?> to see</a>)<?php endif; ?>.</p>
             </div>
         </details>
         <details class="admissions-board-tools"><summary>More tools</summary><nav aria-label="Admissions tools"><a href="/crm/today.php">Today's calls</a><a href="/crm/bot_chats.php">Bot chats</a><a href="/crm/funnel.php">Funnel report</a><a href="/crm/campaigns.php">Campaigns</a><a href="/crm/tags.php">Tags</a><?php if ($user['role'] === 'admin'): ?><a href="/crm/stages.php">Stages</a><a href="/crm/probability_rules.php">Probability rules</a><a href="/crm/wa_templates.php">WhatsApp templates</a><a href="/crm/audit.php">Audit log</a><?php if (is_readable(__DIR__ . '/../sql/odoo_dump/leads.csv')): ?><a href="/crm/import_odoo.php">Import Odoo</a><?php endif; ?><?php endif; ?></nav></details>
@@ -363,11 +400,11 @@ require __DIR__ . '/../includes/header.php';
     </div>
 
     <?php if (!$rows): ?>
-    <div class="admissions-board-empty"><h2>No inquiries in this view</h2><p>Change the owner or search filter to see other families, or add a new inquiry.</p><a class="btn" href="/crm/index.php?owner=all">View team pipeline</a></div>
+    <div class="admissions-board-empty"><h2>No inquiries in this view</h2><p>Change the owner or search filter to see other families, or add a new inquiry.</p><a class="btn" href="/crm/index.php?owner=all&amp;stages=all">View every stage for the team</a></div>
     <?php else: ?>
     <p class="admissions-board-help" id="admissions-board-help">Scroll across for every stage. Open a card's actions to change its stage or owner.</p>
     <div class="crm-board" tabindex="0" role="region" aria-label="Admissions stages" aria-describedby="admissions-board-help" data-csrf="<?= e(csrf_token()) ?>" data-lost-reasons="<?= e(json_encode(crm_lost_reasons(), JSON_UNESCAPED_UNICODE)) ?>">
-        <?php foreach (crm_pipeline_statuses() as $code => $meta): $cards = $byStatus[$code]; ?>
+        <?php foreach ($boardStatuses as $code => $meta): $cards = $byStatus[$code]; ?>
         <section class="crm-col crm-col-<?= e($code) ?>" id="col-<?= e($code) ?>" data-status="<?= e($code) ?>">
             <header class="crm-col-head"><span class="admissions-stage-dot<?= !$meta['open'] ? ' is-closed' : '' ?>" aria-hidden="true"></span><h2><?= e($meta['label']) ?></h2><span class="pill"><?= count($cards) ?></span><a class="crm-col-add" href="/crm/edit.php?status=<?= e($code) ?>" title="Add inquiry to <?= e($meta['label']) ?>" aria-label="Add inquiry to <?= e($meta['label']) ?>">+</a></header>
             <ul class="crm-col-list" data-status="<?= e($code) ?>" role="list">
@@ -399,6 +436,23 @@ require __DIR__ . '/../includes/header.php';
     </div>
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
     <script src="/assets/js/crm-board.js?v=<?= e((string)@filemtime(__DIR__ . '/../assets/js/crm-board.js')) ?>"></script>
+    <?php endif; ?>
+
+    <?php if ($futureRows): ?>
+    <section class="admissions-future" aria-labelledby="admissions-future-title">
+        <h2 id="admissions-future-title">Future intake <span class="pill"><?= count($futureRows) ?></span></h2>
+        <p class="admissions-board-help">Families in the Future intake stage, and open applications whose expected start is still ahead. Each one moves onto the board on its expected start date; set the date on the inquiry for those without one.</p>
+        <?php $futureByMonth = []; foreach ($futureRows as $fr) $futureByMonth[$fr['expected_start'] ? date('F Y', strtotime($fr['expected_start'])) : 'No start date yet'][] = $fr; ?>
+        <?php foreach ($futureByMonth as $month => $monthRows): ?>
+        <h3><?= e($month) ?> <span class="pill"><?= count($monthRows) ?></span></h3>
+        <ul class="admissions-future-list" role="list">
+            <?php foreach ($monthRows as $fr): $fid = (int)$fr['id']; $fkids = $childrenByFamily[$fid] ?? []; ?>
+            <li><a href="/crm/view.php?id=<?= $fid ?>"><?= e($fr['primary_name']) ?></a>
+                <span><?= e(crm_statuses()[$fr['status']]['label'] ?? $fr['status']) ?><?php if ($fr['expected_start']): ?> · starts <?= e(date('j M Y', strtotime($fr['expected_start']))) ?><?php endif; ?><?php if ($fkids): ?> · <?= e(implode(', ', array_map(fn($k) => trim($k['first_name'] . ' ' . $k['last_name']) . (trim((string)$k['target_grade']) !== '' ? ' (' . $k['target_grade'] . ')' : ''), $fkids))) ?><?php endif; ?> · <?= e($fr['owner_name'] ?: 'Unassigned') ?></span></li>
+            <?php endforeach; ?>
+        </ul>
+        <?php endforeach; ?>
+    </section>
     <?php endif; ?>
 
     <div class="admissions-board-insights">

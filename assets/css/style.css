@@ -3154,6 +3154,14 @@ tr.timesheet-leave-pending { background: #f7f5f2; }
 .admissions-board-empty { padding:24px; margin-bottom:20px; border:1px solid var(--line); border-radius:20px; background:var(--bg-card); }
 .admissions-board-empty h2 { font-size:18px; }
 .admissions-board-empty p { margin:8px 0 14px; color:var(--muted); font-size:13px; }
+/* Future intake: open applications whose expected start is still ahead. */
+.admissions-future { margin:18px 0; padding:16px; border:1px solid var(--line); border-radius:18px; background:var(--bg-card); }
+.admissions-future h2 { margin:0 0 4px; font-size:1.05rem; display:flex; align-items:center; gap:8px; }
+.admissions-future h3 { margin:14px 0 6px; font-size:.95rem; display:flex; align-items:center; gap:8px; }
+.admissions-future-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.admissions-future-list li { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; padding:8px 10px; border-radius:8px; background:var(--bg, #f8fafc); }
+.admissions-future-list li a { font-weight:600; }
+.admissions-future-list li span { color:var(--muted); font-size:13px; }
 .admissions-board-insights { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); align-items:start; gap:14px; }
 .admissions-insight { min-width:0; padding:18px; border:1px solid var(--line); border-radius:18px; background:var(--bg-card); }
 .admissions-insight h2 { margin:0 0 8px; font-size:14px; font-weight:700; line-height:1.3; }
