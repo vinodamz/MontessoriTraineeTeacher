@@ -68,6 +68,7 @@ $hasInventory = user_has_module($user, 'inventory');
 $hasMaterials = user_has_module($user, 'materials');
 $hasWacrm     = user_has_module($user, 'wacrm');
 $hasN8n       = user_has_module($user, 'n8n');
+$hasPostiz    = user_has_module($user, 'postiz');
 $hasDaycare   = user_has_module($user, 'daycare');
 $hasPlans     = user_has_module($user, 'plans');
 $hasTransport = user_has_module($user, 'transport');
@@ -309,6 +310,7 @@ if ($moduleCount === 1 && !$showAllApps) {
     if ($hasPlans)     redirect('/plans/index.php');
     if ($hasWacrm)     redirect('/wacrm/index.php');
     if ($hasN8n)       redirect('/n8n/index.php');
+    if ($hasPostiz)    redirect('/postiz/index.php');
     if ($hasDaycare)   redirect('/daycare/index.php');
     if ($hasTransport) redirect('/transport/index.php');
 }
@@ -646,7 +648,7 @@ if ($hasTransport) {
     } catch (Throwable $e) { /* transport tables may lag migration */ }
     $apps[] = ['key' => 'transport', 'name' => 'Transport', 'subtitle' => 'Daily cab · Pickup order · Parent alerts', 'href' => '/transport/index.php', 'stats' => $stats];
 }
-// External apps (wacrm, n8n) — driven by external_apps_registry() in
+// External apps (wacrm, n8n, postiz) — driven by external_apps_registry() in
 // includes/functions.php. Each tile shows the configured host as a hint,
 // or "Not configured" prompting admin to set the URL.
 foreach (external_apps_registry() as $appKey => $appMeta) {
@@ -694,7 +696,7 @@ $GROUPS = [
     'children'   => ['label' => 'Children',   'keys' => ['students', 'assessment', 'logbook']],
     'admissions' => ['label' => 'Admissions', 'keys' => ['admissions']],
     'money'      => ['label' => 'Money',      'keys' => ['money', 'fees', 'expenses']],
-    'ops'        => ['label' => 'School Ops', 'keys' => ['staff', 'duties', 'duties_admin', 'tasks', 'inventory', 'materials', 'plans', 'transport', 'recruitment', 'wacrm', 'n8n']],
+    'ops'        => ['label' => 'School Ops', 'keys' => ['staff', 'duties', 'duties_admin', 'tasks', 'inventory', 'materials', 'plans', 'transport', 'recruitment', 'wacrm', 'n8n', 'postiz']],
 ];
 $grouped = array_fill_keys(array_keys($GROUPS), []);
 foreach ($apps as $app) {

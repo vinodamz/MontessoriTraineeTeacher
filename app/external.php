@@ -43,7 +43,7 @@ if (!is_string($csrf) || !is_string($expected) || $expected === '' || !hash_equa
     external_error('This page expired. Reopen the tool and try again.', 400);
 }
 $key = $_POST['app'] ?? null;
-if (!is_string($key) || !in_array($key, ['wacrm', 'n8n'], true)) {
+if (!is_string($key) || !in_array($key, ['wacrm', 'n8n', 'postiz'], true)) {
     external_error('This integration is not supported.', 400);
 }
 if (!user_has_module($user, $key)) {

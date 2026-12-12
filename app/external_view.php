@@ -1,7 +1,7 @@
 <?php
 /** Called by the module-gated wrappers, before any external iframe or SSO. */
 declare(strict_types=1);
-if (!isset($appKey) || !in_array($appKey, ['wacrm', 'n8n'], true)) {
+if (!isset($appKey) || !in_array($appKey, ['wacrm', 'n8n', 'postiz'], true)) {
     http_response_code(404);
     exit;
 }

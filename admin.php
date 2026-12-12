@@ -27,7 +27,7 @@ function modules_from_post(array $post): string
 {
     $picked = $post['modules'] ?? [];
     if (!is_array($picked)) $picked = [];
-    $valid = array_intersect($picked, ['tasks', 'montessori', 'students', 'crm', 'recruitment', 'staff', 'expenses', 'fees', 'logbook', 'inventory', 'materials', 'wacrm', 'n8n', 'daycare', 'plans', 'transport']);
+    $valid = array_intersect($picked, ['tasks', 'montessori', 'students', 'crm', 'recruitment', 'staff', 'expenses', 'fees', 'logbook', 'inventory', 'materials', 'wacrm', 'n8n', 'postiz', 'daycare', 'plans', 'transport']);
     return implode(',', $valid);
 }
 
@@ -408,6 +408,7 @@ require __DIR__ . '/includes/header.php';
                 <label class="checkbox" title="Transport — daily cab trips, pickup order, WhatsApp alerts to parents"><input type="checkbox" name="modules[]" value="transport"><span>Transport</span></label>
                 <label class="checkbox"><input type="checkbox" name="modules[]" value="wacrm"><span>WACRM</span></label>
                 <label class="checkbox"><input type="checkbox" name="modules[]" value="n8n"><span>n8n</span></label>
+                <label class="checkbox" title="Social media — Postiz post scheduler (external app)"><input type="checkbox" name="modules[]" value="postiz"><span>Social media</span></label>
             </div>
         </div>
         <div class="actions">
@@ -452,6 +453,7 @@ require __DIR__ . '/includes/header.php';
         $hasTrans= in_array('transport', $mods, true);
         $hasWa   = in_array('wacrm',     $mods, true);
         $hasN8n  = in_array('n8n',       $mods, true);
+        $hasPz   = in_array('postiz',    $mods, true);
     ?>
         <li class="team-row" style="--card: <?= e(user_color((int)$u['id'])) ?>;">
             <div class="team-dot"><?= e(user_initials($u['name'])) ?></div>
@@ -538,6 +540,10 @@ require __DIR__ . '/includes/header.php';
                 <label class="checkbox" title="n8n — workflow automation (external app)">
                     <input form="<?= $fid ?>" type="checkbox" name="modules[]" value="n8n" <?= $hasN8n ? 'checked' : '' ?>>
                     <span>n8n</span>
+                </label>
+                <label class="checkbox" title="Social media — Postiz post scheduler (external app)">
+                    <input form="<?= $fid ?>" type="checkbox" name="modules[]" value="postiz" <?= $hasPz ? 'checked' : '' ?>>
+                    <span>Social media</span>
                 </label>
                 <label class="checkbox" title="Active">
                     <input form="<?= $fid ?>" type="checkbox" name="active" value="1" <?= $u['active'] ? 'checked' : '' ?>>

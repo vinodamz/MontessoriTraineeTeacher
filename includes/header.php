@@ -56,6 +56,7 @@ if ($user) {
         'transport' => ['Transport', '/transport/index.php', 'bus'],
         'wacrm' => ['WhatsApp', '/wacrm/index.php', 'inbox'],
         'n8n' => ['n8n', '/n8n/index.php', 'list'],
+        'postiz' => ['Social media', '/postiz/index.php', 'calendar'],
     ] as $module => $link) {
         if ($module === 'plans' ? plan_can_access($user) : user_has_module($user, $module)) {
             $moduleLinks[$module] = $link;
@@ -70,7 +71,7 @@ if ($user) {
             'Children' => array_merge($takeModules(['students']), [['Attendance', '/students/attendance.php', 'check']], $takeModules(['montessori', 'plans'])),
             'Admissions' => $takeModules(['crm', 'wacrm']),
             'People' => array_merge($takeModules(['staff']), [['Leave', '/staff/leave.php', 'calendar'], ['Payroll', '/staff/payroll.php', 'money']], $takeModules(['recruitment'])),
-            'Operations' => array_merge([['My duties', '/duties/index.php', 'check']], $takeModules(['tasks', 'transport', 'materials', 'inventory', 'logbook', 'daycare', 'n8n'])),
+            'Operations' => array_merge([['My duties', '/duties/index.php', 'check']], $takeModules(['tasks', 'transport', 'materials', 'inventory', 'logbook', 'daycare', 'n8n', 'postiz'])),
             'Money' => $takeModules(['fees', 'expenses']),
             'More' => [['Feedback', '/feedback/index.php', 'inbox'], ['Surveys', '/surveys/index.php', 'list'], ['Grades', '/grades.php', 'book'], ['MCP API', '/mcp_admin.php', 'list'], ['Admin', '/admin.php', 'person']],
         ];
