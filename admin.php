@@ -162,6 +162,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $url = trim((string)($_POST[$appMeta['settings_key']] ?? ''));
             $upsert->execute([':k' => $appMeta['settings_key'], ':v' => substr($url, 0, 255)]);
         }
+        // Postiz Public API key (Social media page). Blank keeps the saved
+        // key so the masked field never wipes it; "clear" removes it.
+        $pzKey = trim((string)($_POST['postiz_api_key'] ?? ''));
+        if ($pzKey !== '') {
+            $upsert->execute([':k' => 'postiz_api_key', ':v' => strtolower($pzKey) === 'clear' ? '' : substr($pzKey, 0, 200)]);
+        }
         // WACRM single-sign-on secret — must match the CRM's MTT_SSO_SECRET.
         $ssoSecret = trim((string)($_POST['wacrm_sso_secret'] ?? ''));
         $upsert->execute([':k' => 'wacrm_sso_secret', ':v' => substr($ssoSecret, 0, 128)]);
@@ -349,6 +355,16 @@ require __DIR__ . '/includes/header.php';
                     <span class="muted small"><?= e($appMeta['subtitle']) ?> — leave blank to hide the embed.</span>
                 </div>
             <?php endforeach; ?>
+        </div>
+        <h3 style="margin:.8rem 0 .4rem;">Social media (Postiz)</h3>
+        <p class="muted small" style="margin-top:0;">Put the Postiz address in <strong>Social Media URL</strong> above, then paste its API key (Postiz → Settings → Public API). Staff then post from <a href="/postiz/index.php">Social media</a> without signing in to Postiz.</p>
+        <div class="row">
+            <div class="field" style="flex: 2 1 360px;">
+                <label>Postiz API key</label>
+                <input type="password" name="postiz_api_key" value=""
+                       placeholder="<?= app_setting('postiz_api_key', '') !== '' ? 'Saved. Paste a new key to replace it, or type clear' : 'paste the Postiz Public API key' ?>"
+                       maxlength="200" autocomplete="off" spellcheck="false">
+            </div>
         </div>
         <h3 style="margin:.8rem 0 .4rem;">WACRM single sign-on</h3>
         <p class="muted small" style="margin-top:0;">Paste the shared secret from the CRM server (its <code>MTT_SSO_SECRET</code>). When set, opening WACRM logs the user straight in — no second login. Leave blank to disable SSO.</p>

@@ -1376,6 +1376,18 @@ a.admin-tile:hover {
 .app-icon-wacrm { background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); }
 .app-icon-n8n   { background: linear-gradient(135deg, #ea4b71 0%, #b3164b 100%); }
 .app-icon-postiz { background: linear-gradient(135deg, #8b5cf6 0%, #612ad5 100%); }
+/* Social media (postiz/index.php) */
+.social-compose textarea { width: 100%; }
+.social-compose fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; display: block; }
+.social-compose legend { font-weight: 600; font-size: 13px; color: var(--ink-soft); margin-bottom: 6px; padding: 0; }
+.social-compose .social-opt { display: flex !important; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 8px; font-weight: 400; font-size: 15px; color: var(--ink); text-align: left; }
+.social-compose .social-opt input { width: auto; margin: 0; flex: 0 0 auto; }
+.social-compose input[type="datetime-local"] { display: block; width: 100%; max-width: 280px; height: auto; }
+.social-channel img { border-radius: 50%; }
+.social-list { list-style: none; padding: 0; }
+.social-item { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; padding: .7rem 0; border-bottom: 1px solid var(--bg-soft); }
+.social-item:last-child { border-bottom: 0; }
+.social-text { margin: .3rem 0 0; white-space: normal; overflow-wrap: anywhere; }
 .external-frame-wrap { display: flex; flex-direction: column; }
 .external-phone-open { display: none; }
 @media (max-width: 760px) {

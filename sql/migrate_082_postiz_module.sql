@@ -4,7 +4,9 @@
 -- Adds the `postiz` module flag: Postiz, the self-hosted social media
 -- scheduler (runs on the school's Mac mini). Shown as "Social media" under
 -- Operations for admins and anyone granted the module on /admin.php.
--- Its address lives in app_settings.postiz_url (set on /admin.php).
+-- Its address and Public API key live in app_settings.postiz_url and
+-- postiz_api_key (set on /admin.php). /postiz/index.php is a native page
+-- that talks to Postiz's API, so staff never sign in to Postiz.
 --
 -- Idempotent — information_schema guard + INSERT IGNORE.
 -- ============================================================================
@@ -29,7 +31,7 @@ BEGIN
             NOT NULL DEFAULT '';
     END IF;
 
-    INSERT IGNORE INTO app_settings (setting_key, setting_value) VALUES ('postiz_url', '');
+    INSERT IGNORE INTO app_settings (setting_key, setting_value) VALUES ('postiz_url', ''), ('postiz_api_key', '');
 END //
 DELIMITER ;
 CALL pr_lg_postiz_module();
